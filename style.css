@@ -58,6 +58,10 @@ li + li { margin-top: .4rem; }
 .visual { background: var(--surface); margin: .8rem 0 .3rem; padding: .75rem; border: 1px solid var(--line); }
 .visual figcaption { font-weight: 750; margin-bottom: .4rem; }
 .visual canvas { display: block; width: 100%; height: auto; margin-top: .4rem; }
+.legend { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: .5rem; font-size: .86rem; }
+.legend span { border-left: 1rem solid currentColor; padding-left: .35rem; }
+.frequency-high { color: #15469e; }
+.frequency-low { color: #a44418; }
 .frame { padding: .5rem; text-align: center; background: #102447; color: white; font: 1rem/1.5 var(--mono); }
 .controls { display: flex; margin-top: .4rem; gap: .4rem; flex-wrap: wrap; }
 .visual-status { font-size: .86rem; margin-top: .3rem; }

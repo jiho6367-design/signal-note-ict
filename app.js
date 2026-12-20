@@ -102,9 +102,11 @@ function createVisual(kind) {
     canvas.width = 540;
     canvas.height = 170;
     canvas.setAttribute("role", "img");
+    const legend = element("div", "", "legend");
+    legend.append(element("span", "4 Hz 파형", "frequency-high"), element("span", "2 Hz 파형", "frequency-low"));
     const output = element("p", "", "visual-status");
     output.setAttribute("aria-live", "polite");
-    figure.append(rate, canvas, output);
+    figure.append(rate, legend, canvas, output);
     const redraw = () => {
       const sampleRate = Number(rate.value);
       drawSampling(canvas, sampleRate);
