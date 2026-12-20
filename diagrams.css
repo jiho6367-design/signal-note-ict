@@ -1,0 +1,100 @@
+/* Small teaching diagrams scale to the available reading column. */
+.lessonArt{margin:1rem 0 .2rem;padding:1rem 1.15rem;background:var(--pale);border-radius:12px;container-type:inline-size;overflow-wrap:anywhere}
+.lessonArt figcaption{margin:0 0 .75rem;color:var(--ink);font-size:calc(var(--qsize) - 2px);line-height:1.55;font-weight:700}
+.lessonArt svg:not(.ic){width:100%;display:block;max-width:580px;height:auto;margin:auto;letter-spacing:0}
+.lessonArt .drawNote{font-size:calc(var(--qsize) - 3px);color:var(--sub);margin-top:.7rem;line-height:1.75}
+.drawNote strong{color:var(--ink);font-weight:700}
+.pnState{max-width:550px;margin:auto}
+.pnRow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(6px,3.5cqw,22px);align-items:end}
+.pnRow .ic{color:var(--bluetext);margin-bottom:clamp(1px,2.5cqw,10px)}
+.pnRow small{display:block;font-size:.95rem;color:var(--sub);text-align:center;margin-bottom:.41rem}
+.pnBits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(2px,1cqw,5px)}
+.pnBits span{font-weight:690;display:grid;place-items:center;background:var(--surface);border:1px solid var(--edge);border-radius:6px;line-height:1;font-size:clamp(.9rem,4cqw,1.32rem);height:clamp(29px,8cqw,44px)}
+.pnBits span.bitOn{color:var(--bluetext);border-color:var(--bluetext);background:var(--soft)}
+.pnStatus{margin-top:.72rem;font-size:.98rem;color:var(--sub);text-align:center}
+.pnTools{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:.75rem 0 .2rem}
+.pnTools .thinlink{margin:0 .4rem}
+.miniFlow{display:flex;justify-content:center;align-items:stretch;gap:clamp(24px,6cqw,36px);margin:1rem auto;max-width:606px}
+.miniFlow>div{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;text-align:center;gap:7px;justify-content:space-between;color:var(--ink);font-size:calc(var(--qsize) - 3px)}
+.miniFlow>div+div:before{content:'→';position:absolute;left:calc(-1 * clamp(24px,6cqw,36px));top:50%;transform:translateY(-50%);width:clamp(24px,6cqw,36px);font-size:1.22rem;color:var(--muted)}
+.miniFlow>div span{color:var(--bluetext);font-weight:650}
+.miniFlow>div svg:not(.ic){max-width:172px;margin:auto}
+@container (max-width:419px){
+ .miniFlow{display:grid;gap:24px}
+ .miniFlow>div{display:grid;align-items:center;grid-template-columns:minmax(46px,1fr) minmax(90px,1.8fr) minmax(62px,1.2fr);gap:7px}
+ .miniFlow>div+div:before{content:'↓';left:44%;top:-12px;transform:translate(-50%,-50%)}
+ .pnRow small{font-size:.8rem}
+ .pnStatus{font-size:.86rem}
+ .pnTools .btn{padding:6px 9px;font-size:.81rem}
+}
+@media(max-width:600px){
+ .lessonArt{padding:.8rem .68rem}
+ .lessonArt .drawNote{font-size:max(.88rem,calc(var(--qsize) - 3px))}
+}
+
+.artFlow{display:flex;align-items:stretch;justify-content:center;gap:1.65rem;flex-wrap:nowrap;line-height:1.48}
+.artPart{display:flex;min-width:0;flex:1 1 0;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--wash);color:var(--ac);padding:.74rem .3rem;position:relative;border-radius:8px;gap:.2em;font-size:calc(var(--qsize) - 3px)}
+.artPart b{font-weight:710}
+.artPart>span{line-height:1.53;font-size:.94em;color:var(--ink)}
+.artPart+.artPart:before{content:'→';width:1.65rem;position:absolute;left:-1.65rem;top:50%;transform:translateY(-50%);color:var(--sub)}
+.illTable{width:100%;border-collapse:collapse;font-size:calc(var(--qsize) - 3px);line-height:1.58;text-align:center;table-layout:fixed}
+.illTable th,.illTable td{padding:.46rem .36rem;border-bottom:1px solid var(--edge)}
+.illTable thead th{font-weight:620;color:var(--sub);font-size:.92em}
+.illTable tbody th{font-weight:650}
+.illTable tbody tr:last-child>*{border-bottom:0}
+.illTable .chosenRow>*{background:var(--soft);color:var(--bluetext);font-weight:650}
+.illTable td strong{color:var(--bluetext)}
+.bitsBand{display:grid;gap:clamp(2px,.54cqw,5px);grid-template-columns:repeat(var(--cols),minmax(0,1fr));margin:auto;max-width:610px}
+.bitsBand span{font-size:clamp(11px,3.8cqw,16px);padding:6px 1px;font-weight:690;display:grid;place-items:center;line-height:1.48;border-radius:4px;text-align:center}
+.artLegend{display:flex;gap:3px 15px;align-items:center;justify-content:center;flex-wrap:wrap;margin:.62rem auto;font-size:max(13px,calc(var(--qsize) - 4px));color:var(--sub)}
+.artLegend span:before{content:'';width:.72em;height:.72em;display:inline-block;margin-right:.4rem;border-radius:2px;background:var(--c)}
+.artRows,.artBars{display:grid;gap:7px;max-width:590px;margin:auto}
+.artRows>div,.artBars>div{display:flex;gap:8px;align-items:center;font-size:calc(var(--qsize) - 3px)}
+.artRows>div>b,.artBars>div>span{width:18%;min-width:3.9em;text-align:center;font-size:.93em}
+.artRows>div>div{flex:1;min-width:0}
+.artRows>div>span{width:21%;text-align:center;color:var(--sub);font-size:.9em}
+.artBars>div>i{flex:1;height:12px;background:var(--track);border-radius:4px;overflow:hidden}
+.artBars>div>i>b{display:block;background:var(--c);height:100%;border-radius:inherit}
+.artBars>div>strong{color:var(--c);text-align:right;width:23%}
+.lessonArt .artRows svg:not(.ic){max-width:380px}
+.lessonArt>div+div:not(.drawNote){margin-top:10px}
+.lessonArt figcaption{padding-right:1.6rem}
+.lessonArt{position:relative}
+@container(max-width:470px){
+ .artFlow{flex-direction:column;gap:1.4rem}
+ .artPart{flex-direction:row;justify-content:space-evenly;gap:8px;padding:.44rem .6rem}
+ .artPart+.artPart:before{content:'↓';left:50%;top:-1.43rem;transform:translateX(-50%)}
+ .artRows>div{gap:4px}
+ .artRows>div>b,.artRows>div>span{font-size:.8rem;min-width:3.4em}
+ .artBars>div{font-size:.85rem}
+ .illTable{font-size:max(.85rem,calc(var(--qsize) - 5px))}
+ .illTable td,.illTable th{padding:.4rem .17rem}
+}
+
+.percentStrip{display:flex;gap:2px;overflow:hidden;border-radius:6px;margin:auto;max-width:620px}
+.percentStrip span{min-width:0}
+.stackLabel{font-size:calc(var(--qsize) - 3px);text-align:center;margin-top:.65em;margin-bottom:.35em}
+.stackLabel strong{color:var(--bluetext)}
+.alignedBits{display:grid;grid-template-columns:minmax(56px,1.3fr) repeat(var(--cols),minmax(0,1fr));align-items:center;gap:clamp(2px,.63cqw,6px);line-height:1.45;font-size:clamp(.75rem,3.18cqw,1rem)}
+.alignedBits>b{padding:.24rem .08rem;color:var(--sub);font-size:.94em}
+.artChip{color:var(--ac);background:var(--wash);border-radius:4px;padding:5px 1px;font-weight:680;text-align:center;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.artCols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;align-items:center;font-size:calc(var(--qsize) - 3px)}
+.artCols>div{display:flex;flex-direction:column;align-items:center;gap:7px}
+.artCols>div>b{text-align:center}
+.artCols>div>span{color:var(--sub);text-align:center;font-size:.94em}
+.subnetDemo .pnTools{margin-top:1rem}
+.subnetDemo .pnTools button[aria-pressed=true]{background:var(--soft);color:var(--bluetext);box-shadow:inset 0 0 0 1px var(--bluetext)}
+.artFocus{font-size:max(.86rem,calc(var(--qsize) - 3px));text-align:center;line-height:1.65;color:var(--ink);margin:.6em 0;font-variant-numeric:tabular-nums}
+.artFocus b{color:var(--bluetext)}
+@container(max-width:340px){.artCols>div{font-size:.84rem}.illTable th,.illTable td{overflow-wrap:anywhere}.artLegend{gap:5px 9px}.artFlow .artPart{font-size:.85rem}}
+
+.toneKeys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.36em;max-width:330px;margin:auto;align-items:center;text-align:center}
+.toneKeys>span{color:var(--sub);font-weight:700;font-size:clamp(12px,3cqw,15px);font-variant-numeric:tabular-nums}
+.toneKeys .toneKey{font-size:1.05rem;background:var(--surface);border-radius:7px;font-weight:670;color:var(--ink);line-height:1.5;padding:5px 0;border:1px solid var(--edge)}
+.toneKeys .tRow{color:var(--bluetext)}.toneKeys .tCol{color:var(--green)}
+.toneKeys button.tRow{background:var(--soft)}.toneKeys button.tCol{background:var(--mint)}
+.toneKeys .toneKey[aria-pressed=true]{outline:2px solid var(--bluetext);background:var(--soft);color:var(--bluetext)}
+.toneKeys .toneKey:hover{border-color:var(--bluetext)}
+
+/* Inline labs use only local SVG, system fonts, and the study theme. */
+.lessonArt.labFigure{background:var(--pale);border:1px solid var(--edge);padding:1rem 1.12rem .96rem;overflow:visible}

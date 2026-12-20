@@ -6,7 +6,9 @@
   <meta name="description" content="정보통신기사 필기 회차별 기출 출처와 신호노트의 핵심 풀이, 단계별 설명, 움직이는 도식.">
   <title>신호노트 · 정보통신기사 필기</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="diagrams.css">
   <script src="notes.js" defer></script>
+  <script src="guides.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -33,17 +35,24 @@
   </header>
   <main class="wrap">
     <section id="notes" aria-labelledby="notes-title">
-      <div class="section-head">
-        <h2 id="notes-title">핵심 풀이</h2>
-        <label>개념 찾기 <input id="search" type="search" placeholder="예: 샤논, 표본화" autocomplete="off"></label>
+      <div class="section-head"><h2 id="notes-title" tabindex="-1">핵심 풀이</h2></div>
+      <div class="filters">
+        <label>회차 <select id="guide-paper" aria-label="회차"><option value="">전체 회차</option></select></label>
+        <label>과목 <select id="subject" aria-label="과목"><option value="">전체 과목</option></select></label>
+        <label>해설 찾기 <input id="search" type="search" placeholder="개념 또는 문항 번호" autocomplete="off"></label>
       </div>
-      <p id="results" role="status"></p>
+      <p id="results" role="status" aria-live="polite"></p>
       <div id="note-list" class="notes"></div>
+      <nav id="pagination" class="pagination" aria-label="풀이 페이지">
+        <button id="prev-page" type="button">이전</button>
+        <span id="page-number"></span>
+        <button id="next-page" type="button">다음</button>
+      </nav>
     </section>
     <section id="papers" aria-labelledby="papers-title">
       <div class="section-head">
         <div><h2 id="papers-title">기출 출처</h2><p>문제와 보기는 출처 사이트에서 열립니다.</p></div>
-        <label>연도 <select id="year"><option value="">전체</option></select></label>
+        <label>연도 <select id="year" aria-label="연도"><option value="">전체</option></select></label>
       </div>
       <div id="paper-list" class="papers"></div>
     </section>

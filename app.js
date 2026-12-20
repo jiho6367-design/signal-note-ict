@@ -1,11 +1,28 @@
 "use strict";
 
 const search = document.querySelector("#search");
+const guidePaper = document.querySelector("#guide-paper");
+const subject = document.querySelector("#subject");
 const year = document.querySelector("#year");
 const noteList = document.querySelector("#note-list");
 const paperList = document.querySelector("#paper-list");
 const results = document.querySelector("#results");
+const pagination = document.querySelector("#pagination");
+const prevPage = document.querySelector("#prev-page");
+const nextPage = document.querySelector("#next-page");
+const pageNumber = document.querySelector("#page-number");
+const guideDiagrams = Object.create(null);
+const diagramLoads = new Map();
+const pageSize = 20;
 const paperKey = (paper) => `${paper.year}-${paper.round}`;
+const paperByKey = new Map(papers.map((paper) => [paperKey(paper), paper]));
+const guideById = new Map(guideNotes.map((note) => [note.id, note]));
+const guideCounts = new Map();
+const earlierLinks = {
+  "symbol-rate": "2023-2-1", sampling: "2023-2-2", wavelength: "2023-1-9",
+  handoff: "2022-3-22", shannon: "2022-2-9", "sample-period": "2022-1-8",
+};
+let page = 0;
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -24,38 +41,101 @@ function paperLabel(paper) {
   return `${paper.year}년 ${paper.round}회`;
 }
 
+// Source prose is rendered as text with a small subset of the original study notation.
+function prose(tag, text, className) {
+  const node = element(tag, "", className);
+  for (const [index, piece] of text.split("**").entries()) {
+    const target = index % 2 ? element("strong") : node;
+    const parts = piece.split(/(\[\[[^\[\]|\n]+\|[^\[\]|\n]+\]\])/g);
+    for (const [partIndex, part] of parts.entries()) {
+      if (partIndex % 2 === 0) {
+        target.append(document.createTextNode(part));
+        continue;
+      }
+      const [numerator, denominator] = part.slice(2, -2).split("|");
+      const fraction = element("span", "", "fraction");
+      fraction.setAttribute("aria-label", `${numerator} 나누기 ${denominator}`);
+      fraction.append(element("span", numerator), element("span", denominator));
+      target.append(fraction);
+    }
+    if (target !== node) node.append(target);
+  }
+  return node;
+}
+
 function createNote(note) {
-  const paper = papers.find((item) => paperKey(item) === note.paper);
+  const paper = paperByKey.get(note.paper);
   const article = element("article", "", "note");
-  article.id = note.id;
-  const trail = element("p", `${note.subject} / ${paperLabel(paper)} ${note.number}번 관련`, "trail");
+  article.id = "q-" + note.id;
+  const trail = element("p", `${paperLabel(paper)} ${note.number}번 · ${note.subject}`, "trail");
   const details = element("details");
-  details.append(element("summary", "단계별 풀이"));
+  details.append(element("summary", "부가 설명"));
+  if (note.concept) details.append(prose("p", note.concept, "concept"));
   const steps = element("ol");
-  for (const step of note.steps) steps.append(element("li", step));
+  for (const step of note.steps) steps.append(prose("li", step));
   details.append(steps);
-  if (note.visual) details.append(createVisual(note.visual));
-  article.append(trail, element("h3", note.title), element("p", note.core, "core"), details,
-    link(`${paperLabel(paper)} 문제 보기`, paper.url, "source-link"));
+  if (note.tip) details.append(prose("p", note.tip, "tip"));
+  if (note.reviewed) details.append(element("p", "신호노트에서 교정한 풀이입니다. 출처 페이지의 문제 표기나 답과 차이가 있을 수 있어요.", "reviewed"));
+  if (note.diagram) {
+    const art = element("div", "", "guide-art");
+    details.append(art);
+    details.addEventListener("toggle", () => {
+      if (details.open && !art.hasChildNodes()) showDiagram(note, art);
+    });
+  }
+  article.append(trail, element("h3", note.title), prose("p", note.core, "core"), details,
+    link(`${paperLabel(paper)} 출처에서 ${note.number}번 찾기`, paper.url, "source-link"));
   return article;
 }
 
-const noteCards = notes.map(createNote);
-noteList.append(...noteCards);
+const normalize = (value) => value.toLocaleLowerCase("ko").replace(/\s/g, "");
 
-function filterNotes() {
-  const query = search.value.trim().toLocaleLowerCase("ko").replace(/\s/g, "");
-  let visible = 0;
-  for (const card of noteCards) {
-    card.hidden = !card.textContent.toLocaleLowerCase("ko").replace(/\s/g, "").includes(query);
-    if (!card.hidden) visible += 1;
-  }
-  results.textContent = visible ? `풀이 ${visible}개` : "일치하는 풀이가 없어요. 다른 개념으로 찾아보세요.";
+function getMatches() {
+  const query = normalize(search.value);
+  const number = /^([0-9]{1,3})(?:번)?$/.exec(query);
+  return guideNotes.filter((note) => {
+    if (guidePaper.value && note.paper !== guidePaper.value) return false;
+    if (subject.value && note.subject !== subject.value) return false;
+    if (number) return note.number === Number(number[1]);
+    const label = paperLabel(paperByKey.get(note.paper));
+    return normalize(`${label} ${note.number}번 ${note.title} ${note.subject} ${note.core} ${note.concept ?? ""}`).includes(query);
+  });
 }
 
-for (const value of new Set(papers.map((paper) => paper.year))) {
-  year.add(new Option(`${value}년`, value));
+function renderNotes() {
+  const matches = getMatches();
+  const count = Math.ceil(matches.length / pageSize);
+  page = Math.min(page, Math.max(0, count - 1));
+  const first = page * pageSize;
+  const shown = matches.slice(first, first + pageSize);
+  noteList.replaceChildren(...shown.map(createNote));
+  results.textContent = matches.length
+    ? `해설 ${matches.length}개 · ${first + 1}–${first + shown.length}번째 표시`
+    : "일치하는 풀이가 없어요. 회차나 과목을 바꾸거나 다른 개념으로 찾아보세요.";
+  pagination.hidden = count < 2;
+  prevPage.disabled = page <= 0;
+  nextPage.disabled = page + 1 >= count;
+  pageNumber.textContent = `${page + 1} / ${count}`;
 }
+
+function resetPage() {
+  page = 0;
+  renderNotes();
+}
+
+function movePage(direction) {
+  page += direction;
+  renderNotes();
+  document.querySelector("#notes-title").focus();
+}
+
+for (const note of guideNotes) guideCounts.set(note.paper, (guideCounts.get(note.paper) ?? 0) + 1);
+for (const paper of papers) {
+  const key = paperKey(paper);
+  if (guideCounts.has(key)) guidePaper.add(new Option(paperLabel(paper), key));
+}
+for (const value of new Set(guideNotes.map((note) => note.subject))) subject.add(new Option(value, value));
+for (const value of new Set(papers.map((paper) => paper.year))) year.add(new Option(`${value}년`, value));
 
 function renderPapers() {
   const current = papers.filter((paper) => !year.value || String(paper.year) === year.value);
@@ -65,15 +145,14 @@ function renderPapers() {
     const info = element("div");
     info.append(element("h3", paperLabel(paper)), element("p", paper.source));
     const actions = element("div", "", "paper-actions");
-    for (const note of notes.filter((item) => item.paper === paperKey(paper))) {
-      const jump = link(`${note.number}번 풀이`, `#${note.id}`);
+    const key = paperKey(paper);
+    if (guideCounts.has(key)) {
+      const jump = link(`해설 ${guideCounts.get(key)}개 보기`, "#notes");
       jump.addEventListener("click", () => {
+        guidePaper.value = key;
+        subject.value = "";
         search.value = "";
-        filterNotes();
-        const card = document.getElementById(note.id);
-        card.querySelector("details").open = true;
-        card.tabIndex = -1;
-        card.focus({ preventScroll: true });
+        resetPage();
       });
       actions.append(jump);
     }
@@ -83,126 +162,144 @@ function renderPapers() {
   }
 }
 
-search.addEventListener("input", filterNotes);
-year.addEventListener("change", renderPapers);
-filterNotes();
-renderPapers();
+function openNoteFromHash() {
+  const hash = location.hash.slice(1);
+  const id = hash.startsWith("q-") ? hash.slice(2) : earlierLinks[hash];
+  const note = guideById.get(id);
+  if (!note) return;
+  guidePaper.value = note.paper;
+  subject.value = "";
+  search.value = "";
+  page = Math.floor(getMatches().findIndex((item) => item.id === id) / pageSize);
+  renderNotes();
+  const article = document.getElementById("q-" + id);
+  article.querySelector("details").open = true;
+  article.tabIndex = -1;
+  article.focus();
+}
 
-function createVisual(kind) {
-  const figure = element("figure", "", "visual");
-  const caption = element("figcaption");
-  figure.append(caption);
-  if (kind === "sampling") {
-    caption.textContent = "표본화 실험";
-    const rate = element("select");
-    rate.add(new Option("6 Hz로 읽기", "6"));
-    rate.add(new Option("12 Hz로 읽기", "12"));
-    rate.setAttribute("aria-label", "표본화 주파수");
-    const canvas = element("canvas");
-    canvas.width = 540;
-    canvas.height = 170;
-    canvas.setAttribute("role", "img");
-    const legend = element("div", "", "legend");
-    legend.append(element("span", "4 Hz 파형", "frequency-high"), element("span", "2 Hz 파형", "frequency-low"));
-    const output = element("p", "", "visual-status");
-    output.setAttribute("aria-live", "polite");
-    figure.append(rate, legend, canvas, output);
-    const redraw = () => {
-      const sampleRate = Number(rate.value);
-      drawSampling(canvas, sampleRate);
-      output.textContent = sampleRate === 6
-        ? "6 Hz에서는 파형이 달라도 표본이 겹쳐요."
-        : "12 Hz에서는 두 파형의 표본이 다른 지점이 보여요.";
-      canvas.setAttribute("aria-label", `파랑 4 Hz, 주황 2 Hz. ${output.textContent}`);
-    };
-    rate.addEventListener("change", redraw);
-    redraw();
-    return figure;
+function loadDiagrams(paper) {
+  if (!diagramLoads.has(paper)) {
+    const promise = new Promise((resolve, reject) => {
+      const script = element("script");
+      script.src = `diagrams/${paper}.js`;
+      script.addEventListener("load", () => {
+        if (guideDiagrams[paper]) resolve(guideDiagrams[paper]);
+        else reject(new Error("Missing diagram collection"));
+      }, { once: true });
+      script.addEventListener("error", reject, { once: true });
+      document.head.append(script);
+    }).catch((error) => {
+      diagramLoads.delete(paper);
+      throw error;
+    });
+    diagramLoads.set(paper, promise);
   }
+  return diagramLoads.get(paper);
+}
 
-  const symbol = kind === "symbols";
-  caption.textContent = symbol ? "심볼이 비트를 나르는 과정" : "소프트 핸드오프의 연결 변화";
-  const frames = symbol ? [
-    ["001", "첫 번째 심볼이 3비트 001을 보내요."],
-    ["101", "두 번째 심볼이 3비트 101을 보내요."],
-    ["010", "세 번째 심볼이 3비트 010을 보내요."],
-  ] : [
-    ["단말 ↔ A", "먼저 기지국 A와 통신해요."],
-    ["A ↔ 단말 ↔ B", "B와 새로 연결해 A와 B의 연결이 잠시 겹쳐요."],
-    ["단말 ↔ B", "B와 통신하면서 A의 연결을 해제해요."],
-  ];
-  const display = element("div", "", "frame");
-  const output = element("p", "", "visual-status");
-  output.setAttribute("aria-live", "polite");
-  const controls = element("div", "", "controls");
-  const prev = element("button", "이전");
+async function showDiagram(note, container) {
+  container.append(element("p", "도식 불러오는 중…", "visual-status"));
+  try {
+    const collection = await loadDiagrams(note.paper);
+    const art = collection[note.id];
+    if (!art) throw new Error("Missing diagram");
+    container.replaceChildren();
+    if (art.modes) container.append(motionPlayer(art.modes));
+    if (art.static) {
+      const figure = element("figure", "", "lessonArt");
+      // The published data contains only checked SVG/HTML exported from the study diagrams.
+      figure.innerHTML = art.static;
+      container.append(figure);
+    }
+  } catch {
+    const retry = element("button", "도식 다시 불러오기");
+    retry.addEventListener("click", () => { container.replaceChildren(); showDiagram(note, container); });
+    container.replaceChildren(element("p", "도식을 불러오지 못했어요.", "visual-status"), retry);
+  }
+}
+
+function motionPlayer(modes) {
+  const figure = element("figure", "", "lessonArt motion-guide");
+  const caption = element("figcaption");
+  const mode = element("select");
+  for (const [index, item] of modes.entries()) mode.add(new Option(item.label || `조건 ${index + 1}`, index));
+  mode.hidden = modes.length < 2;
+  mode.setAttribute("aria-label", "도식 조건");
+  const canvas = element("div", "", "motion-canvas");
+  const prev = element("button", "이전 단계");
   const play = element("button", "재생");
-  const next = element("button", "다음");
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const next = element("button", "다음 단계");
+  const track = element("input");
+  track.type = "range";
+  track.min = "0";
+  track.step = "1";
+  track.setAttribute("aria-label", "도식 단계");
+  const controls = element("div", "", "controls");
+  const output = element("div", "", "visual-status");
+  output.setAttribute("aria-live", "polite");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let frame = 0;
   let timer = null;
-  function update() {
-    display.textContent = frames[frame][0];
-    output.textContent = `${frame + 1}/${frames.length} · ${frames[frame][1]}`;
+
+  function draw() {
+    const item = modes[Number(mode.value)];
+    const current = item.frames[frame];
+    caption.textContent = item.title;
+    canvas.innerHTML = current.art;
     prev.disabled = frame === 0;
-    next.disabled = frame === frames.length - 1;
+    next.disabled = frame === item.frames.length - 1;
+    track.max = item.frames.length - 1;
+    track.value = frame;
+    track.setAttribute("aria-valuetext", `${current.step} / ${current.last} 단계`);
+    output.replaceChildren(prose("p", `${current.step} / ${current.last} · ${current.note}`));
   }
+
   function stop() {
     clearInterval(timer);
     timer = null;
     play.textContent = "재생";
+    output.setAttribute("aria-live", "polite");
   }
-  prev.addEventListener("click", () => { stop(); frame -= 1; update(); });
-  next.addEventListener("click", () => { stop(); frame += 1; update(); });
-  reducedMotion.addEventListener("change", () => {
-    if (reducedMotion.matches) stop();
-    play.hidden = reducedMotion.matches;
-  });
-  play.hidden = reducedMotion.matches;
+
+  function move(index) { stop(); frame = index; draw(); }
+
+  prev.addEventListener("click", () => move(frame - 1));
+  next.addEventListener("click", () => move(frame + 1));
+  track.addEventListener("input", () => move(Number(track.value)));
+  mode.addEventListener("change", () => move(0));
   play.addEventListener("click", () => {
     if (timer !== null) { stop(); return; }
-    frame = 0;
-    update();
-    play.textContent = "정지";
+    const final = modes[Number(mode.value)].frames.length - 1;
+    if (frame === final) { frame = 0; draw(); }
+    output.setAttribute("aria-live", "off");
+    play.textContent = "일시 정지";
     timer = setInterval(() => {
-      if (!figure.getClientRects().length || frame === frames.length - 1) { stop(); return; }
+      if (!figure.getClientRects().length || reduced.matches || document.hidden) { stop(); return; }
       frame += 1;
-      update();
-    }, 1150);
+      draw();
+      if (frame === final) stop();
+    }, 750);
+  });
+  play.hidden = reduced.matches;
+  // Read the preference on focus and before starting so detached cards have no global listeners.
+  controls.addEventListener("focusin", () => {
+    play.hidden = reduced.matches;
+    if (reduced.matches) stop();
   });
   controls.append(prev, play, next);
-  figure.append(display, controls, output);
-  update();
+  figure.append(caption, mode, canvas, track, controls, output);
+  draw();
   return figure;
 }
 
-function drawSampling(canvas, rate) {
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-  const left = 20;
-  const span = canvas.width - left * 2;
-  const mid = canvas.height / 2;
-  const samples = (frequency, time) => mid - 59 * Math.cos(2 * Math.PI * frequency * time);
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.strokeStyle = "#9aaac1";
-  ctx.beginPath();
-  ctx.moveTo(left, mid);
-  ctx.lineTo(left + span, mid);
-  ctx.stroke();
-  for (const [frequency, color] of [[4, "#15469e"], [2, "#a44418"]]) {
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    for (let x = 0; x <= span; x++) {
-      const y = samples(frequency, x / span);
-      if (x === 0) ctx.moveTo(left, y);
-      else ctx.lineTo(left + x, y);
-    }
-    ctx.stroke();
-    for (let i = 0; i <= rate; i++) {
-      ctx.beginPath();
-      ctx.arc(left + span * i / rate, samples(frequency, i / rate), frequency === 4 ? 6 : 3, 0, 2 * Math.PI);
-      ctx.stroke();
-    }
-  }
-}
+search.addEventListener("input", resetPage);
+guidePaper.addEventListener("change", resetPage);
+subject.addEventListener("change", resetPage);
+year.addEventListener("change", renderPapers);
+prevPage.addEventListener("click", () => movePage(-1));
+nextPage.addEventListener("click", () => movePage(1));
+window.addEventListener("hashchange", openNoteFromHash);
+renderNotes();
+renderPapers();
+openNoteFromHash();
