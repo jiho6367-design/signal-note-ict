@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="정보통신기사 필기 회차별 기출 출처와 신호노트의 핵심 풀이, 단계별 설명, 움직이는 도식.">
+  <title>신호노트 · 정보통신기사 필기</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="notes.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#notes">핵심 풀이로 이동</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="./">신호노트</a>
+      <nav aria-label="주 메뉴">
+        <a href="#notes">핵심 풀이</a>
+        <a href="#papers">기출 출처</a>
+        <a href="https://github.com/jiho6367-design/signal-note-ict">GitHub</a>
+      </nav>
+    </div>
+    <div class="wrap intro">
+      <div>
+        <h1>정보통신기사 필기</h1>
+        <p>기출은 회차별 출처에서 풀고, 막힌 개념은 핵심 한 줄과 단계별 풀이로 복습하세요.</p>
+      </div>
+      <div class="scope" aria-hidden="true">
+        <div class="wave"></div>
+        <div class="wave wave-delayed"></div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="notes" aria-labelledby="notes-title">
+      <div class="section-head">
+        <h2 id="notes-title">핵심 풀이</h2>
+        <label>개념 찾기 <input id="search" type="search" placeholder="예: 샤논, 표본화" autocomplete="off"></label>
+      </div>
+      <p id="results" role="status"></p>
+      <div id="note-list" class="notes"></div>
+    </section>
+    <section id="papers" aria-labelledby="papers-title">
+      <div class="section-head">
+        <div><h2 id="papers-title">기출 출처</h2><p>문제와 보기는 출처 사이트에서 열립니다.</p></div>
+        <label>연도 <select id="year"><option value="">전체</option></select></label>
+      </div>
+      <div id="paper-list" class="papers"></div>
+    </section>
+    <noscript><p>핵심 풀이와 회차 목록을 보려면 JavaScript를 켜 주세요. <a href="https://www.comcbt.com/xe/webhaesul/10153548">전자문제집 CBT 회차 모음</a></p></noscript>
+  </main>
+  <footer class="wrap footer"><a href="https://github.com/jiho6367-design/signal-note-ict">신호노트 공개판 소스</a></footer>
+</body>
+</html>
