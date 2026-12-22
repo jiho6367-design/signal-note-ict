@@ -46,6 +46,7 @@ h3 { font-size: 1.2rem; }
 .brand { font-size: 1.26rem; letter-spacing: -.03em; font-weight: 750; text-decoration: none; }
 .bar nav { display: flex; gap: 1.2rem; flex-wrap: wrap; }
 .bar nav a { color: #d8e6ff; font-size: .9rem; }
+.bar a:hover, .bar [aria-current="page"] { color: #fff; text-decoration-thickness: .13em; }
 .intro { padding-block: 3rem 3.3rem; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(10rem, .75fr); gap: 2rem; align-items: center; }
 .intro h1 { font-size: clamp(2.3rem, 6vw, 4rem); }
 .intro p { color: #d8e6ff; margin-top: .75rem; max-width: 34rem; }
@@ -99,6 +100,10 @@ li + li { margin-top: .4rem; }
   .notes { grid-template-columns: minmax(0, 1fr); }
   .section-head { flex-wrap: wrap; }
   .bar nav { gap: .5rem .85rem; }
+}
+@media (max-width: 440px) {
+  .bar { flex-wrap: wrap; gap: .4rem; padding-block: .8rem; }
+  .bar nav { width: 100%; justify-content: space-between; }
 }
 @media (max-width: 400px) {
   .paper { align-items: flex-start; flex-direction: column; }

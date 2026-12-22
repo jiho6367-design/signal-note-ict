@@ -6,6 +6,18 @@
 - 로컬에서는 저장소의 `index.html`을 브라우저에서 엽니다. 설치나 계정이 필요하지 않습니다.
 - `notes.js`에는 출처 링크가, `guides.js`에는 공개용 풀이가 있습니다. `diagrams/`의 각 파일은 해당 회차의 해설을 열 때 불러옵니다.
 
+## 내 과목으로 신호노트 만들기
+
+[제작 가이드](https://jiho6367-design.github.io/signal-note-ict/guide/)에서 **시작 파일 받기**를 누르면 통계 예제가 담긴 HTML 파일 한 개를 내려받습니다. [브라우저에서 예제를 열어](https://jiho6367-design.github.io/signal-note-ict/starter/) 먼저 편집해 봐도 됩니다.
+
+1. **제목 변경**으로 노트 이름을 바꾸고 **해설 추가**에서 분류, 제목, 핵심 풀이, 부가 설명과 출처를 적습니다. 필요하면 순서도나 막대그래프를 넣습니다.
+2. **적용**을 누르고 새 해설이 검색되는지 확인합니다. **HTML로 저장**을 눌러 내려받은 파일을 다시 열면 편집을 이어갈 수 있습니다.
+3. 공개하려면 [GitHub Pages 게시 순서](https://jiho6367-design.github.io/signal-note-ict/guide/#publish)에 따라 공개할 내용만 담은 파일을 올립니다.
+
+AI와 함께 만들 때는 [과목별 프롬프트](https://jiho6367-design.github.io/signal-note-ict/guide/#prompts)와 [프로젝트 지침·스킬 사용법](https://jiho6367-design.github.io/signal-note-ict/guide/#skills)을 참고하세요. [시작 파일의 코드](starter/index.html)에는 예제 데이터, 화면, 편집과 저장 기능이 함께 들어 있습니다.
+
+Codex로 해설을 자주 추가한다면 가이드에서 과목별 `AGENTS.md`와 [공개용 study-note 스킬](guide/study-note/SKILL.md)을 받을 수 있습니다. 스킬을 쓰려면 작업 폴더에 `.agents/skills/study-note/SKILL.md`로 저장하세요. 시작 파일은 AI 없이도 편집할 수 있습니다.
+
 ## 자료 출처
 
 2020~2021년 기출은 전자문제집 CBT, 2022~2023년 기출복원은 문어CBT 회차별 원문으로 연결됩니다. 문제 본문과 보기는 출처 사이트에서 볼 수 있습니다.

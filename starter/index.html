@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="ko" data-starter>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>나의 통계 노트</title>
+  <style>
+    :root {
+      --ink: #132b47;
+      --muted: #52657a;
+      --brand: #164da8;
+      --line: #cbd8e7;
+      --soft: #f0f5fb;
+      --teal: #006e64;
+      --warm: #984023;
+      font: 17px/1.7 "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--soft);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    * { box-sizing: border-box; }
+    body, h1, h2, p, figure { margin: 0; }
+    body { padding-bottom: 3rem; }
+    h1, h2 { line-height: 1.3; letter-spacing: -.038em; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.55rem); }
+    h2 { font-size: 1.27rem; }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    input, textarea, select {
+      width: 100%; min-width: 0; display: block; background: white;
+      border: 1px solid #95aac4; border-radius: .36rem; padding: .45rem .65rem;
+      font-size: 1rem;
+    }
+    textarea { resize: vertical; line-height: 1.5; }
+    button {
+      cursor: pointer; border-radius: .38rem; padding: .53rem .9rem; background: white;
+      border: 1px solid #9fb3ce; font-size: .9rem; font-weight: 650; line-height: 1.4;
+    }
+    button:hover { background: #e6f0ff; }
+    button.strong { color: white; background: var(--brand); border-color: var(--brand); }
+    button.strong:hover { background: #0f3880; }
+    a { color: var(--brand); text-underline-offset: .2em; }
+    :focus-visible { outline: 3px solid #c35713; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(54rem, calc(100% - 2.5rem)); margin-inline: auto; }
+    header { background: #102447; color: white; padding-block: 1.55rem 1.65rem; }
+    .title-line, .actions, .note-head, .status, .controls, .dialog-buttons {
+      display: flex; flex-wrap: wrap; align-items: center; gap: .55rem;
+    }
+    .title-line, .note-head, .status { justify-content: space-between; }
+    .title-line { gap: 1rem; }
+    .title-line h1 { flex: 1 1 14rem; }
+    header button { background: transparent; border-color: #91a9d1; }
+    header button:hover { background: #254575; }
+    #save { color: #102447; background: #fff; border-color: white; }
+    #save:hover { background: #e1ebfc; }
+    #save-message { color: #d0e1ff; margin-top: .55rem; font-size: .85rem; }
+    #guide-link { color: #fff; font-size: .85rem; }
+    .filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: .8rem; margin-top: 1.2rem; }
+    label { display: block; font-size: .89rem; font-weight: 650; }
+    label input, label textarea, label select { font-weight: 400; margin-top: .18rem; }
+    .status { min-height: 2.8rem; margin: .15rem 0; color: var(--muted); font-size: .87rem; }
+    .status button { background: none; border: 0; padding: .35rem; text-decoration: underline; color: var(--brand); }
+    #notes { display: grid; gap: 1rem; }
+    .note { min-width: 0; background: white; border: 1px solid var(--line); border-radius: .65rem; padding: clamp(1rem, 3vw, 1.6rem); }
+    .category { color: var(--teal); font-size: .88rem; font-weight: 700; }
+    .controls button { font-size: .83rem; padding: .32rem .66rem; }
+    .note h2 { margin: .42rem 0 .45rem; }
+    .core { font-size: 1.04rem; }
+    details { margin-top: .74rem; border-top: 1px solid var(--line); padding-top: .72rem; }
+    summary { width: fit-content; color: var(--brand); font-weight: 700; cursor: pointer; }
+    ol { margin: .65rem 0 0; padding-left: 1.5rem; }
+    li { padding-left: .25rem; }
+    li::marker { color: var(--brand); font-weight: 650; }
+    li + li { margin-top: .35rem; }
+    figure { margin-top: 1rem; padding: 1rem; border-radius: .5rem; background: #f1f6fc; }
+    figcaption { font-weight: 700; font-size: .95rem; margin-bottom: .7rem; }
+    .bars { display: grid; gap: .35rem; }
+    .bar-row { display: grid; grid-template-columns: minmax(3rem, 20%) minmax(1rem, 1fr) auto; align-items: center; gap: .7rem; font-size: .91rem; font-variant-numeric: tabular-nums; }
+    @supports (grid-template-columns: subgrid) {
+      .bars { grid-template-columns: minmax(3rem, 20%) minmax(1rem, 1fr) minmax(min-content, max-content); column-gap: .7rem; }
+      .bar-row { grid-column: 1 / -1; grid-template-columns: subgrid; }
+      .bar-row b { text-align: right; }
+    }
+    .track { height: .86rem; background: #d9e4f2; border-radius: .14rem; overflow: hidden; }
+    .fill { height: 100%; background: #2475ae; }
+    .bar-row:last-child .fill { background: var(--teal); }
+    .flow { padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; list-style-type: none; }
+    .flow li { margin: 0; min-width: 0; max-width: 100%; border: 1px solid #acc4de; background: white; border-radius: .35rem; padding: .45rem .7rem; position: relative; }
+    .flow li + li::before { content: "→"; position: absolute; top: 50%; transform: translateY(-50%); left: -1.45rem; color: var(--brand); }
+    .source { margin-top: .75rem; font-size: .86rem; color: var(--muted); }
+    .source a { margin-inline-start: .5rem; }
+    .small { display: block; font-size: .82rem; font-weight: 400; color: var(--muted); }
+    dialog { color: var(--ink); width: min(36rem, calc(100% - 1.5rem)); max-height: 90dvh; padding: 0; border: 0; border-radius: .75rem; scroll-padding-block: 1rem 4.5rem; }
+    dialog::backdrop { background: #0c2347aa; }
+    dialog form { padding: 1.25rem; display: grid; gap: .75rem; }
+    .dialog-buttons { justify-content: flex-end; position: sticky; bottom: 0; background: white; padding-block: .5rem; border-top: 1px solid var(--line); }
+    .sub-fields { display: grid; gap: .7rem; }
+    #remove-confirm { color: white; background: var(--warm); border-color: var(--warm); }
+    @media (max-width: 620px) {
+      :root { font-size: 16px; }
+      .wrap { width: calc(100% - 1.75rem); }
+      .title-line { align-items: start; flex-direction: column; }
+      .title-line h1 { flex: auto; }
+      .actions { gap: .4rem; }
+      .actions button { padding-inline: .6rem; }
+      .filters { grid-template-columns: 1fr; gap: .5rem; }
+      .controls button { min-height: 2.35rem; }
+      .flow { display: grid; gap: 1.55rem; text-align: center; }
+      .flow li + li::before { content: "↓"; top: -1.75rem; transform: none; left: calc(50% - .5rem); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="title-line">
+        <h1 id="book-title">나의 통계 노트</h1>
+        <div class="actions" id="editor">
+          <button id="rename" type="button">제목 변경</button>
+          <button id="add" type="button">해설 추가</button>
+          <button id="save" type="button">HTML로 저장</button>
+        </div>
+      </div>
+      <p id="save-message" role="status">수정한 내용은 이 창에서만 보여요. 닫기 전에 HTML로 저장하세요.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="filters">
+      <label>분류
+        <select id="category"><option value="">전체 분류</option></select>
+      </label>
+      <label>해설 찾기
+        <input id="search" type="search" autocomplete="off" placeholder="제목이나 설명 속 단어">
+      </label>
+    </div>
+    <div class="status">
+      <span id="count" role="status"></span>
+      <button id="reset" type="button" hidden>검색과 분류 초기화</button>
+    </div>
+    <section id="notes" aria-label="학습 해설"></section>
+    <noscript>이 파일을 쓰려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
+  </main>
+  <dialog id="rename-dialog" aria-labelledby="rename-heading">
+    <form id="rename-form">
+      <h2 id="rename-heading">제목 변경</h2>
+      <label>노트 제목<input name="book" required autofocus></label>
+      <div class="dialog-buttons">
+        <button type="button" data-cancel>취소</button>
+        <button class="strong" type="submit">적용</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="edit-dialog" aria-labelledby="edit-heading">
+    <form id="note-form">
+      <h2 id="edit-heading">해설 추가</h2>
+      <label>분류<input name="category" list="category-list" required autofocus placeholder="영어 문법"></label>
+      <datalist id="category-list"></datalist>
+      <label>해설 제목<input name="title" required placeholder="영어 문장의 기본 어순"></label>
+      <label>핵심 풀이<textarea name="core" rows="2" required placeholder="가장 먼저 기억할 내용을 한 줄로 적으세요."></textarea></label>
+      <label>부가 설명 <span class="small">줄을 바꾸면 다음 단계로 이어집니다.</span>
+        <textarea name="steps" rows="4" required placeholder="뜻이나 조건을 먼저 설명하세요.&#10;이어서 직접 만든 예시로 풀어 보세요."></textarea>
+      </label>
+      <label>도식
+        <select name="kind">
+          <option value="none">없음</option>
+          <option value="flow">순서도</option>
+          <option value="bars">막대그래프</option>
+        </select>
+      </label>
+      <div id="visual-fields" class="sub-fields" hidden>
+        <label>도식 제목<input name="caption" placeholder="문장의 순서"></label>
+        <label>도식 내용 <span id="visual-hint" class="small"></span>
+          <textarea name="items" rows="3" aria-describedby="visual-hint"></textarea>
+        </label>
+      </div>
+      <label>출처<input name="source" required placeholder="직접 만든 예문 또는 참고 자료명과 쪽수"></label>
+      <label>원문 링크 (선택)<input name="url" type="url" placeholder="https://"></label>
+      <div class="dialog-buttons">
+        <button type="button" data-cancel>취소</button>
+        <button class="strong" type="submit">적용</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="remove-dialog" aria-labelledby="remove-heading">
+    <form id="remove-form">
+      <h2 id="remove-heading">해설 삭제</h2>
+      <p id="remove-message"></p>
+      <div class="dialog-buttons">
+        <button type="button" data-cancel autofocus>취소</button>
+        <button type="submit" id="remove-confirm">삭제</button>
+      </div>
+    </form>
+  </dialog>
+  <!-- 화면에서 편집하거나 아래 데이터에서 제목과 해설을 바꿀 수 있습니다. -->
+  <script id="book-data" type="application/json">
+  {
+    "title": "나의 통계 노트",
+    "notes": [
+      {
+        "category": "대표값",
+        "title": "평균과 중앙값은 왜 달라질까?",
+        "core": "하루 평균 독서 시간은 8분, 중앙값은 4분입니다. 금요일에 읽은 26분이 평균을 끌어올렸어요.",
+        "steps": [
+          "월요일부터 금요일까지 각각 2분, 3분, 4분, 5분, 26분을 읽었다고 해 봅시다.",
+          "평균은 전체 시간을 날짜 수로 나눈 값입니다. 합계가 2 + 3 + 4 + 5 + 26 = 40분이므로 하루 평균은 40 ÷ 5 = 8분입니다.",
+          "중앙값은 읽은 시간을 작은 값부터 나열했을 때 가운데 있는 4분입니다. 자료가 짝수 개라면 가운데 두 값의 평균을 구합니다.",
+          "금요일에 6분만 읽었다면 합계는 20분이고 평균도 4분입니다. 두 경우 모두 가운데 값은 4분이에요."
+        ],
+        "kind": "bars",
+        "caption": "요일별 독서 시간 (분)",
+        "items": ["월=2", "화=3", "수=4", "목=5", "금=26"],
+        "source": "직접 만든 독서 기록 예시 · 정의는 NIST 통계 핸드북 1.3.5.1절 참고",
+        "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm"
+      },
+      {
+        "category": "자료의 퍼짐",
+        "title": "가장 오래 읽은 날과 짧게 읽은 날의 차이",
+        "core": "가장 큰 값에서 가장 작은 값을 빼면 자료의 범위를 구할 수 있어요. 이 기록의 범위는 24분입니다.",
+        "steps": [
+          "다섯 날의 기록 2분, 3분, 4분, 5분, 26분에서 가장 큰 값은 26분이고 가장 작은 값은 2분입니다.",
+          "두 값의 차이는 26 − 2 = 24분입니다. 가운데 세 값이 달라져도 최솟값과 최댓값이 같으면 범위가 같습니다."
+        ],
+        "kind": "flow",
+        "caption": "범위 계산 순서",
+        "items": ["최댓값 26분", "최솟값 2분 빼기", "범위 24분"],
+        "source": "직접 만든 독서 기록 예시",
+        "url": ""
+      }
+    ]
+  }
+  </script>
+  <script>
+    "use strict";
+    // Keep a clean copy so saved files never include the search or a draft in a form.
+    const template = document.documentElement.cloneNode(true);
+    const book = JSON.parse(document.getElementById("book-data").textContent);
+    const editable = location.protocol === "file:" || template.hasAttribute("data-starter");
+    const title = document.getElementById("book-title");
+    const category = document.getElementById("category");
+    const search = document.getElementById("search");
+    const list = document.getElementById("notes");
+    const reset = document.getElementById("reset");
+    const status = document.getElementById("save-message");
+    const editor = document.getElementById("edit-dialog");
+    const form = document.getElementById("note-form");
+    const fields = form.elements;
+    const renameDialog = document.getElementById("rename-dialog");
+    const renameForm = document.getElementById("rename-form");
+    const removeDialog = document.getElementById("remove-dialog");
+    let activeNote = null;
+    let dirty = false;
+
+    function make(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text !== undefined) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    function webLink(value) {
+      if (!value) return null;
+      try {
+        const url = new URL(value);
+        if (url.protocol === "https:" && !url.username && !url.password) return url.href;
+      } catch {
+        return null;
+      }
+      return null;
+    }
+
+    function parseBar(line) {
+      const match = /^([^=]+)=\s*(\d+(?:\.\d+)?)$/.exec(line);
+      if (!match || !match[1].trim() || !Number.isFinite(Number(match[2]))) return null;
+      return { label: match[1].trim(), value: Number(match[2]), text: match[2] };
+    }
+
+    function makeFigure(note) {
+      const figure = make("figure");
+      figure.append(make("figcaption", note.caption));
+      if (note.kind === "flow") {
+        const flow = make("ol", undefined, "flow");
+        for (const item of note.items) flow.append(make("li", item));
+        figure.append(flow);
+      } else {
+        const rows = note.items.map(parseBar);
+        const maximum = Math.max(...rows.map(row => row.value));
+        const bars = make("div", undefined, "bars");
+        for (const row of rows) {
+          const line = make("div", undefined, "bar-row");
+          const track = make("div", undefined, "track");
+          const fill = make("div", undefined, "fill");
+          fill.style.width = (maximum ? row.value / maximum * 100 : 0) + "%";
+          track.append(fill);
+          line.append(make("span", row.label), track, make("b", row.text));
+          bars.append(line);
+        }
+        figure.append(bars);
+      }
+      return figure;
+    }
+
+    function card(note, expanded) {
+      const article = make("article", undefined, "note");
+      const header = make("div", undefined, "note-head");
+      header.append(make("span", note.category, "category"));
+      if (editable) {
+        const controls = make("div", undefined, "controls");
+        const edit = make("button", "편집");
+        const remove = make("button", "삭제");
+        edit.addEventListener("click", () => openEditor(note));
+        remove.addEventListener("click", () => {
+          activeNote = note;
+          document.getElementById("remove-message").textContent = "‘" + note.title + "’ 해설을 지울까요?";
+          removeDialog.showModal();
+        });
+        controls.append(edit, remove);
+        header.append(controls);
+      }
+      const heading = make("h2", note.title);
+      const explanation = make("details");
+      explanation.open = expanded;
+      const steps = make("ol");
+      for (const step of note.steps) steps.append(make("li", step));
+      explanation.append(make("summary", "부가 설명"), steps);
+      if (note.kind !== "none") explanation.append(makeFigure(note));
+      const source = make("p", "출처 · " + note.source, "source");
+      const url = webLink(note.url);
+      if (url) {
+        const link = make("a", "원문 보기");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noreferrer";
+        source.append(link);
+      }
+      article.append(header, heading, make("p", note.core, "core"), explanation, source);
+      return article;
+    }
+
+    function normalize(text) {
+      return text.toLocaleLowerCase("ko").replace(/\s/g, "");
+    }
+
+    function render(focusNote) {
+      const query = normalize(search.value);
+      const matches = book.notes.filter(note => {
+        if (category.value && category.value !== note.category) return false;
+        const parts = [note.category, note.title, note.core, ...note.steps, note.caption, ...note.items, note.source];
+        return parts.some(part => normalize(part).includes(query));
+      });
+      reset.hidden = !query && !category.value;
+      document.getElementById("count").textContent = "해설 " + matches.length + "개";
+      list.replaceChildren();
+      if (!matches.length) {
+        const message = book.notes.length ? "일치하는 해설이 없어요. 검색과 분류를 초기화해 보세요."
+          : editable ? "해설 추가를 눌러 첫 주제를 적어 보세요." : "등록한 해설이 없습니다.";
+        list.append(make("p", message));
+      }
+      for (const [index, note] of matches.entries()) {
+        const article = card(note, focusNote ? note === focusNote : index === 0);
+        list.append(article);
+        if (note === focusNote) {
+          const heading = article.querySelector("h2");
+          heading.tabIndex = -1;
+          heading.focus();
+        }
+      }
+    }
+
+    function refresh(focusNote) {
+      title.textContent = document.title = book.title;
+      const categories = [...new Set(book.notes.map(note => note.category))];
+      category.replaceChildren(new Option("전체 분류", ""));
+      const suggestions = document.getElementById("category-list");
+      suggestions.replaceChildren();
+      for (const value of categories) {
+        category.add(new Option(value, value));
+        suggestions.append(new Option(value, value));
+      }
+      search.value = "";
+      render(focusNote);
+    }
+
+    function changed(message) {
+      dirty = true;
+      status.textContent = message + " 파일에 남기려면 HTML로 저장하세요.";
+    }
+
+    function updateVisualFields() {
+      const visible = fields.kind.value !== "none";
+      document.getElementById("visual-fields").hidden = !visible;
+      fields.caption.disabled = fields.items.disabled = !visible;
+      fields.caption.required = fields.items.required = visible;
+      fields.items.setCustomValidity("");
+      const bars = fields.kind.value === "bars";
+      document.getElementById("visual-hint").textContent = bars
+        ? "이름=숫자 형식으로 한 줄에 한 항목씩 적으세요. 단위는 도식 제목에 씁니다."
+        : "한 줄에 한 단계씩 적으세요. 위에서부터 화살표로 연결됩니다.";
+      fields.items.placeholder = bars ? "월=2\n화=3" : "주어\n동사\n목적어";
+    }
+
+    function openEditor(note) {
+      activeNote = note;
+      form.reset();
+      for (const field of form.querySelectorAll("input, textarea, select")) field.setCustomValidity("");
+      document.getElementById("edit-heading").textContent = note ? "해설 편집" : "해설 추가";
+      if (note) {
+        for (const key of ["category", "title", "core", "kind", "caption", "source", "url"]) {
+          fields.namedItem(key).value = note[key];
+        }
+        fields.steps.value = note.steps.join("\n");
+        fields.items.value = note.items.join("\n");
+      } else {
+        fields.category.value = category.value;
+      }
+      updateVisualFields();
+      editor.showModal();
+      editor.scrollTop = 0;
+    }
+
+    function lines(value) {
+      return value.split("\n").map(line => line.trim()).filter(Boolean);
+    }
+
+    function validateText(target) {
+      for (const field of target.querySelectorAll("[required]:enabled")) {
+        if (field.value.trim()) continue;
+        field.setCustomValidity("공백 이외의 내용을 입력하세요.");
+        field.reportValidity();
+        return false;
+      }
+      return true;
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!validateText(form)) return;
+      const kind = fields.kind.value;
+      const items = kind === "none" ? [] : lines(fields.items.value);
+      if (kind !== "none" && items.length < 2) {
+        fields.items.setCustomValidity("두 항목 이상을 서로 다른 줄에 입력하세요.");
+        fields.items.reportValidity();
+        return;
+      }
+      if (kind === "bars" && items.some(line => !parseBar(line))) {
+        fields.items.setCustomValidity("각 줄에 ‘월=2’처럼 이름과 0 이상의 숫자를 입력하세요.");
+        fields.items.reportValidity();
+        return;
+      }
+      const url = fields.url.value.trim();
+      if (url && !webLink(url)) {
+        fields.url.setCustomValidity("로그인 정보가 없는 https:// 주소를 입력하세요.");
+        fields.url.reportValidity();
+        return;
+      }
+      const note = {
+        category: fields.category.value.trim(),
+        title: fields.namedItem("title").value.trim(),
+        core: fields.core.value.trim(),
+        steps: lines(fields.steps.value),
+        kind,
+        caption: kind === "none" ? "" : fields.caption.value.trim(),
+        items,
+        source: fields.source.value.trim(),
+        url
+      };
+      const index = book.notes.indexOf(activeNote);
+      if (index < 0) book.notes.push(note);
+      else book.notes[index] = note;
+      editor.close();
+      changed(index < 0 ? "해설을 추가했어요." : "해설을 수정했어요.");
+      refresh(note);
+    });
+
+    document.getElementById("add").addEventListener("click", () => openEditor(null));
+    document.getElementById("rename").addEventListener("click", () => {
+      renameForm.elements.book.value = book.title;
+      renameForm.elements.book.setCustomValidity("");
+      renameDialog.showModal();
+    });
+    renameForm.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!validateText(renameForm)) return;
+      book.title = renameForm.elements.book.value.trim();
+      title.textContent = document.title = book.title;
+      renameDialog.close();
+      changed("노트 제목을 바꿨어요.");
+    });
+    document.getElementById("remove-form").addEventListener("submit", event => {
+      event.preventDefault();
+      book.notes = book.notes.filter(note => note !== activeNote);
+      removeDialog.close();
+      changed("해설을 삭제했어요.");
+      refresh();
+      document.getElementById("add").focus();
+    });
+    for (const button of document.querySelectorAll("[data-cancel]")) {
+      button.addEventListener("click", () => button.closest("dialog").close());
+    }
+    for (const field of document.querySelectorAll("dialog input, dialog textarea")) {
+      field.addEventListener("input", () => field.setCustomValidity(""));
+    }
+    fields.kind.addEventListener("change", updateVisualFields);
+    category.addEventListener("change", () => render());
+    search.addEventListener("input", () => render());
+    reset.addEventListener("click", () => { refresh(); search.focus(); });
+    document.getElementById("save").addEventListener("click", () => {
+      const snapshot = template.cloneNode(true);
+      snapshot.removeAttribute("data-starter");
+      snapshot.querySelector("title").textContent = book.title;
+      snapshot.querySelector("#book-title").textContent = book.title;
+      // A literal '<' inside the data must never be interpreted as the end of the script.
+      snapshot.querySelector("#book-data").textContent = JSON.stringify(book, null, 2).replaceAll("<", "\\u003c");
+      const html = "<!doctype html>\n" + snapshot.outerHTML;
+      const url = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }));
+      const download = make("a");
+      download.href = url;
+      download.download = "index.html";
+      document.body.append(download);
+      download.click();
+      download.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      dirty = false;
+      status.textContent = "다운로드한 HTML 파일을 열어 확인하세요. 검색으로 가려진 해설도 모두 들어 있습니다.";
+    });
+    window.addEventListener("beforeunload", event => {
+      if (!dirty) return;
+      event.preventDefault();
+      event.returnValue = true;
+    });
+    if (location.protocol === "https:" && template.hasAttribute("data-starter")) {
+      const guide = make("a", "내 과목으로 바꾸는 방법 ↗");
+      guide.id = "guide-link";
+      guide.href = "../guide/index.html#start";
+      guide.target = "_blank";
+      guide.rel = "noopener";
+      status.after(guide);
+    }
+    document.getElementById("editor").hidden = !editable;
+    status.hidden = !editable;
+    refresh();
+  </script>
+</body>
+</html>
