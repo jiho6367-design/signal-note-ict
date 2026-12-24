@@ -283,6 +283,117 @@
       .quiz-room button{min-height:42px;font-size:.87rem;padding:.5rem .6rem}
       #paper .actions button{flex:1 1 auto}
     }
+    #study-tools{display:flex;flex-wrap:wrap;align-items:stretch;gap:.45rem;margin:1.15rem 0 .8rem}
+    #planner #study-tools button{flex:1 1 auto;background:transparent;border:0;border-bottom:2px solid #bed1ee;border-radius:0;color:#27477f;font-size:.9rem;font-weight:690}
+    #planner #study-tools button:hover{background:#eaf2ff;color:var(--brand);border-color:var(--brand)}
+    #mission{display:flex;flex-wrap:wrap;align-items:stretch;gap:1rem;margin:.8rem 0 1.15rem}
+    #mission .mission-summary{flex:2 1 20rem;padding:1.2rem 1.3rem;background:#e7efff;border-radius:1rem;color:#142f64}
+    #mission .goal-card{flex:1 1 13rem;padding:.95rem 1.2rem;background:#e3f5f2;border-radius:1rem;color:#124f49}
+    #mission h2{font-size:1.2rem}
+    #mission p{margin:.4rem 0}
+    .mission-summary .actions{align-items:center;margin-top:.85rem}
+    #mission .goal-card progress{accent-color:#007568}
+    #mission .goal-card button{border:0;background:transparent;text-decoration:underline;text-underline-offset:.25rem;color:inherit;padding:.15rem 0}
+    #mission .small{color:#38556b}
+    .meter{font-size:.88rem;padding-block:.35rem}
+    .meter progress{display:block;width:100%;height:.69rem;accent-color:var(--brand);margin-top:.35rem}
+    .filters-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-block:.8rem;align-items:end}
+    .study-room{width:min(52rem,calc(100% - 1.25rem))}
+    .study-room h3{font-size:1.12rem;margin:1rem 0 .65rem}
+    .study-room h3:first-child{margin-top:0}
+    .study-room .actions,#results .actions{margin:.75rem 0;align-items:center}
+    .study-room .actions>button{min-width:0}
+    .study-room input,.study-room select{min-height:2.55rem}
+    .study-room .room-body>label{margin-block:.8rem}
+    .study-room .room-body>label:first-child{margin-top:0}
+    .study-room .room-body>label:last-child{margin-bottom:0}
+    .study-room details summary{margin-bottom:.5rem}
+    .study-room details[open]{padding-bottom:.55rem}
+    .check{display:flex;align-items:center;gap:.55rem;font-weight:550;cursor:pointer;margin:.45rem 0}
+    .check input{accent-color:var(--brand);width:1.1rem;height:1.1rem;min-height:0;flex:none;margin:0}
+    .preserve{white-space:pre-wrap}
+    .week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;font-size:.82rem;text-align:center;gap:.35rem;padding:1rem 0;border-block:1px solid var(--line);font-variant-numeric:tabular-nums}
+    .week-grid i{display:block;background:#6c94ec;border-radius:.25rem .25rem 0 0;margin:.3rem auto;width:55%}
+    .week-grid div:last-child i{background:var(--brand)}
+    .mission-item{padding:.7rem 0;border-bottom:1px solid var(--line)}
+    .mission-item b{display:block;margin:.2rem 0}
+    .mission-item .actions{margin:.35rem 0}
+    #planner .link-btn{border:none;background:transparent;text-decoration:underline;text-underline-offset:.25rem;color:var(--brand);padding:.3rem 0}
+    .tools .actions{margin:.25rem 0 .65rem;gap:.4rem}
+    .tools button,.study-room .mission-item button{font-size:.82rem;padding:.42rem .62rem;color:#314f78;border-color:var(--line)}
+    .tools [aria-pressed=true],.chapters-list [aria-pressed=true]{color:#1645ae;border-color:#789eed;background:#eaf1ff}
+    .tools .tool-status:empty{display:none}
+    .tools>.check{margin-top:0;font-size:.83rem}
+    #paper details,#single-fields details,.common-meta{margin:.25rem 0 .75rem}
+    #paper h3{margin-bottom:.65rem}
+    #paper .question{font-size:calc(var(--question-size,1rem)*1.23)}
+    .question,.option,#paper form input,.preserve,.answer-panel p,.reading-pane{font-size:var(--question-size,1rem)}
+    .answer-panel h4{margin:.85rem 0 .15rem}
+    .answer-panel h4+p{margin-top:0}
+    .table-wrap,.reading-pane{overflow:auto;max-width:100%;margin:.7rem 0}
+    .table-wrap table{border-collapse:collapse;min-width:100%;font-variant-numeric:tabular-nums}
+    .table-wrap td,.table-wrap th{padding:.5rem .65rem;border:1px solid var(--line);min-width:6rem}
+    .table-wrap th{background:var(--soft)}
+    .table-wrap caption{text-align:left;font-size:.88rem;color:var(--muted);margin-bottom:.35rem}
+    .reading-pane{max-height:65dvh}
+    .reading-pane img,.reading-pane iframe{display:block;width:100%;border:0}
+    .reading-pane iframe{height:62dvh}
+    .study-room video,.study-room audio{width:100%;max-height:55dvh;display:block;margin:.75rem 0}
+    .study-room .page-input{width:5rem}
+    .study-room .time-input{width:6rem}
+    .chapters-list{display:grid;gap:.4rem;max-height:18rem;overflow:auto}
+    .chapters-list button{text-align:left}
+    .study-room.wide{width:98vw;max-width:98vw;max-height:98dvh}
+    .wide .reading-pane{max-height:78dvh}
+    .wide iframe{height:76dvh}
+    .scene-body{display:grid;gap:.48rem;margin:.9rem 0}
+    .step-node{border:1px solid var(--line);background:white;border-radius:.6rem;display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.65rem 1rem}
+    .step-node .track{flex:1;min-width:15%}
+    .step-node[aria-current]{color:#174591;border-color:var(--brand);background:#dfebff;font-weight:720}
+    .step-node[aria-current] .fill{background:var(--teal)}
+    .wide .scene{font-size:1.3rem}
+    .scene input[type=range]{padding:0;accent-color:var(--brand)}
+    .scene select{width:auto;min-width:6rem}
+    .scene .actions button:first-child{background:var(--brand);color:white}
+    .room-body:has(#my-answer){scroll-padding-top:5rem}
+    .q-fields details[open]>summary{margin-bottom:.5rem}
+    .night{color-scheme:dark;--ink:#e4ebfc;--muted:#b4c3da;--brand:#9abaFF;--teal:#8fe0cb;--soft:#111d32;--line:#3c5170;--warm:#ffbd96}
+    .night :is(header,.room-top,.plan-box,.note,dialog,.dialog-buttons,figure,.step-node,.tools button,#mission .mission-summary,#mission .goal-card){background:#192944;color:var(--ink);border-color:var(--line)}
+    .night header::before{opacity:.13}
+    .night :is(input,textarea,select,button,.controls button,.option,#planner #dates .rest,#planner #dates .rest small,.flow li){background:#213454;color:var(--ink);border-color:#567097}
+    .night :is(.core,#save-message,#mission .small,.study-room .mission-item button){color:var(--ink)}
+    .night :is(.strong,#save,.scene .actions button:first-child,#planner #dates [aria-pressed="true"],#planner #dates [aria-pressed="true"] small,.sheet [aria-current]){background:#315fce;color:white;border-color:#92b2ff}
+    .night :is(button:hover,header button:hover,#planner #study-tools button:hover){background:#36527f;color:white}
+    .night :is(.category,.answer-panel,.sheet .picked,.step-node[aria-current],#preview,#legacy,#groups .actions button,#planner #study-tools button,.tools [aria-pressed=true],.option:has(:checked),.chapters-list [aria-pressed=true]){background:#1c3e51;color:#b1f5e5}
+    .night :is(.answer-panel.miss,.assignment button+button){background:#482d2c;color:#ffe0c4}
+    .night :is(.fail,.problem,#timer.urgent,#plan-alert){color:#ffb79b}
+    .night #results [aria-pressed=true]{background:#25467d;color:white}
+    .night #tasks button.solve,.night #tasks button.neutral,.night #results button[aria-pressed=false]{color:#dbe9ff;background:#224478}
+    .night .assignment button:first-child{color:#114b44}
+    .night .sheet [aria-current]{background:#315fce;color:white}
+    @media(max-width:670px){
+      .filters-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+      .filters-grid label{min-width:0}
+      .filters-grid select{padding:.45rem .3rem}
+      .study-room{width:calc(100% - .8rem)}
+      .study-room .room-body{padding:1rem .85rem}
+      .week-grid{gap:.16rem;font-size:.75rem}
+      #study-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem}
+      #planner #study-tools button{padding:.6rem .2rem;font-size:.86rem}
+      #mission{gap:.7rem}
+      #mission .mission-summary,#mission .goal-card{padding:1rem}
+      #paper .tools button{min-height:36px;padding:.4rem .45rem;font-size:.78rem}
+      .tools .actions{gap:.28rem}
+      .scene{padding:.65rem}
+      .scene .actions{gap:.3rem}
+      .step-node{padding:.6rem}
+    }
+    #paper .tools .actions button{flex:0 1 auto;line-height:1.25}
+    #paper .tools .actions{gap:.32rem}
+    #paper .tools .actions button:nth-last-child(-n+2){font-size:1rem;min-width:2rem}
+    #paper .tools .actions button:nth-last-child(2){margin-left:auto}
+    .night #planner #study-tools button:hover{color:white}
+    @media(max-width:400px){#paper .tools .actions button{font-size:.76rem;padding:.38rem .27rem}#paper .tools .actions{gap:.2rem}}
   </style>
 </head>
 <body>
@@ -318,6 +429,12 @@
           <input type="file" id="restore-file" accept=".json" hidden>
         </div>
       </div>
+      <nav id="study-tools" aria-label="개인 학습 도구">
+        <button id="open-practice">문제 찾기·혼합 연습</button><button id="open-papers">회차·모의고사</button>
+        <button id="open-pins">즐겨찾기·오답</button><button id="open-library">개념·손필기·강의</button>
+        <button id="open-stats">학습 통계</button><button id="open-options">설정·복구</button>
+      </nav>
+      <section id="mission" aria-label="오늘의 미션"></section>
       <div id="resume" hidden class="plan-box" role="status"></div>
       <details class="plan-box" id="settings" open>
         <summary>계획 설정</summary>
@@ -326,15 +443,17 @@
             <label>시작일<input id="start-day" type="date" required></label>
             <label>시험일<input id="exam-day" type="date" required></label>
             <label>목표 회독 수<input id="rounds" type="number" min="1" max="30" value="2" required></label>
-            <label>평일 공부 시간 (분)<input id="weekday" type="number" min="0" max="1440" value="60" required></label>
-            <label>주말 공부 시간 (분)<input id="weekend" type="number" min="0" max="1440" value="120" required></label>
-            <label>최대 집중 시간 (분)<input id="block" type="number" min="1" max="1440" value="50" required></label>
+            <label>평일 공부 시간 (분)<input id="weekday" type="number" min="0" max="1440" value="60" placeholder="자동 추천"></label>
+            <label>주말 공부 시간 (분)<input id="weekend" type="number" min="0" max="1440" value="120" placeholder="자동 추천"></label>
+            <label>최대 집중 시간 (분)<input id="block" type="number" min="1" max="1440" value="50" placeholder="자동 추천"></label>
           </div>
           <fieldset><legend>매주 쉬는 요일</legend><div id="weekdays"></div></fieldset>
           <div class="actions"><label>추가로 쉬는 날<input type="date" id="rest-date"></label><button type="button" id="rest-add">휴일 추가</button></div>
           <div id="rest-list" class="actions"></div>
-          <p class="small">시험 전날까지 배정합니다. 0분인 날은 쉽니다. 지난 과제와 완료 기록을 유지하고 남은 분량을 공부 시간에 비례해 다시 나눕니다.</p>
-          <button class="strong">계획 적용</button>
+          <p class="small">시험 전날까지 배정합니다. 시간 칸을 비우면 추천값을 쓰고, 0분인 날은 쉽니다. 지난 과제와 완료 기록을 유지하고 남은 분량을 공부 시간에 비례해 다시 나눕니다.</p>
+          <div class="actions"><button class="strong">계획 적용</button><button id="suggest-time" type="button">시간 자동 추천</button></div>
+          <label class="check"><input id="ox-separate" type="checkbox"> OX는 보조 학습으로 한 번만 배정</label>
+          <p id="estimate" role="status" class="small"></p>
         </form>
       </details>
       <details class="plan-box" id="bank" open>
@@ -346,6 +465,10 @@
             <label>교재·세트 이름<input id="group" maxlength="80" placeholder="예시 · 수학 1단원" required></label>
             <label>추가 방식<select id="mode"><option value="single">한 문제씩 입력</option><option value="lines">여러 문제 붙여넣기</option><option value="range">번호로 등록</option><option value="notes">현재 노트의 해설 가져오기</option></select></label>
           </div>
+          <details class="common-meta"><summary>묶음의 과목·단원과 난이도</summary>
+            <div class="plan-grid"><label>과목<input id="subject" placeholder="예시 · 수학"></label><label>단원<input id="unit" placeholder="예시 · 분수"></label><label>난이도<select id="level"><option>보통</option><option>쉬움</option><option>어려움</option></select></label></div>
+            <p class="small">입력한 모든 문항에 공통으로 적용합니다. 한 문제씩 입력하거나 수정할 때 문항별로 바꿀 수 있어요.</p>
+          </details>
           <p id="kind-hint" class="small"></p>
           <div class="plan-grid" id="range-fields" hidden>
             <label>첫 번호<input id="first" type="number" min="1" max="999999" value="1" required disabled></label>
@@ -359,6 +482,7 @@
             <div id="format-help" class="small" hidden>
               <p>객관식 | 문제 | 정답 번호 | 첫 보기 | 둘째 보기 | 해설=풀이</p>
               <p>OX | 문장 | O 또는 X | 해설</p>
+              <p>한 줄의 끝에 탭으로 구분해 subject=과목, unit=단원, hint=힌트 같은 추가 칸을 붙일 수 있습니다. 개별 입력의 ‘힌트·해설·관련 자료’에서도 바꿀 수 있어요.</p>
               <p>객관식 보기는 2~10개입니다. 정답으로 인정할 보기 번호를 1부터 적고, 해설은 마지막 칸에 ‘해설=’으로 시작하세요. 구분 기호가 문장에 들어가면 한 문제씩 입력하세요.</p>
             </div>
             <div id="preview" aria-live="polite"></div>
@@ -374,29 +498,31 @@
           <h2 id="plan-title"></h2><p id="plan-total"></p>
           <progress id="overall" value="0" max="1" aria-label="전체 회독 진도"></progress>
           <p id="plan-alert"></p>
+          <div id="round-progress"></div>
           <div class="actions"><button id="today">오늘</button><button id="next-study">다음 공부일</button><button id="late">미완료 과제</button><button id="review">오답 노트</button><button id="history">풀이 기록</button><button id="undo">마지막 채점 취소</button></div>
         </div>
         <div class="agenda">
           <div class="plan-box calendar">
             <div class="planner-top"><button id="prev-month" aria-label="이전 달">‹</button><b id="month"></b><button id="next-month" aria-label="다음 달">›</button></div>
             <div id="dates"></div>
-            <p class="small">숫자는 남은 문항 수입니다. 주황색 점은 오답 복습일입니다.</p>
+            <p class="small">숫자는 남은 문항과 학습 자료 수입니다. 주황색 점은 오답 복습일입니다.</p>
           </div>
           <div class="plan-box" id="day-panel">
             <h2 id="day-label"></h2>
             <p id="day-stats"></p>
             <div id="mix"></div>
             <p id="result" role="status"></p>
+            <div id="day-extra"></div>
             <div id="play-actions" class="actions"></div>
             <div id="tasks"></div>
           </div>
         </div>
       </div>
       <details class="plan-box"><summary>배정과 저장 방식</summary>
-        <p>기출·연습은 한 문제에 2분, 실전은 90초, 오답은 2분으로 계산합니다. 실전 첫 회독은 집중 시간에 따라 100·40·20문항 단위로 먼저 잡고, 단위보다 적거나 시간이 부족한 나머지도 일반 분량에 포함합니다. 시간이 모자라면 초과 시간을 표시합니다.</p>
-        <p>기출·연습과 오답 복습은 답을 제출하면 바로 채점합니다. 실전에서는 문항당 90초씩 합친 시간을 씁니다. 제출하거나 시간이 끝나면 빈칸도 오답으로 처리합니다. 실전 중에는 창을 닫아도 시간이 흐릅니다.</p>
+        <p>기출·연습은 2분, OX는 30초, 실전은 90초, 오답은 2분입니다. 강의는 재생 시간, 개념은 기본 6분, 손필기는 쪽당 기본 3분으로 계산합니다. 실전 첫 회독은 집중 시간에 따라 100·40·20문항 단위로 먼저 잡고, 단위보다 적거나 시간이 부족한 나머지도 일반 분량에 포함합니다. 시간이 모자라면 초과 시간을 표시합니다.</p>
+        <p>100문항 실전일은 따로 확보하고, 실전 재풀이는 일반 공부일 목표에 포함합니다. 기출·연습·재풀이·오답 복습은 제출 즉시 채점합니다. 실전 기본 시간은 문항당 90초입니다. 제출하거나 시간이 끝나면 빈칸도 오답으로 처리합니다. 창을 닫아도 시간은 흐릅니다.</p>
         <p>틀리면 당일 다시 풀고, 맞히면 실제 복습일에서 1일, 3일, 7일 뒤에 차례로 복습합니다. 쉬는 날이면 다음 공부일로 넘기며, 시험 이후의 복습은 오답 노트에 남깁니다. 복습은 회독 진도와 별개입니다.</p>
-        <p>공개용 HTML에는 학습 노트만 저장됩니다. 계획표에 등록한 문항과 기록은 이 브라우저에서만 사용합니다. 파일을 옮기거나 브라우저를 바꾸기 전에 개인 기록을 백업하세요. 백업에는 문항과 성적이 포함되므로 공개하지 마세요.</p>
+        <p>공개용 HTML에는 학습 노트만 저장됩니다. 시험 계획표의 개인 자료와 기록은 브라우저나 직접 연결한 PC에 저장합니다. 파일이나 기기를 옮기기 전에 개인 기록을 백업하세요. 백업에는 문항과 성적이 들어갑니다. 공개하지 마세요. PDF·사진·영상·음성 원본은 따로 보관하세요.</p>
       </details>
     </section>
     <div class="filters">
@@ -414,6 +540,26 @@
     <section id="notes" aria-label="학습 해설"></section>
     <noscript>이 파일을 쓰려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
   </main>
+  <dialog id="lab" class="quiz-room study-room" aria-labelledby="lab-title">
+    <div class="room-top"><h2 id="lab-title">학습 도구</h2><button type="button" data-cancel>닫기</button></div>
+    <div class="room-body" id="lab-body"></div>
+  </dialog>
+  <dialog id="reader" class="quiz-room study-room" aria-labelledby="reader-title">
+    <div class="room-top"><h2 id="reader-title">학습 도구</h2><button type="button" data-cancel>닫기</button></div>
+    <div class="room-body" id="reader-body"></div>
+  </dialog>
+  <dialog id="annotation" class="quiz-room study-room" aria-labelledby="annotation-title">
+    <div class="room-top"><h2 id="annotation-title">학습 도구</h2><button type="button" data-cancel>닫기</button></div>
+    <div class="room-body" id="annotation-body"></div>
+  </dialog>
+  <dialog id="material-edit" class="quiz-room study-room" aria-labelledby="material-edit-title">
+    <div class="room-top"><h2 id="material-edit-title">학습 도구</h2><button type="button" data-cancel>닫기</button></div>
+    <div class="room-body" id="material-edit-body"></div>
+  </dialog>
+  <dialog id="zoom-art" class="quiz-room study-room" aria-labelledby="zoom-art-title">
+    <div class="room-top"><h2 id="zoom-art-title">학습 도구</h2><button type="button" data-cancel>닫기</button></div>
+    <div class="room-body" id="zoom-art-body"></div>
+  </dialog>
   <dialog id="manage" aria-labelledby="manage-title" class="quiz-room">
     <div class="room-top"><h2 id="manage-title">문항 관리</h2><button type="button" data-cancel>닫기</button></div>
     <div class="room-body">
@@ -868,7 +1014,123 @@
       const initial = {start:today(),exam:advance(today(),28),rounds:2,weekday:60,weekend:120,block:50,off:[],rest:[]};
       let state = {version:2, config:initial, groups:[], slots:{}, log:[], drafts:{}, session:null};
       let current=today(), view="day", exceptions=[], memoryOnly=false;
-      let items, done, reviews, rows, pending, active, stats, attempts;
+      let items, done, reviews, rows, pending, active, stats, attempts, unfilled;
+      const credited=t=>done.has(t)&&!unfilled.has(t);
+      // Nothing in the personal workspace is written into the public notebook.
+      const metaFields={
+        subject:"과목",unit:"단원",level:"난이도",hint:"공식 힌트 · 기호와 적용 조건",core:"핵심 개념",
+        steps:"단계별 풀이 · 한 줄에 한 단계",whyWrong:"자주 틀리는 이유·조건",alternatives:"보기별 해설 · 첫 보기부터 한 줄씩",
+        source:"출처·원본 쪽수",link:"원문 링크 (https)",correction:"교정 이유와 이전 문구",table:"문제 표 · 열은 탭이나 | 로 구분",
+        resource:"관련 자료",picture:"문제 그림",cue:"근거 문구 또는 영상 시작 시각",alias:"같은 문항을 묶을 이름"
+      };
+      const prefDefaults={theme:"light",size:"기본",jump:false,instant:false,goal:10,pass:60,floor:40,judge:true};
+      const kindsOfMaterial=["개념","손필기","강의","도식","그림","약어"];
+      function initState(p){
+        p.pref={...prefDefaults,...p.pref};
+        p.library??=[];p.pins??={};p.practice??=null;
+      }
+      function checkMeta(q){
+        for(const k of Object.keys(metaFields))if(q[k]!=null&&typeof q[k]!=="string")throw Error("문항 정보");
+        if(q.level&&!["쉬움","보통","어려움"].includes(q.level))throw Error("난이도는 쉬움, 보통, 어려움 중 하나로 적으세요.");
+        if(q.link){
+          let url;try{url=new URL(q.link)}catch{}
+          if(!url||url.protocol!=="https:"||url.username||url.password)throw Error("로그인 정보가 없는 공개 HTTPS 링크를 입력하세요.");
+        }
+      }
+      function validateStudy(p,tokenOK){
+        initState(p);
+        const o=p.pref;
+        if(p.config.oxOnce!=null&&typeof p.config.oxOnce!=="boolean")throw Error("보조 학습 설정 오류");
+        if(!integer(o.goal,1,300)||!integer(o.pass,0,100)||!integer(o.floor,0,100)||
+          !["light","dark"].includes(o.theme)||!["작게","기본","크게","아주 크게"].includes(o.size)||
+          ![o.jump,o.instant,o.judge].every(v=>typeof v==="boolean"))throw Error("설정 오류");
+        if(!Array.isArray(p.library)||!p.pins||typeof p.pins!=="object"||Array.isArray(p.pins))throw Error("자료 형식");
+        const materialIds=new Set();
+        for(const m of p.library){
+          if(!m||typeof m.id!=="string"||!m.id||materialIds.has(m.id)||!kindsOfMaterial.includes(m.type)||
+            !integer(m.seconds,1,86400)||!m.title||typeof m.title!=="string"||
+            (m.date&&!validDate(m.date))||(m.done&&!validDate(m.done)))throw Error("자료 오류");
+          for(const k of ["body","unit","subject","source","file","asset","cuts","note","point","page","condition","target","link","range","caption"])
+            if(m[k]!=null&&typeof m[k]!=="string")throw Error("자료 내용");
+          if(m.bars&&(!Array.isArray(m.bars)||m.bars.some(v=>typeof v!=="string")))throw Error("도식 오류");
+          if(m.speed!=null&&![.5,.75,1,1.25,1.5,1.75,2].includes(m.speed)||
+            m.position!=null&&(!Number.isFinite(m.position)||m.position<0))throw Error("재생 정보 오류");
+          materialIds.add(m.id);
+        }
+        for(const entry of Object.values(p.pins)){
+          if(!entry||typeof entry!=="object"||entry.memo!=null&&typeof entry.memo!=="string")throw Error("메모 형식");
+        }
+        const r=p.practice;
+        if(r&&(!Array.isArray(r.cards)||!r.cards.length||!integer(r.pos,0,r.cards.length-1)||
+          !integer(r.id,1,Number.MAX_SAFE_INTEGER)||!integer(r.start,1,Number.MAX_SAFE_INTEGER)||typeof r.title!=="string"||
+          !r.cards.every(t=>t&&tokenOK(t.token)&&validDate(t.date)&&integer(t.result,0,p.log.length)&&
+            (!t.result||p.log[t.result-1].token===t.token&&p.log[t.result-1].series===r.id))))throw Error("연습 기록");
+      }
+      function subject(q){return q.subject||q.name||"기타"}
+      function unit(q){return q.unit||subject(q)}
+      function identity(q){return q.alias?"shared:"+q.alias:"item:"+q.id}
+      function pin(q){return state.pins[identity(q)]||{}}
+      function updatePin(q,patch){
+        const k=identity(q),v={...pin(q),...patch};
+        if(v.star||v.memo||v.flag)state.pins[k]=v;else delete state.pins[k];
+        save("즐겨찾기와 메모");
+      }
+      function line(...nodes){const bar=make("div",undefined,"actions");bar.append(...nodes);return bar}
+      function head(...nodes){const row=make("div",undefined,"planner-top");row.append(...nodes);return row}
+      function small(text){return make("p",text,"small")}
+      function row(parent,...nodes){const item=make("div",undefined,"q-row");item.append(...nodes);parent.append(item);return item}
+      function fold(title,...nodes){const d=make("details");d.append(make("summary",title),...nodes);return d}
+      function field(parent,label,id,mode="text",value="",choices=[]){
+        const wrap=make("label"),el=make(mode==="select"?"select":mode==="textarea"?"textarea":"input");
+        if(id)el.id=id;
+        if(mode==="select")for(const o of choices)el.add(new Option(...(Array.isArray(o)?o:[o,o])));
+        else if(mode==="textarea")el.rows=3;
+        else el.type=mode;
+        if(mode==="checkbox"){el.checked=!!value;wrap.className="check";wrap.append(el,label)}
+        else{el.value=value;wrap.append(label,el)}
+        parent.append(wrap);return el;
+      }
+      function choicesEl(parent,label,id,values,current){
+        return field(parent,label,id,"select",current??values[0],values);
+      }
+      function openPanel(id,title){
+        $(id+"-title").textContent=title;
+        const b=$(id+"-body");b.replaceChildren();
+        reveal($(id));return b;
+      }
+      function tool(title){return openPanel("lab",title)}
+      function visitURL(url,label){
+        let u;try{u=new URL(url)}catch{return small("링크 주소를 확인하세요.")}
+        if(u.protocol!=="https:"||u.username||u.password)return small("공개 HTTPS 링크만 열 수 있어요.");
+        const a=make("a",label+" ↗");a.href=u.href;a.target="_blank";a.rel="noreferrer noopener";return a;
+      }
+      function jumpHome(){
+        for(const d of document.querySelectorAll("dialog[open]"))d.close();
+        if($("planner").hidden){location.hash="plan";showPlanner(true)}
+      }
+      const unique=values=>[...new Set(values.filter(Boolean))];
+      const prettyTime=seconds=>seconds>=3600?Math.floor(seconds/3600)+"시간 "+Math.floor(seconds%3600/60)+"분":seconds<60?seconds+"초":Math.ceil(seconds/60)+"분";
+      const rate=(n,d)=>d?Math.round(100*n/d)+"%":"—";
+      const stamp=ms=>new Date(ms).toLocaleString("ko-KR");
+      function progressOf(n,total,label){
+        const el=make("progress");el.max=total||1;el.value=n;el.setAttribute("aria-label",label);
+        const div=make("div",undefined,"meter");div.append(head(make("span",label),make("b",n+" / "+total)),el);return div;
+      }
+      function groupBy(list,by){
+        const m=new Map();
+        for(const v of list){const k=by(v);if(!m.has(k))m.set(k,[]);m.get(k).push(v)}
+        return m;
+      }
+      function paginate(target,data,draw,limit=20){
+        let i=0;
+        const more=button("더 보기",append);
+        function append(){
+          more.remove();
+          for(const entry of data.slice(i,i+limit))draw(entry,i++);
+          if(i<data.length)target.append(more);
+        }
+        append();
+      }
       const types={short:"단답형",choice:"객관식",ox:"OX",manual:"직접 확인",legacy:"이전 자료"};
       const auto=q=>["short","choice","ox"].includes(q.type);
       const keys=q=>q.answer.split("\n");
@@ -888,6 +1150,7 @@
         return "";
       }
       function validateItem(q) {
+        checkMeta(q);
         if(!Object.hasOwn(types,q.type)||typeof q.type!=="string"||typeof q.title!=="string"||
            typeof q.answer!=="string"||typeof q.explanation!=="string"||!Array.isArray(q.choices)||
            !q.choices.every(s=>typeof s==="string")||itemError(q))throw Error("문항 오류");
@@ -908,11 +1171,12 @@
       function validateQuiz(p,bank,tokenOK){
         if(!p.drafts||typeof p.drafts!=="object"||Array.isArray(p.drafts))throw Error("drafts");
         for(const [k,v] of Object.entries(p.drafts)){
-          if(typeof v!=="string"||!(k.startsWith("r:")&&bank.has(+k.slice(2))||tokenOK(k)))throw Error("draft");
+          if(typeof v!=="string"||!(/^[rf]:/.test(k)&&bank.has(+k.slice(2))||tokenOK(k)))throw Error("draft");
         }
         const solved=new Set();
         for(const a of p.log){
-          if(!a.review){
+          if(a.free!==undefined&&typeof a.free!=="boolean")throw Error("free");
+          if(!a.review&&!a.free){
             if(solved.has(a.token))throw Error("duplicate attempt");
             solved.add(a.token);
           }
@@ -922,14 +1186,14 @@
         if(r===null)return;
         if(!Array.isArray(r.tokens)||!r.tokens.length||r.tokens.length>100||
            new Set(r.tokens).size!==r.tokens.length||!integer(r.pos,0,r.tokens.length-1)||
-           !integer(r.start,1,Number.MAX_SAFE_INTEGER)||r.deadline!==r.start+90000*r.tokens.length||
+           !integer(r.start,1,Number.MAX_SAFE_INTEGER)||(r.duration!=null&&!integer(r.duration,30000,86400000))||r.deadline!==r.start+(r.duration??90000*r.tokens.length)||
+           (r.free!=null&&typeof r.free!=="boolean")||
            !validDate(today(r.deadline))||!Array.isArray(r.answers)||r.answers.length!==r.tokens.length)throw Error("session");
         let group;
         for(const [i,t] of r.tokens.entries()){
-          if(!tokenOK(t)||!p.slots[t]||solved.has(t)||typeof r.answers[i]!=="string")throw Error("entry");
+          if(!tokenOK(t)||(!r.free&&(!p.slots[t]||solved.has(t)))||typeof r.answers[i]!=="string")throw Error("entry");
           const [id,n]=t.split(":").map(Number), row=bank.get(id);
-          if(row.group.kind!=="실전"||!auto(row.q)||n>p.config.rounds||n>1&&!solved.has(id+":"+(n-1))||
-             (group&&group!==row.group))throw Error("paper");
+          if(!auto(row.q)||!r.free&&(row.group.kind!=="실전"||n>p.config.rounds||n>1&&!solved.has(id+":"+(n-1))||group&&group!==row.group))throw Error("paper");
           group=row.group;
         }
       }
@@ -958,8 +1222,10 @@
           (a.response!==undefined && typeof a.response!=="string") ||
           (a.batch!==undefined && !integer(a.batch,1,Number.MAX_SAFE_INTEGER))) throw Error("log");
         validateQuiz(p,bank,tokenOK);
+        validateStudy(p,tokenOK);
 
       }
+      initState(state);
       let disk=null;
       try {
         disk=localStorage.getItem(key);
@@ -972,29 +1238,35 @@
           const raw=localStorage.getItem(key);
           if(raw===disk)return false;
           const incoming=raw===null?{version:2,config:initial,groups:[],slots:{},log:[],drafts:{},session:null}:readState(raw);
-          disk=raw;state=incoming;
-          for(const id of ["quiz","manage","item-editor","report"])$(id).close();
+          if(disk&&disk!==raw)archive(disk,"다른 창에서 변경 전","conflict");
+          disk=raw;state=incoming;initState(state);setDisplay();
+          if(room.open)room.dataset.sync="yes";
+          for(const id of ["quiz","manage","item-editor","report","lab","reader","annotation","material-edit","zoom-art"])$(id).close();
           clearEntry();fill();paint();
           message("다른 창에서 바뀐 기록을 불러왔습니다.");
           expire();
           return true;
         }catch{memoryOnly=true;storageLabel();return false}
       }
-      function save() {
+      function save(reason="") {
         if(syncStorage())return false;
         if(!memoryOnly){
           try {
             const next=JSON.stringify(state);
             localStorage.setItem(key,next);
             disk=next;
+            afterSave(next,reason);
           }catch{memoryOnly=true}
         }
+        if(memoryOnly&&localPC&&!pcLoading)sendPC(JSON.stringify(state),reason);
         storageLabel();
         return true;
       }
       function storageLabel() {
         $("storage-info").textContent=memoryOnly ? "자동 저장 불가 · 창을 닫기 전에 개인 기록을 백업하세요." :
           "이 브라우저에 자동 저장 · 공개용 HTML과 별도";
+        if(pcMessage)$("storage-info").textContent=pcMessage+(memoryOnly?" · 브라우저 저장 공간을 확인하고 백업하세요.":"");
+        if(historyWarning||mirrorNote)$("storage-info").textContent+=" · "+(historyWarning||mirrorNote);
         if(memoryOnly&&$("quiz").open&&!$("storage-warning")){
           const warning=make("p","자동 저장 불가 · 닫기 전에 개인 기록을 백업하세요.","problem");
           warning.id="storage-warning";warning.setAttribute("role","alert");$("paper").prepend(warning);
@@ -1004,10 +1276,12 @@
         items=new Map();
         for (const g of state.groups) for (const q of g.questions) items.set(q.id,{...q,kind:g.kind,name:g.name});
         done=new Set();attempts=new Map();
+        // An empty answer counts against the score, but never finishes a pass.
+        unfilled=new Set([...blankTasks().values()].filter(a=>!a.free).map(a=>a.token));
         reviews=new Map();
         for (const a of state.log) {
           const id=+a.token.split(":")[0];
-          if (!a.review){done.add(a.token);attempts.set(a.token,a)}
+          if (!a.review&&!a.free){done.add(a.token);attempts.set(a.token,a)}
           if (!a.correct) reviews.set(id,{stage:0,due:a.when,token:a.token,source:a});
           else if (a.review && reviews.has(id)) {
             const stage=reviews.get(id).stage+1;
@@ -1025,40 +1299,44 @@
         for (let d=c.start; d<c.exam; d=advance(d,1)) if(minutes(c,d)) list.push(d);
         return list;
       }
-      const weight=q=>q.kind==="실전"?90:120;
+      const weight=q=>q.kind==="실전"?90:q.type==="ox"?30:120;
+      const roundsFor=q=>state.config.oxOnce&&q.type==="ox"?1:state.config.rounds;
       function schedule() {
         index();
         const c=state.config, now=today(), slots={}, used=new Map(), available=dates(c).filter(d=>d>=now);
-        const completedDates=new Map(state.log.filter(a=>!a.review).map(a=>[a.token,a.date]));
+        const ongoing=new Set((state.practice?.cards||[]).filter(t=>!t.review&&!t.free&&!t.result).map(t=>t.token));
+        const completedDates=new Map(state.log.filter(a=>!a.review&&!a.free).map(a=>[a.token,a.date]));
         for (const [t,d] of Object.entries({...state.slots,...Object.fromEntries(completedDates)})) {
           const [id,r]=t.split(":").map(Number);
-          if (items.has(id) && r<=c.rounds && (d<now || done.has(t))) {
+          if (items.has(id) && r<=roundsFor(items.get(id)) && (d<now || done.has(t) || ongoing.has(t))) {
             slots[t]=d;
             used.set(d,(used.get(d)||0)+weight(items.get(id)));
           }
         }
         state.slots=slots;
-        if (!available.length) return;
+        if (!available.length) {planMaterials(available);return}
         function put(token,d) {
           slots[token]=d;
           used.set(d,(used.get(d)||0)+weight(items.get(+token.split(":")[0])));
         }
         // Keep complete timed sets together. Later passes use the remaining capacity.
-        const reserved=new Set();
+        const reserved=new Set(),full=new Set();
         const trials=state.groups.filter(g=>g.kind==="실전");
         for (const [i,g] of trials.entries()) {
-          const tokens=g.questions.map(q=>q.id+":1").filter(t=>!slots[t]);
-          const target=Math.min(Math.floor((i+1)*available.length/(trials.length+1)),Math.max(0,available.length-c.rounds));
+          const questions=g.questions.filter(q=>!slots[q.id+":1"]);
+          const target=Math.min(Math.round((i+1)*available.length/(trials.length+1)),Math.max(0,available.length-1));
           const choices=available.map((d,j)=>({d,j})).filter(x=>!reserved.has(x.d))
             .sort((a,b)=>Math.abs(a.j-target)-Math.abs(b.j-target));
-          let offset=0;
           for (const n of [100,40,20]) {
             for (const {d} of choices) {
-              if (tokens.length-offset<n) break;
+              if (questions.length<n) break;
               if (reserved.has(d)||Math.min(c.block,minutes(c,d)-(used.get(d)||0)/60)<1.5*n) continue;
               if(c.rounds>1 && d===available.at(-1) && available.length>1)continue;
+              if(n===100&&available.length>1&&full.size>=Math.floor(available.length/2))continue;
               reserved.add(d);
-              for(let j=0;j<n;j++) put(tokens[offset++],d);
+              if(n===100)full.add(d);
+              if(n<100)questions.splice(0,questions.length,...balanced(questions));
+              for(const q of questions.splice(0,n))put(q.id+":1",d);
             }
           }
         }
@@ -1070,13 +1348,17 @@
           if(!sets.has(d))sets.set(d,[]);
           sets.get(d).push(id);
         }
+        for(const [d,ids] of sets)if(ids.length>=100)full.add(d);
+        const normal=available.filter(d=>!full.has(d));
+        const study=normal.length?normal:available;
         const orderedDates=[...sets.keys()].sort();
         for (const [i,d] of orderedDates.entries()){
-          let later=available.filter(day=>day>d && !reserved.has(day) && day<(orderedDates[i+1]||c.exam));
-          if(!later.length)later=available.filter(day=>day>d);
+          let later=study.filter(day=>day>d && day<(orderedDates[i+1]||c.exam));
+          if(!later.length)later=study.filter(day=>day>d);
           if(!later.length)continue;
           const queue=[];
           for(let r=2;r<=c.rounds;r++)for(const id of sets.get(d)){
+            if(r>roundsFor(items.get(id)))continue;
             const t=id+":"+r;
             if(!slots[t])queue.push(t);
           }
@@ -1090,35 +1372,56 @@
           }
         }
         // Interleave each pass by the cumulative share of each type.
-        const sequence=[];
+        const sequence=[],weak=weakUnits(),supplements=[];
         for(let r=1;r<=c.rounds;r++) {
-          const pools=kinds.map(k=>[...items.values()].filter(q=>q.kind===k).map(q=>q.id+":"+r).filter(t=>!slots[t]));
+          const pools=kinds.map(k=>balanced([...items.values()].filter(q=>q.kind===k&&r<=roundsFor(q)&&!slots[q.id+":"+r]),weak)
+            .filter(q=>{
+              if(!c.oxOnce||q.type!=="ox"||k==="실전")return true;
+              supplements.push(q.id+":"+r);return false;
+            }).map(q=>q.id+":"+r));
           const past=pools[0], other=pools[1].concat(pools[2]), total=past.length+other.length;
           let a=0,b=0;
           for(let i=1;i<=total;i++) sequence.push(a<Math.round(i*past.length/total)?past[a++]:other[b++]);
         }
-        const budget=available.reduce((n,d)=>n+minutes(c,d)*60,0);
-        const demand=sequence.reduce((n,t)=>n+weight(items.get(+t.split(":")[0])),0)
-          +available.reduce((n,d)=>n+(used.get(d)||0),0);
-        const scale=Math.max(1,demand/budget);
-        let capacity=available.map(d=>Math.max(0,Math.round(minutes(c,d)*60*scale)-(used.get(d)||0)));
-        if(!capacity.some(Boolean)) capacity=available.map(d=>minutes(c,d));
+        // A reserved retry takes one place in the daily question target.
+        // Use cumulative rounding so that the last day absorbs no extra work.
+        const taken=new Map();
+        for(const [token,date] of Object.entries(slots)){
+          const q=items.get(itemId(token));
+          if(c.oxOnce&&q.type==="ox"&&q.kind!=="실전")continue;
+          taken.set(date,(taken.get(date)||0)+1);
+        }
+        function quotas(days,count) {
+          const budget=days.reduce((sum,d)=>sum+minutes(c,d),0);
+          let elapsed=0,prev=0;
+          return days.map(d=>{
+            elapsed+=minutes(c,d);
+            const upto=Math.ceil(count*elapsed/budget),n=upto-prev;
+            prev=upto;return n;
+          });
+        }
+        const counts=quotas(study,sequence.length+study.reduce((s,d)=>s+(taken.get(d)||0),0));
+        const capacity=counts.map((n,i)=>Math.max(0,n-(taken.get(study[i])||0)));
         const total=capacity.reduce((a,b)=>a+b,0);
         let cumulative=0,pos=0;
-        for(const [i,d] of available.entries()) {
+        for(const [i,d] of study.entries()) {
           cumulative+=capacity[i];
-          const target=Math.ceil(cumulative*sequence.length/total);
+          const target=total?Math.round(cumulative*sequence.length/total):0;
           while(pos<target) {
             const t=sequence[pos++], [id,r]=t.split(":").map(Number);
             const previous=slots[id+":"+(r-1)];
             let date=d;
             if(previous && date<=previous) {
-              const j=available.indexOf(previous);
-              date=available[j+1] || available.at(-1);
+              date=study.find(day=>day>previous)||available.find(day=>day>previous)||previous;
             }
             put(t,date);
           }
         }
+        let extra=0;
+        quotas(available,supplements.length).forEach((n,i)=>{
+          for(let j=0;j<n;j++)put(supplements[extra++],available[i]);
+        });
+        planMaterials(available);
       }
 
 
@@ -1128,7 +1431,7 @@
         const list=d=>{if(!rows.has(d))rows.set(d,[]);return rows.get(d)};
         for(const [token,date] of Object.entries(state.slots)){
           const [id,round]=token.split(":").map(Number);
-          if(round>state.config.rounds)continue;
+          if(round>roundsFor(items.get(id)))continue;
           list(date).push({token,date,round,q:items.get(id),complete:done.has(token),review:false});
         }
         for(const a of state.log) if(a.review) list(a.date).push({...a,q:items.get(+a.token.split(":")[0]),complete:true});
@@ -1138,17 +1441,22 @@
           pending.push(entry);
           if(date) list(date).push(entry);
         }
+        for(const m of state.library)if(m.date)list(m.date);
         stats=new Map();
         let completed=0,assigned=0,extra=0;
         for(const [d,arr] of rows){
           arr.sort((a,b)=>Number(b.review)-Number(a.review)||a.round-b.round);
           const left=arr.filter(t=>!t.complete);
-          const time=Math.ceil(arr.reduce((s,t)=>s+(t.review?120:weight(t.q)),0)/60);
-          stats.set(d,{left,time});
+          const materials=state.library.filter(m=>m.date===d);
+          const time=Math.ceil((arr.reduce((s,t)=>s+(t.review?120:weight(t.q)),0)+materials.reduce((s,m)=>s+m.seconds,0))/60);
+          const makeup=arr.filter(t=>!t.review&&unfilled.has(t.token));
+          const dueHere=new Set(left.filter(t=>t.review).map(t=>t.q.id));
+          const outstanding=makeup.filter(t=>!dueHere.has(t.q.id));
+          stats.set(d,{left,time,materials,makeup,outstanding,remaining:left.length+outstanding.length+materials.filter(m=>!m.done).length});
           if(time>minutes(state.config,d)&&d>=today())extra++;
-          for(const t of arr)if(!t.review){assigned++;if(t.complete)completed++}
+          for(const t of arr)if(!t.review){assigned++;if(credited(t.token))completed++}
         }
-        const total=state.config.rounds*items.size;
+        const total=[...items.values()].reduce((n,q)=>n+roundsFor(q),0);
         $("plan-title").textContent="시험일 "+state.config.exam+" · "+state.config.rounds+"회독";
         $("plan-total").textContent="기본 "+completed+" / "+total+"회 완료 · 복습 대기 "+pending.length+"개";
         $("overall").max=total||1;
@@ -1158,9 +1466,10 @@
           extra?"공부 시간 초과 "+extra+"일 · 분량을 유지했습니다.":"",
           pending.some(t=>t.outside)?"시험 전 배정할 수 없는 복습은 오답 노트에 남습니다.":""
         ].filter(Boolean).join(" ");
-        const overdue=[...stats].reduce((n,[d,s])=>n+(d<today()?s.left.length:0),0);
+        const overdue=[...stats].reduce((n,[d,s])=>n+(d<today()?s.remaining:0),0);
         $("late").textContent="미완료 과제 "+overdue;
         $("undo").disabled=!state.log.length;
+        drawHome();
       }
       function openDay(d) { current=d;view="day";renderPlan(); }
       function calendar(){
@@ -1172,7 +1481,7 @@
         for(let d=start;d.startsWith(month);d=advance(d,1)){
           const s=stats.get(d), c=state.config, rest=d>=c.start&&d<c.exam&&!minutes(c,d);
           const b=button(String(+d.slice(-2)),()=>openDay(d));
-          const label=d===c.exam?"시험":s?.left.length?String(s.left.length):s?"완료":rest?"휴식":"";
+          const label=d===c.exam?"시험":s?.remaining?String(s.remaining):s?"완료":rest?"휴식":"";
           b.append(make("small",label));
           b.setAttribute("aria-label",d+" "+label);
           b.setAttribute("aria-pressed",String(d===current&&view==="day"));
@@ -1191,12 +1500,13 @@
       }
       function ready(t){
         if(t.complete)return false;
+        if(t.free)return !!items.has(t.q.id);
         // Returning to this tab rebuilds the calendar but not the original attempt.
         if(t.review)return t.date<=today() && reviews.get(t.q.id)?.source===t.source;
-        return !done.has(t.token)&&(t.round===1||done.has(t.q.id+":"+(t.round-1)));
+        return !done.has(t.token)&&(t.round===1||credited(t.q.id+":"+(t.round-1)));
       }
-      const timed=t=>!t.review&&t.q.kind==="실전";
-      const draftKey=t=>t.review?"r:"+t.q.id:t.token;
+      const timed=t=>!t.free&&!t.review&&t.round===1&&t.q.kind==="실전";
+      const draftKey=t=>t.free?"f:"+t.q.id:t.review?"r:"+t.q.id:t.token;
       const itemId=t=>Number(t.split(":")[0]);
       function lockPlan(){
         if(!state.session)return false;
@@ -1212,13 +1522,16 @@
       }
       function record(t,correct,extra={}){
         const a={token:t.token,when:today(),date:t.date,review:t.review,correct,...extra};
+        if(t.free)a.free=true;
+        if(pin(t.q).flag)a.flag=true;
+        if(pin(t.q).memo)a.memo=pin(t.q).memo;
         state.log.push(a);
         delete state.drafts[draftKey(t)];
         if(!correct)delete state.drafts["r:"+t.q.id];
         return a;
       }
       function commitGrades(){
-        if(!save())return false;
+        if(!save("채점"))return false;
         build();renderPlan();resumeBanner();
         return true;
       }
@@ -1233,9 +1546,13 @@
         if(!a||!confirm(a.batch?"마지막 실전 전체의 채점과 복습 배정을 취소할까요?":"마지막 채점과 복습 배정을 취소할까요?"))return;
         do{
           const removed=state.log.pop();
+          if(state.practice&&state.practice.id===removed.series){
+            const c=state.practice.cards.find(t=>t.result===state.log.length+1);
+            if(c)c.result=0;
+          }
           delete state.drafts["r:"+itemId(removed.token)];
         }while(a.batch&&state.log.at(-1)?.batch===a.batch);
-        if(!save())return;
+        if(!save("채점 취소"))return;
         build();openDay(a.date);resumeBanner();
         $("result").textContent="채점을 취소했습니다.";
       }
@@ -1252,6 +1569,7 @@
           box.append(make("p","내 답  ·  "+answerText(q,a.response)));
           box.append(make("p","정답  ·  "+keys(q).map(k=>answerText(q,k)).join("  또는  ")));
           if(q.explanation)box.append(make("p",q.explanation,"explain"));
+          coach(box,q,a);
         }else box.append(make("p","직접 채점한 기록입니다.","small"));
         if(withDue){
           const due=reviewInfo(itemId(a.token));
@@ -1267,9 +1585,12 @@
         else{
           const score=make("h3",correct+" / "+entries.length+" 정답 · "+Math.round(100*correct/entries.length)+"%","score");
           out.append(score,make("p","오답 "+(entries.length-correct)+"개"+(blank?" (미응답 "+blank+"개 포함)":"")));
+          reportSummary(out,entries,title);
           const bar=make("div",undefined,"actions"),list=make("div");
           const all=button("전체",()=>filter(false)),miss=button("오답만",()=>filter(true));
-          bar.append(all,miss);
+          const blankOnly=button("미응답만",()=>filter("blank"));
+          const marked=button("표시한 문제",()=>filter("flag"));
+          bar.append(all,miss,blankOnly,marked);
           if(pending.length)bar.append(action("오답 노트 열기",()=>{
             $("report").close();
             if($("planner").hidden){location.hash="plan";showPlanner(true)}
@@ -1277,10 +1598,11 @@
           }));
           out.append(bar,list);
           function filter(onlyWrong){
-            all.setAttribute("aria-pressed",String(!onlyWrong));miss.setAttribute("aria-pressed",String(onlyWrong));
-            const data=onlyWrong?entries.filter(a=>!a.correct):entries;
+            const selected=onlyWrong==="blank"?blankOnly:onlyWrong==="flag"?marked:onlyWrong?miss:all;
+            for(const el of [all,miss,blankOnly,marked])el.setAttribute("aria-pressed",String(el===selected));
+            const data=onlyWrong==="blank"?entries.filter(a=>a.batch&&!a.response):onlyWrong==="flag"?entries.filter(a=>a.flag||pin(items.get(itemId(a.token))).flag):onlyWrong?entries.filter(a=>!a.correct):entries;
             list.replaceChildren();
-            if(!data.length)list.append(make("p","오답이 없습니다."));
+            if(!data.length)list.append(make("p","해당하는 기록이 없습니다."));
             let pos=0;
             const more=button("기록 더 보기",append);
             function append(){
@@ -1288,11 +1610,12 @@
               for(const a of data.slice(pos,pos+30)){
                 const current=items.get(itemId(a.token)), q=a.original||current;
                 const row=make("article",undefined,"q-row");
-                const kind=a.review?"오답 복습":current.kind+" "+a.token.split(":")[1]+"회독";
+                const kind=a.review?"오답 복습":a.free?(a.batch?"자율 실전":"자율 연습"):current.kind+" "+a.token.split(":")[1]+"회독";
                 row.append(make("p",a.when+" · "+current.name+" · "+kind+(a.original?" · 수정 전":""),"small"));
                 const label=a.correct?"정답":a.batch&&!a.response?.trim()?"미응답":"오답";
                 row.append(make("p",label+" · "+q.title,a.correct?"finished":"fail"));
                 const details=make("details");details.append(make("summary","답과 해설"),verdict(a,q,true));row.append(details);
+                if(a.original&&auto(current))details.append(button("현재 기준 해설",()=>peek(current)));
                 if(a.batch&&title==="풀이 기록")row.append(button("이 실전 결과",()=>showReport(state.log.filter(b=>b.batch===a.batch),"실전 결과")));
                 list.append(row);
               }
@@ -1328,7 +1651,8 @@
       function renderTask(t,box,practiceList){
         const q=t.q;
         if(t.complete){
-          box.append(make("span"," ✓ 완료","finished"));
+          if(!t.review&&unfilled.has(t.token))box.append(make("span","미응답 · 보충 필요","fail"));
+          else box.append(make("span"," ✓ 완료","finished"));
           const a=t.review?t:attempts.get(t.token);
           if(a){
             const d=make("details");
@@ -1365,7 +1689,7 @@
       function renderPlan(){
         calendar();
         $("result").textContent="";
-        $("next-study").disabled=!active.some(d=>d>current&&stats.get(d)?.left.length);
+        $("next-study").disabled=!active.some(d=>d>current&&stats.get(d)?.remaining);
         const c=state.config, now=today(), s=stats.get(current);
         const list=view==="review"?pending:view==="late"?[...stats].sort(([a],[b])=>a.localeCompare(b)).flatMap(([d,r])=>d<now?r.left:[]):rows.get(current)||[];
         const left=list.filter(t=>!t.complete);
@@ -1373,7 +1697,7 @@
         const time=s?.time||0, limit=minutes(c,current);
         $("day-stats").textContent=view==="day"?
           (current===c.exam?"시험일":!limit&&current>=c.start&&current<c.exam?"쉬는 날":
-            "완료 "+(list.length-left.length)+"/"+list.length+" · 예상 "+time+"분 / "+limit+"분"+
+            "완료 "+(list.length-left.length-(s?.makeup.length||0))+"/"+list.length+" · 예상 "+time+"분 / "+limit+"분"+
             (time>limit?" · "+(time-limit)+"분 초과":"")+(time>c.block?" · "+Math.ceil(time/c.block)+"번 이상으로 나눠 풀기":"")):
           "남은 문항 "+left.length+"개";
         if(view==="day"){
@@ -1387,8 +1711,9 @@
         }
         $("mix").replaceChildren(...[...tags].map(([k,n])=>make("span",k+" "+n+"개")));
         renderPlayActions(left);
+        renderExtras(left);
         const tasks=$("tasks");tasks.replaceChildren();
-        if(!list.length) tasks.append(make("p",view==="day"?"배정된 문항이 없습니다.":"남은 문항이 없습니다.","small"));
+        if(!list.length&&!$("day-extra").querySelector(".mission-item,button[data-makeup]")) tasks.append(make("p",view==="day"?"배정된 문항이 없습니다.":"남은 문항이 없습니다.","small"));
         const practiceList=left.filter(t=>auto(t.q)&&!timed(t)&&ready(t));
         const ordered=taskCards(left).concat(list.filter(t=>t.complete));
         let pos=0;
@@ -1409,15 +1734,15 @@
       }
       function paint() {
         build();
-        $("dashboard").hidden=!items.size;
+        $("dashboard").hidden=!items.size&&!state.library.length;
         $("bank-count").textContent="· "+items.size+"문항";
         renderGroups();
         resumeBanner();
-        if(items.size)renderPlan();
+        if(items.size||state.library.length)renderPlan();
       }
       function replan(text){
-        schedule();save();view="day";
-        const planned=new Set(Object.values(state.slots));
+        schedule();save("계획과 자료");view="day";
+        const planned=new Set([...Object.values(state.slots),...state.library.map(m=>m.date)]);
         current=dates(state.config).find(d=>d>=today()&&planned.has(d))||today();
         $("result").textContent="";
         paint();message(text);
@@ -1437,14 +1762,21 @@
         });
         exceptions=[...c.rest];showRest();
         $("settings").open=$("bank").open=!state.groups.length;
+        $("ox-separate").checked=!!c.oxOnce;
         storageLabel();
       }
 
 
-      function applyConfig(){
+      function applyConfig(incoming=[],kind=""){
         if(lockPlan())return false;
         if(!$("plan-form").reportValidity()) return false;
-        const c={start:$("start-day").value,exam:$("exam-day").value,rest:exceptions.slice(),
+        const timeFields=["weekday","weekend","block"];
+        if(timeFields.some(k=>!$(k).value)){
+          const manual=timeFields.map(k=>$(k).value);
+          if(!suggestion(true,incoming,kind))return false;
+          timeFields.forEach((k,i)=>{if(manual[i])$(k).value=manual[i]});
+        }
+        const c={start:$("start-day").value,exam:$("exam-day").value,rest:exceptions.slice(),oxOnce:$("ox-separate").checked,
           off:days.map((_,i)=>i).filter(i=>$("weekdays").children[i].firstChild.checked)};
         for(const name of ["rounds","weekday","weekend","block"]) c[name]=$(name).valueAsNumber;
         try { validate({...state,config:c}); }
@@ -1507,12 +1839,14 @@
           if(initial.type==="legacy"&&val==="manual"&&!explanation.value)explanation.value=initial.answer;
         }
         type.onchange=update;update();
-        return ()=>question(type.value,title.value,type.value==="ox"?ox.value:answer.value.trim(),
-          choices.value.trim().split("\n"),explanation.value);
+        const meta=extraInputs(field,prefix,initial);
+        return ()=>({...question(type.value,title.value,type.value==="ox"?ox.value:answer.value.trim(),
+          choices.value.trim().split("\n"),explanation.value),...meta()});
       }
       let collect=makeFields("single-fields","new-"),adding=null,managing=null;
       function parseLine(line){
-        const cells=line.split("|").map(s=>s.trim());
+        const parts=line.split(/\t/);
+        const cells=parts.shift().split("|").map(s=>s.trim());
         let type="short";
         if(cells[0]==="객관식"){type="choice";cells.shift()}
         else if(cells[0].toUpperCase()==="OX"&&cells.length>=3){type="ox";cells.shift()}
@@ -1525,7 +1859,14 @@
           if(cells.length>1)throw Error("칸이 너무 많아요. 문제, 정답, 해설만 구분하세요.");
           explanation=cells[0]||"";
         }
-        return question(type,title,answer,cells,explanation);
+        const q=question(type,title,answer,cells,explanation);
+        for(const part of parts){
+          if(!part.trim())continue;
+          const j=part.indexOf("="),k=part.slice(0,j).trim();
+          if(j<1||!Object.hasOwn(metaFields,k))throw Error("추가 칸은 탭 뒤에 subject=과목처럼 적으세요.");
+          q[k]=part.slice(j+1).trim().replaceAll("\\n","\n");
+        }
+        checkMeta(q);return q;
       }
       function preview(){
         const area=$("lines"),out=$("preview"),list=make("ol"),questions=[],issues=[];
@@ -1568,6 +1909,7 @@
       function clearEntry(){
         adding=null;$("kind").disabled=$("group").disabled=false;
         $("group").value="";$("lines").value="";$("preview").replaceChildren();
+        $("subject").value=$("unit").value="";$("level").value="보통";
         $("cancel-add").hidden=true;$("add-set").textContent="문항 등록";
         collect=makeFields("single-fields","new-");refreshEntry();
       }
@@ -1604,10 +1946,13 @@
         if(items.size+questions.length>10000 || (items.size+questions.length)*$("rounds").valueAsNumber>100000)
           return error("문항 1만 개, 회독을 포함한 전체 분량 10만 회까지 등록할 수 있어요.");
         if(existing&&existing!==adding&&!confirm("같은 이름의 묶음이 있습니다. 기존 문항 뒤에 "+questions.length+"개를 추가할까요?"))return;
-        if(!applyConfig())return;
+        if(!applyConfig(questions,kind))return;
         let id=Math.max(0,...items.keys());
         if(id+questions.length>1e9)return error("문항 번호 한도를 넘었습니다.");
-        for(const q of questions)q.id=++id;
+        for(const q of questions){
+          q.id=++id;
+          for(const k of ["subject","unit","level"])if(!q[k])q[k]=$(k).value.trim();
+        }
         const group=existing||{name,kind,questions:[]};
         group.questions.push(...questions);
         if(!existing)state.groups.push(group);
@@ -1622,6 +1967,7 @@
       function addTo(g){
         if(lockPlan())return;
         adding=g;$("group").value=g.name;$("kind").value=g.kind;
+        for(const k of ["subject","unit","level"])$(k).value=g.questions.at(-1)[k]||(k==="level"?"보통":"");
         $("group").disabled=$("kind").disabled=true;
         $("cancel-add").hidden=false;$("add-set").textContent="이 묶음에 추가";
         $("bank").open=true;refreshEntry();$("mode").focus();
@@ -1637,10 +1983,14 @@
           if(count)bar.append(button("묶음 바로 풀기",()=>startGroup(g)));
           bar.append(button("문항 관리",()=>manage(g)),button("추가",()=>addTo(g)),button("묶음 삭제",()=>{
             if(lockPlan()||!confirm("이 묶음과 해당 풀이 기록을 삭제할까요?"))return;
+            if(!safetyCopy("묶음 삭제 전"))return;
             const ids=new Set(g.questions.map(q=>q.id));
+            state.practice=null;
             state.groups=state.groups.filter(item=>item!==g);
+            const retained=new Set(state.groups.flatMap(group=>group.questions.map(identity)));
+            for(const q of g.questions)if(!retained.has(identity(q)))delete state.pins[identity(q)];
             state.log=state.log.filter(a=>!ids.has(itemId(a.token)));
-            for(const k in state.drafts)if(ids.has(k.startsWith("r:")?+k.slice(2):itemId(k)))delete state.drafts[k];
+            for(const k in state.drafts)if(ids.has(/^[rf]:/.test(k)?+k.slice(2):itemId(k)))delete state.drafts[k];
             if(adding===g)clearEntry();
             replan("묶음을 삭제했습니다.");
           }));
@@ -1674,7 +2024,7 @@
               if(asAnswers){q.type="short";q.answer=q.answer.trim()}
               else {q.type="manual";q.explanation=q.answer;q.answer=""}
             }
-            if(save()){paint();displayItems()}
+            if(save("이전 자료 전환")){paint();displayItems()}
           }
           bar.append(action("남은 자료를 단답형으로",()=>convert(true)),button("해설로 유지",()=>convert(false)));
           legacy.append(sample,bar);
@@ -1706,9 +2056,16 @@
           let updated;
           try{updated=read()}catch(err){$("edit-error").textContent=err.message;return}
           for(const a of state.log)if(itemId(a.token)===id&&!a.original)a.original={...q};
-          for(const k in state.drafts)if(k==="r:"+id||itemId(k)===id)delete state.drafts[k];
+          for(const k in state.drafts)if(k==="r:"+id||k==="f:"+id||itemId(k)===id)delete state.drafts[k];
+          const oldKey=identity(q),oldPin=state.pins[oldKey],oldType=q.type;
           Object.assign(q,updated);
-          if(!save())return;
+          if(oldPin&&oldKey!==identity(q)){
+            state.pins[identity(q)]??=oldPin;
+            if(!state.groups.some(g=>g.questions.some(v=>identity(v)===oldKey)))delete state.pins[oldKey];
+          }
+          state.practice=null;
+          if(oldType!==q.type&&state.config.oxOnce)schedule();
+          if(!save("문항 수정"))return;
           $("item-editor").close();paint();message("문항을 수정했습니다.");
           if($("manage").open)displayItems();
         };
@@ -1718,6 +2075,7 @@
       const paper=$("paper"),room=$("quiz");
       let ticker=null;
       function openRoom(title,clock=false){
+        room.onkeydown=null;
         $("quiz-title").textContent=title;
         $("timer").hidden=!clock;
         $("leave-quiz").textContent=clock?"나가기":"닫기";
@@ -1725,8 +2083,18 @@
         if(!room.open)room.showModal();
         room.scrollTop=0;
       }
-      $("leave-quiz").onclick=()=>room.close();
-      room.addEventListener("close",()=>{paper.replaceChildren();resumeBanner()});
+      function leaveQuiz(){
+        const run=state.session||state.practice;
+        if(run?.inside){run.inside=false;save("위치 저장")}
+      }
+      $("leave-quiz").onclick=()=>{leaveQuiz();room.close()};
+      room.addEventListener("cancel",leaveQuiz);
+      room.addEventListener("close",()=>{
+        if(room.dataset.sync){delete room.dataset.sync;return}
+        if(room.open)return;
+        leaveQuiz();
+        paper.replaceChildren();resumeBanner();
+      });
       function focusQuestion(title){
         title.tabIndex=-1;title.focus({preventScroll:true});room.scrollTop=0;
       }
@@ -1740,7 +2108,7 @@
         }
         const round=Math.min(...available.map(t=>t.round));
         const tasks=available.filter(t=>t.round===round).sort((a,b)=>a.q.id-b.q.id);
-        if(g.kind==="실전")offerExam(tasks.slice(0,100));
+        if(g.kind==="실전"&&round===1)offerExam(tasks.slice(0,100));
         else practice(tasks,tasks.find(t=>state.drafts[draftKey(t)])||tasks[0]);
       }
       function promptForm(q,value,onChange){
@@ -1768,71 +2136,160 @@
         form.append(bar);paper.append(form);
         return {form,bar,error};
       }
-      function practice(tasks,first){
-        if(lockPlan())return;
-        // The task list is fixed for a run. Rebuild due dates after each submission.
-        const queue=[first,...tasks.filter(t=>t!==first)];
-        const total=queue.length;
-        let solved=0,correct=0,skipped=0;
-        function next(){
-          let t;
-          while(queue.length){
-            const old=queue.shift();
-            const task=old.review?pending.find(x=>x.q.id===old.q.id):old;
-            if(task&&ready(task)){t=task;break}
+      function practice(tasks,first,label){
+        if(lockPlan()||!first)return;
+        const previous=state.practice;
+        if(previous?.cards.some(c=>!c.result)){
+          const pos=previous.cards.findIndex(c=>c.token===first.token&&!c.result&&!!c.review===!!first.review&&!!c.free===!!first.free);
+          if(pos>=0&&tasks.length===previous.cards.length&&tasks.every((t,i)=>t.token===previous.cards[i].token)){
+            previous.pos=pos;resumePractice();return;
           }
-          if(!t){
-            room.close();
-            $("result").textContent=solved+"회 풀이 · 정답 "+correct+"회 · 오답 "+(solved-correct)+"회"+(skipped?" · 건너뛴 "+skipped+"개는 미완료로 남겼어요.":"");
-            return;
+          if(!confirm("풀던 연습은 답한 문항만 기록하고 새 연습을 시작할까요?"))return;
+        }
+        const start=Date.now();
+        const id=Math.max(start,(state.log.findLast(a=>a.series)?.series||0)+1);
+        state.practice={id,start,title:label||(first.review?"오답 복습":first.q.name+" · "+first.round+"회독"),inside:true,
+          pos:Math.max(0,tasks.indexOf(first)),cards:tasks.map(t=>({token:t.token,review:t.review,free:!!t.free,date:t.date,result:0}))};
+        resumePractice();
+      }
+      function finishPractice(r){
+        if(!r||state.practice!==r)return;
+        const results=state.log.filter(a=>a.series===r.id),skipped=r.cards.filter(c=>!c.result).length;
+        if(skipped&&results.length&&!confirm("답한 문항만 기록하고 남은 "+skipped+"문항은 미완료로 둘까요?"))return;
+        state.practice=null;save("연습 종료");room.close();resumeBanner();
+        const correct=results.filter(a=>a.correct).length;
+        $("result").textContent=results.length+"회 풀이 · 정답 "+correct+"회 · 오답 "+(results.length-correct)+"회"+(skipped?" · 미완료 "+skipped+"개":"");
+      }
+      function practiceTask(card){
+        const id=itemId(card.token),q=items.get(id);
+        if(!q)return null;
+        if(card.free)return freeCard(q);
+        if(card.review)return pending.find(t=>t.q.id===id&&ready(t));
+        const date=state.slots[card.token];
+        if(!date||done.has(card.token))return null;
+        return {token:card.token,q,date,round:+card.token.split(":")[1],review:false};
+      }
+      function resumePractice(){
+        const r=state.practice;
+        if(!r||lockPlan())return;
+        r.inside=true;
+        if(!save())return;
+        const cards=r.cards,card=cards[r.pos],q=items.get(itemId(card.token)),pos=r.pos;
+        const item=practiceTask(card),prior=card.result?state.log[card.result-1]:null;
+        const label=card.retry?"당일 재도전":card.review?"오답 복습":card.free?r.title:q.kind+" · "+card.token.split(":")[1]+"회독";
+        openRoom(label);
+        const top=head(make("span",q.name+" · "+types[q.type],"category"),make("b",(pos+1)+" / "+cards.length));
+        const progress=make("progress");progress.value=pos+1;progress.max=cards.length;progress.setAttribute("aria-label","현재 문제 순서");
+        paper.append(top,progress);
+        if(!prior&&item?.date>today())paper.append(small(item.date+" 분량을 미리 풉니다. 채점하면 해당 회독에 반영돼요."));
+        const title=make("h3",q.title,"question");paper.append(title);
+        const tools=questionActions(q,false);
+        paper.append(tools);stemExtras(q,paper,false);
+        if(memoryOnly)storageLabel();
+        const sheet=make("div",undefined,"sheet");
+        const unanswered=()=>cards.filter(c=>!c.result).length;
+        const status=small("");status.setAttribute("role","status");
+        function move(i){
+          if(r!==state.practice||i<0||i>=cards.length||state.session)return;
+          r.pos=i;resumePractice();
+        }
+        function find(test){
+          for(let n=1;n<=cards.length;n++){
+            const i=(pos+n)%cards.length;
+            if(test(cards[i]))return i;
           }
-          const q=t.q,k=draftKey(t);
-          openRoom(t.review?"오답 복습":q.kind+" · "+t.round+"회독");
-          const top=make("div",undefined,"planner-top");
-          top.append(make("span",q.name+" · "+types[q.type],"category"),make("b",(total-queue.length)+" / "+total));
-          const progress=make("progress");progress.value=total-queue.length;progress.max=total;
-          progress.setAttribute("aria-label","현재 문제 순서");
-          paper.append(top,progress);
-          if(t.date>today())paper.append(make("p",t.date+" 분량을 미리 풉니다. 채점하면 해당 회독에 반영돼요.","small"));
-          const title=make("h3",q.title,"question");paper.append(title);
-          if(memoryOnly)storageLabel();
+          return -1;
+        }
+        function skip(){
+          if(pos+1<cards.length)move(pos+1);
+          else if(cards.some((c,i)=>!c.result&&i!==pos))move(find((c)=>!c.result&&c!==card));
+          else finishPractice(r);
+        }
+        function drawMap(){
+          sheet.replaceChildren();
+          const filtered=r.filter==="flag"||cards.length>100;
+          const visible=cards.map((c,i)=>({c,i})).filter(({c})=>r.filter!=="flag"||pin(items.get(itemId(c.token))).flag);
+          const offset=filtered?Math.max(0,Math.floor(Math.max(0,visible.findIndex(v=>v.i===pos))/100)*100):0;
+          for(const {c,i} of visible.slice(offset,offset+100)){
+            const marked=pin(items.get(itemId(c.token))).flag;
+            const b=button((i+1)+(c.result?" ✓":"")+(marked?" ⚑":""),()=>move(i));
+            b.classList.toggle("picked",!!c.result);if(i===pos)b.setAttribute("aria-current","step");
+            b.setAttribute("aria-label",(i+1)+"번 "+(c.result?"채점 완료":"미응답")+(marked?" 검토":""));sheet.append(b);
+          }
+          if(offset)sheet.prepend(button("앞 번호",()=>move(visible[offset-1].i)));
+          if(offset+100<visible.length)sheet.append(button("뒤 번호",()=>move(visible[offset+100].i)));
+        }
+        const nav=line(button("이전",()=>move(pos-1)),button("안 푼 문제",()=>{
+          const i=find(c=>!c.result);
+          if(i>=0)move(i);else status.textContent="모든 문제에 답했습니다.";
+        }),button(r.filter==="flag"?"전체 보기":"표시만 보기",()=>{
+          if(r.filter==="flag"){r.filter="";move(pos);return}
+          const i=find(c=>pin(items.get(itemId(c.token))).flag);
+          if(i<0){status.textContent="검토 표시한 문제가 없습니다.";return}
+          r.filter="flag";move(i);
+        }),button("연습 종료",()=>finishPractice(r)));
+        nav.firstChild.disabled=pos===0;
+        const map=fold("답안판 · 미응답 "+unanswered()+"개",sheet);map.open=r.filter==="flag";
+        map.ontoggle=()=>{if(map.open)drawMap()};
+        tools.addEventListener("pin-change",()=>{if(map.open)drawMap()});
+        function display(a){
+          const box=verdict(a,a.original||q,true);
+          box.setAttribute("role","status");
+          const controls=line();
+          const more=pos+1<cards.length&&unanswered()>0;
+          const nextUnanswered=find(c=>!c.result);
+          const proceed=()=>more?move(pos+1):nextUnanswered>=0?move(nextUnanswered):finishPractice(r);
+          controls.append(action(more?"다음 문제":nextUnanswered>=0?"남은 문제 풀기":"풀이 마치기",proceed));
+          if(!a.correct){
+            const retry=pending.find(x=>x.q.id===q.id);
+            if(retry&&ready(retry))controls.append(button("지금 다시 풀기",()=>{
+              cards[pos]={token:retry.token,date:retry.date,review:true,free:false,result:0,retry:true};
+              move(pos);
+            }));
+          }
+          if(state.log.at(-1)===a)controls.append(button("채점 취소",()=>{
+            if(state.log.at(-1)!==a)return;
+            undoLast();if(state.log.at(-1)!==a)move(pos);
+          }));
+          if(!unanswered())controls.append(button("결과 보기",()=>{
+            const entries=setFor(a);finishPractice(r);showReport(entries,"연습 결과");
+          }));
+          paper.append(box,controls);
+          bindKeys({prev:()=>move(pos-1),next:proceed,enter:proceed});
+          return box;
+        }
+        if(prior)display(prior);
+        else if(!item||!ready(item)){
+          paper.append(small("배정이 바뀌었거나 이미 처리된 문항입니다. 다른 문제로 이동하세요."),line(button("건너뛰기",skip)));
+        }else{
+          const k=draftKey(item);
           const {form,bar,error}=promptForm(q,state.drafts[k]||"",value=>{
-            if(!form.isConnected||!room.open)return;
-            delete state.drafts[k];
-            if(value)state.drafts[k]=value;
-            error.textContent="";save();
+            if(!form.isConnected||!room.open||state.practice!==r)return;
+            delete state.drafts[k];if(value)state.drafts[k]=value;
+            error.textContent="";if(!save())return;
+            if(state.pref.instant&&q.type!=="short")form.requestSubmit();
           });
           const submit=make("button","채점하기","strong");submit.type="submit";
-          bar.append(submit,button("건너뛰기",()=>{if(form.isConnected){skipped++;next()}}));
+          bar.append(submit,button("건너뛰기",skip));
           form.onsubmit=e=>{
             e.preventDefault();
-            if(!form.isConnected||!room.open||!ready(t)||state.session)return;
+            if(!form.isConnected||!room.open||!ready(item)||state.session||state.practice!==r||card.result)return;
             const value=(state.drafts[k]||"").trim();
             if(!value){error.textContent="답을 입력하거나 보기를 고르세요. 나중에 풀려면 건너뛰세요.";return}
             submit.disabled=true;
-            const a=record(t,match(q,value),{response:value});
+            const a=record(item,match(q,value),{response:value,series:r.id,label:r.title,elapsed:Math.max(0,Date.now()-r.start)});
+            card.result=state.log.length;
             if(!commitGrades())return;
-            solved++;if(a.correct)correct++;
-            const result=verdict(a,q,true);
-            result.setAttribute("role","status");form.replaceWith(result);
-            const controls=make("div",undefined,"actions");
-            controls.append(action(queue.length?"다음 문제":"풀이 마치기",next));
-            if(!a.correct){
-              const retry=pending.find(x=>x.q.id===q.id);
-              if(retry&&ready(retry))controls.append(button("지금 다시 풀기",()=>{queue.unshift(retry);next()}));
-            }
-            controls.append(button("채점 취소",()=>{
-              if(state.log.at(-1)!==a)return;
-              undoLast();
-              if(state.log.at(-1)!==a){solved--;if(a.correct)correct--;queue.unshift(t);next()}
-            }));
-            paper.append(controls);
-            result.tabIndex=-1;result.focus({preventScroll:true});
-            controls.scrollIntoView({block:"nearest"});
+            form.remove();nav.remove();map.remove();status.remove();
+            const result=display(a);
+            map.querySelector("summary").textContent="답안판 · 미응답 "+unanswered()+"개";
+            if(map.open)drawMap();
+            paper.append(nav,map,status);
+            result.tabIndex=-1;result.focus({preventScroll:true});result.scrollIntoView({block:"nearest"});
           };
-          focusQuestion(title);
+          bindKeys({prev:()=>move(pos-1),next:skip,enter:()=>form.requestSubmit()});
         }
-        next();
+        paper.append(nav,map,status);focusQuestion(title);
       }
       function duration(value){
         const seconds=Math.max(0,Math.ceil(value/1000));
@@ -1845,12 +2302,19 @@
         paper.append(make("h3",tasks[0].q.name),make("p",count+"문항 · 제한 시간 "+count*1.5+"분","score"),
           make("p","한 문제에 90초씩 합산합니다. 제출 전에는 답을 바꿀 수 있고, 시간이 끝나면 미응답도 오답으로 채점합니다."),
           make("p","창을 닫아도 시간은 흐릅니다. 돌아오면 이어서 풀거나 결과를 확인할 수 있어요.","small"));
+        const limit=field(paper,"제한 시간 (분)","exam-minutes","number",count*1.5);
+        limit.min=.5;limit.max=1440;limit.step=.5;
+        const options=line();
+        for(const n of unique([count*1.5,30,60,150]))options.append(button(n+"분",()=>{limit.value=n}));
+        paper.append(options);
         if(tasks.some(t=>t.date>today()))paper.append(make("p","미리 푼 문제도 예정된 회독에 포함됩니다.","small"));
         const bar=make("div",undefined,"actions");
         bar.append(action("시험 시작",()=>{
           if(!bar.isConnected||state.session||!tasks.every(ready))return;
           const start=Date.now();
-          state.session={start,deadline:start+count*90000,tokens:tasks.map(t=>t.token),answers:Array(count).fill(""),pos:0};
+          if(!limit.value||!limit.reportValidity())return;
+          const ms=limit.valueAsNumber*60000;
+          state.session={start,deadline:start+ms,duration:ms,free:!!tasks[0].free,tokens:tasks.map(t=>t.token),answers:Array(count).fill(""),pos:0};
           if(!save())return;
           paint();resumeExam();
         }),button("돌아가기",()=>room.close()));
@@ -1861,6 +2325,11 @@
         box.hidden=!r;box.replaceChildren();
         if(!r){
           clearInterval(ticker);ticker=null;
+          if(state.practice&&state.practice.cards.some(t=>!t.result)){
+            const lineEl=head(make("p",state.practice.title+" · "+(state.practice.pos+1)+" / "+state.practice.cards.length),
+              action("이어서 풀기",resumePractice),button("연습 종료",()=>finishPractice(state.practice)));
+            box.hidden=false;box.append(lineEl);return;
+          }
           const draft=Object.keys(state.drafts).reverse().map(k=>k.startsWith("r:")?
             pending.find(t=>t.q.id===+k.slice(2)):rows.get(state.slots[k])?.find(t=>!t.review&&t.token===k))
             .find(t=>t&&ready(t)&&auto(t.q)&&!timed(t));
@@ -1901,11 +2370,14 @@
       function resumeExam(){
         const r=state.session;
         if(!r||expire())return;
-        openRoom("실전",true);updateClock();
+        r.inside=true;save();openRoom("실전",true);updateClock();
         const pos=r.pos,q=items.get(itemId(r.tokens[pos]));
-        const line=make("div",undefined,"planner-top"),count=make("span",undefined,"small");
-        line.append(make("b",q.name+" · "+(pos+1)+" / "+r.tokens.length),count);
-        const title=make("h3",q.title,"question");paper.append(line,title);
+        const questionHeading=make("div",undefined,"planner-top"),count=make("span",undefined,"small");
+        questionHeading.append(make("b",q.name+" · "+(pos+1)+" / "+r.tokens.length),count);
+        const title=make("h3",q.title,"question");paper.append(questionHeading,title);
+        const tools=questionActions(q,true);
+        paper.append(tools);
+        stemExtras(q,paper,true);
         if(memoryOnly)storageLabel();
         const sheet=make("div",undefined,"sheet");
         sheet.setAttribute("aria-label","문항 이동");
@@ -1922,6 +2394,7 @@
         const {form,bar}=promptForm(q,r.answers[pos],value=>{
           if(!form.isConnected||r!==state.session||expire())return;
           r.answers[pos]=value;if(save())update();
+          if(state.pref.jump&&q.type!=="short"&&pos+1<r.tokens.length)move(pos+1);
         });
         form.onsubmit=e=>{e.preventDefault();if(pos+1<r.tokens.length)move(pos+1)};
         const prev=button("이전",()=>move(pos-1)),next=button("다음",()=>move(pos+1));
@@ -1937,23 +2410,41 @@
           const picked=!!r.answers[i].trim();
           b.classList.toggle("picked",picked);
           b.setAttribute("aria-label",(i+1)+"번 "+(picked?"답변 완료":"미응답"));
-          b.textContent=(i+1)+(picked?" ✓":"");
+          b.textContent=(i+1)+(picked?" ✓":"")+(pin(items.get(itemId(r.tokens[i]))).flag?" ⚑":"");
           if(i===pos)b.setAttribute("aria-current","step");
         }
         r.tokens.forEach((_,i)=>{
           const b=button("",()=>move(i));setCell(b,i);sheet.append(b);
         });
         paper.append(make("p","번호를 눌러 이동하세요. ✓는 답을 입력한 문제입니다.","small"),sheet);
+        const flags=()=>r.tokens.map(t=>pin(items.get(itemId(t))).flag);
+        const goNext=values=>{
+          for(let j=1;j<=values.length;j++){
+            const i=(pos+j)%values.length;
+            if(values[i]){move(i);return}
+          }
+          tools.querySelector(".tool-status").textContent="해당 문항이 없습니다.";
+        };
+        const only=button("표시만 보기",()=>{
+          if(!flags().some(Boolean)){tools.querySelector(".tool-status").textContent="검토 표시가 없습니다.";return}
+          const filtered=only.textContent==="표시만 보기";
+          only.textContent=filtered?"전체 보기":"표시만 보기";
+          for(const [i,b] of [...sheet.children].entries())b.hidden=filtered&&!flags()[i];
+        });
+        paper.append(line(button("미응답 이동",()=>goNext(r.answers.map(a=>!a.trim()))),button("검토 이동",()=>goNext(flags())),only));
+        tools.addEventListener("pin-change",()=>setCell(sheet.children[pos],pos));
+        bindKeys({prev:()=>prev.click(),next:()=>next.click()});
         update();focusQuestion(title);
       }
       function finishExam(r,expired){
         if(!r||state.session!==r||syncStorage())return;
-        const when=today(expired?r.deadline:Date.now());
+        const end=expired?r.deadline:Date.now(),when=today(end);
         const batch=Math.max(r.start,(state.log.findLast(a=>a.batch)?.batch||0)+1);
         state.session=null;
         const entries=r.tokens.map((token,i)=>{
           const q=items.get(itemId(token)),response=r.answers[i].trim();
-          return record({token,date:state.slots[token],review:false,q},match(q,response),{when,batch,response});
+          return record({token,date:r.free?when:state.slots[token],review:false,free:r.free,q},match(q,response),
+            {when,batch,response,elapsed:Math.max(0,end-r.start),label:r.free?"맞춤 모의고사":q.name,rubric:{judge:state.pref.judge,pass:state.pref.pass,floor:state.pref.floor}});
         });
         if(!commitGrades())return;
         room.close();
@@ -1967,7 +2458,7 @@
       };
       $("today").onclick=()=>openDay(today());
       $("next-study").onclick=()=>{
-        const d=active.find(d=>d>current&&stats.get(d)?.left.length);
+        const d=active.find(d=>d>current&&stats.get(d)?.remaining);
         if(d)openDay(d);
       };
       $("late").onclick=()=>{view="late";renderPlan()};
@@ -1992,11 +2483,13 @@
         try {p=readState(await file.text())}
         catch {return message("읽을 수 없는 백업입니다. 기존 기록은 유지됩니다.")}
         if(lockPlan())return;
-        if(!confirm("현재 계획과 기록을 백업의 "+p.groups.length+"개 묶음으로 교체할까요?"))return;
-        state=p;current=today();view="day";clearEntry();fill();paint();save();expire();$("result").textContent="";
+        if(!confirm("현재 계획과 기록을 백업의 "+p.groups.length+"개 묶음, "+p.log.length+"회 풀이, 자료 "+p.library.length+"개로 교체할까요?"))return;
+        if(!safetyCopy("백업 불러오기 전"))return;
+        adoptState(p,"백업 불러오기");
         message("개인 백업을 불러왔습니다.");
       };
       function showPlanner(open) {
+        if(!open&&state.session){open=true;message("실전을 마치고 학습 노트를 열 수 있습니다.")}
         $("planner").hidden=!open;
         $("book-title").textContent=open?"내 문제 풀기":book.title;
         document.title=open?"시험 계획표 · 내 문제 풀기":book.title;
@@ -2012,11 +2505,1273 @@
         $("notes").hidden=document.querySelector(".filters").hidden=document.querySelector(".status").hidden=open;
         if(open)paint();
       }
+      function initTools(){
+        $("open-practice").onclick=()=>browse();
+        $("open-papers").onclick=()=>browse("papers");
+        $("open-pins").onclick=()=>browse("saved");
+        $("open-library").onclick=()=>libraryView();
+        $("open-stats").onclick=showStatistics;
+        $("open-options").onclick=showOptions;
+        startStorage();
+        const resume=()=>{
+          if(expire()||$("report").open)return;
+          if(state.session?.inside||state.practice?.inside){
+            showPlanner(true);
+            if(state.session)resumeExam();else resumePractice();
+          }
+        };
+        if(localPC)startPC().then(resume);else resume();
+      }
+      function setDisplay(){
+        document.documentElement.classList.toggle("night",state.pref.theme==="dark");
+        document.documentElement.style.setProperty("--question-size",({"작게":.9,"기본":1,"크게":1.16,"아주 크게":1.32})[state.pref.size]+"rem");
+      }
+      function showOptions(){
+        const b=tool("설정과 기록 복구");
+        const g=make("div",undefined,"filters-grid");
+        b.append(make("h3","학습 환경"),g);
+        const theme=choicesEl(g,"화면","theme",[["밝게","light"],["어둡게","dark"]],state.pref.theme);
+        const size=choicesEl(g,"문제 글자 크기","font-size",["작게","기본","크게","아주 크게"],state.pref.size);
+        const goal=field(g,"자율 연습 목표 (하루 1~300개)","goal","number",state.pref.goal);
+        goal.min=1;goal.max=300;
+        const jump=field(b,"실전에서 보기 선택 후 다음 문제로 자동 이동","auto-next","checkbox",state.pref.jump);
+        const instant=field(b,"연습에서 객관식·OX를 선택하는 즉시 채점","instant","checkbox",state.pref.instant);
+        const criterion=fold("모의고사 목표 설정");
+        const judge=field(criterion,"5과목 각 20문제인 4지선다 실전에서 목표 판정","judge","checkbox",state.pref.judge);
+        const targets=make("div",undefined,"filters-grid");criterion.append(targets);
+        const pass=field(targets,"전체 정답률 목표 (%)","pass","number",state.pref.pass);
+        const floor=field(targets,"과목별 최소 정답률 (%)","floor","number",state.pref.floor);
+        criterion.append(small("개인 연습 기준입니다. 짧은 시험과 다른 구성의 시험에는 정답률만 표시합니다."));
+        const status=small("");status.setAttribute("role","status");
+        b.append(criterion,line(action("설정 저장",()=>{
+          if(!integer(goal.valueAsNumber,1,300)||![pass,floor].every(e=>integer(e.valueAsNumber,0,100))){
+            status.textContent="목표는 1~300개, 정답률은 0~100 사이 정수로 입력하세요.";return;
+          }
+          state.pref={size:size.value,theme:theme.value,goal:goal.valueAsNumber,jump:jump.checked,instant:instant.checked,pass:pass.valueAsNumber,floor:floor.valueAsNumber,judge:judge.checked};
+          setDisplay();save("환경 설정");paint();status.textContent="설정을 저장했습니다.";
+        })),status,fold("풀이 단축키",small("입력 칸 밖에서 숫자 1~9, 0(10번), O·X로 선택합니다. ← →로 이동하고 B는 즐겨찾기, F는 검토 표시입니다. Enter로 채점하거나 넘어갑니다. 실전 최종 제출은 버튼을 누르세요.")));
+        storagePanel(b);
+      }
+      function streak(){
+        const days=new Set([...state.log.map(a=>a.when),...state.library.filter(m=>m.done).map(m=>m.done)]);
+        let d=today(),n=0;if(!days.has(d))d=advance(d,-1);
+        while(days.has(d)){n++;d=advance(d,-1)}
+        return n;
+      }
+      function setFor(a){
+        if(a.batch)return state.log.filter(x=>x.batch===a.batch);
+        if(a.series)return state.log.filter(x=>x.series===a.series);
+        return [a];
+      }
+      function resultsBySubject(entries){
+        return groupBy(entries,a=>subject(a.original?.subject?a.original:items.get(itemId(a.token))));
+      }
+      function reportSummary(out,entries,title){
+        if(!entries.length)return;
+        const last=entries.at(-1),groups=resultsBySubject(entries),length=entries.length;
+        if(last.elapsed!=null&&title!=="풀이 기록")out.append(small("풀이 시간 "+duration(last.elapsed)));
+        const metrics=fold("과목별 결과");
+        for(const [name,group] of groups){
+          const n=group.filter(a=>a.correct).length;
+          metrics.append(progressOf(n,group.length,name+" · "+rate(n,group.length)));
+        }
+        const settings=last.rubric||state.pref;
+        if(title!=="풀이 기록"&&settings.judge&&last.batch&&length===100&&groups.size===5&&
+           [...groups.values()].every(g=>g.length===20)&&entries.every(a=>(a.original||items.get(itemId(a.token))).choices.length===4&&a.batch===last.batch)){
+          const short=[...groups].filter(([,g])=>g.filter(a=>a.correct).length*5<settings.floor);
+          const missing=Math.max(0,settings.pass-entries.filter(a=>a.correct).length);
+          out.append(make("p",(short.length||missing?"목표 미달":"목표 충족")+" · 전체 "+settings.pass+"%, 과목마다 "+settings.floor+"% 이상",short.length||missing?"fail":"finished"));
+          if(missing)out.append(small("전체 목표까지 "+missing+"문제"));
+          if(short.length)out.append(small("과목 기준 미달 · "+short.map(([k])=>k).join(", ")));
+          metrics.open=true;
+        }
+        out.append(metrics);
+        const qs=unique(entries.map(a=>itemId(a.token))).map(id=>items.get(id)).filter(auto);
+        const miss=unique(entries.filter(a=>!a.correct).map(a=>itemId(a.token))).map(id=>items.get(id)).filter(auto);
+        const links=line();
+        if(miss.length)links.append(button("오답 다시 풀기",()=>freePractice(miss,"오답 다시 풀기")));
+        if(qs.length&&title!=="풀이 기록"){
+          links.append(button("같은 세트 연습",()=>freePractice(qs,"세트 재도전")));
+          if(last.batch)links.append(button("실전 재응시",()=>{jumpHome();offerExam(qs.map(freeCard))}));
+        }
+        const refs=unique(miss.map(q=>q.resource)).map(id=>state.library.find(m=>m.id===id)).filter(Boolean);
+        if(refs.length)out.append(fold("복습할 자료",...refs.map(m=>button(m.title,()=>openMaterial(m)))));
+        if(links.childElementCount)out.append(links);
+      }
+      function showStatistics(){
+        if(lockPlan())return;
+        const b=tool("학습 통계"),log=state.log,now=today();
+        const total=log.length,hits=log.filter(a=>a.correct).length;
+        b.append(make("h3",total+"회 풀이 · "+rate(hits,total),"score"),small("정답 "+hits+"회 · 오답 "+(total-hits)+"회 · 연속 학습 "+streak()+"일 · 복습과 실전 미응답 포함"));
+        const recent=make("div",undefined,"week-grid");
+        b.append(make("h3","최근 7일"),recent);
+        const daily=groupBy(log,a=>a.when),week=Array.from({length:7},(_,i)=>advance(now,i-6));
+        const most=Math.max(1,...week.map(d=>daily.get(d)?.length||0));
+        for(const d of week){
+          const count=daily.get(d)?.length||0,bar=make("div"),fill=make("i");
+          fill.style.height=Math.max(1,Math.round(74*count/most))+"px";
+          bar.append(make("b",count),fill,make("span",d.slice(5).replace("-","/")));recent.append(bar);
+        }
+        let combo=0,best=0;
+        const ox=log.filter(a=>(a.original||items.get(itemId(a.token))).type==="ox");
+        for(const a of ox){combo=a.correct?combo+1:0;best=Math.max(best,combo)}
+        b.append(head(make("h3","OX 퀴즈"),button("OX 연습",()=>browse("ox"))),small("풀이 "+ox.length+"회 · 연속 정답 "+combo+"개 · 최고 "+best+"개"));
+        const data=log.filter(a=>(a.original||items.get(itemId(a.token))).type==="choice"&&a.response);
+        b.append(make("h3","과목별 정답률"),small("객관식 응답 기준 · OX, 단답, 미응답 제외"));
+        if(!data.length)b.append(small("보기형 문항에 답하면 과목별 기록이 쌓입니다."));
+        for(const [k,g] of resultsBySubject(data)){
+          const hits=g.filter(a=>a.correct).length;
+          const pool=[...items.values()].filter(q=>subject(q)===k&&auto(q));
+          b.append(progressOf(hits,g.length,k+" · "+rate(hits,g.length)));
+          if(pool.length)b.append(button(k+" 보강 연습",()=>freePractice(shuffle(pool).slice(0,10),"보강 연습")));
+        }
+        b.append(make("h3","먼저 복습할 단원"));
+        const topics=groupBy(pending.filter(t=>auto(t.q)),t=>subject(t.q)+" · "+unit(t.q));
+        if(!topics.size)b.append(small("복습 대기 중인 단원이 없습니다."));
+        for(const [k,g] of [...topics].sort((a,b)=>b[1].length-a[1].length).slice(0,3)){
+          const due=g.filter(ready);
+          const el=row(b,make("b",k),small("복습 대기 "+g.length+"개 · 지금 풀 수 있는 문제 "+due.length+"개"));
+          if(due.length)el.append(button("단원 복습",()=>freePractice(due.map(t=>t.q),"단원 복습")));
+        }
+        b.append(make("h3","세트 기록"));
+        const select=choicesEl(b,"학습 방식","set-filter",["전체","실전","연습","복습"]);
+        const list=make("div");b.append(list);
+        const groups=groupBy(log,(a,i)=>a.batch?"b"+a.batch:a.series?"s"+a.series:a);
+        function draw(){
+          list.replaceChildren();
+          const rows=[...groups.values()].reverse().filter(g=>select.value==="전체"||select.value===(g[0].batch?"실전":g[0].review?"복습":"연습"));
+          if(!rows.length)list.append(small("해당하는 기록이 없습니다."));
+          paginate(list,rows,g=>{
+            const a=g.at(-1),type=a.batch?"실전":a.review?"복습":"연습",q=items.get(itemId(a.token)),n=g.filter(x=>x.correct).length;
+            row(list,head(make("b",a.label||q.name),button("결과 보기",()=>showReport(g,type+" 결과"))),
+              small(a.when+" · "+type+" · "+n+"/"+g.length+" 정답 · "+rate(n,g.length)+(a.elapsed!=null?" · "+duration(a.elapsed):"")));
+          },10);
+        }
+        select.onchange=draw;draw();
+      }
+      function freeCard(q){
+        return {free:true,q,token:q.id+":1",date:today(),review:false,round:1};
+      }
+      function freePractice(pool,title="자율 연습",honorDue=true){
+        if(lockPlan())return;
+        const due=new Map(pending.filter(ready).map(t=>[t.q.id,t]));
+        const tasks=pool.filter(auto).map(q=>honorDue&&due.get(q.id)||freeCard(q));
+        if(!tasks.length)return;
+        jumpHome();practice(tasks,tasks[0],title);
+      }
+      function distinct(pool){
+        const seen=new Set();
+        return pool.filter(q=>{
+          const k=q.alias?"a:"+q.alias:JSON.stringify([subject(q),q.type,q.title,q.choices,q.answer]);
+          if(seen.has(k))return false;
+          seen.add(k);return true;
+        });
+      }
+      function shuffle(pool){
+        const list=pool.slice();
+        for(let i=list.length-1;i>0;i--){
+          const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];
+        }
+        return list;
+      }
+      function quickRun(kind,n){
+        const pool=shuffle([...items.values()].filter(q=>auto(q)&&(kind==="ox"?q.type==="ox":q.kind===kind)));
+        const seen=new Set(state.log.map(a=>itemId(a.token)));
+        const selected=balanced(distinct(pool).sort((a,b)=>Number(seen.has(a.id))-Number(seen.has(b.id)))).slice(0,n);
+        freePractice(selected,kind==="ox"?"OX 퀴즈":"기출 연습");
+      }
+      function browse(mode="all"){
+        if(lockPlan())return;
+        const box=tool(mode==="papers"?"회차별 학습과 모의고사":mode==="all"?"문제 찾기·혼합 연습":"즐겨찾기와 오답 노트");
+        const source=[...items.values()].filter(auto);
+        if(!source.length){
+          box.append(small("먼저 문제와 정답을 등록하세요. 교재 번호에 정답을 넣어도 됩니다."),line(action("문항 등록",()=>{jumpHome();$("go-bank").click()})));return;
+        }
+        const history=groupBy(state.log,a=>itemId(a.token)),due=new Map(pending.map(t=>[t.q.id,t])),blanks=blankTasks();
+        const status=[["전체","all"],["즐겨찾기·메모","saved"],["즐겨찾기","star"],["메모","memo"],["검토 표시","flag"],["오늘 복습","due"],["복습 중","wrong"],["미응답","blank"],["복습 완료","complete"],["안 푼 문제","new"],["최근 정답","right"],["실전 미응시","untried"],["실전 응시 완료","tested"],["공식 힌트","formula"],["손필기 연결","written"]];
+        const settings=make("div",undefined,"filters-grid");
+        const search=field(box,"문제·보기·단원·메모 검색","pool-search","search");
+        search.placeholder="용어 또는 메모로 찾기";
+        box.append(settings);
+        const category=choicesEl(settings,"자료","pool-kind",["전체","기출","연습","실전","OX"],mode==="ox"?"OX":"전체");
+        const sub=choicesEl(settings,"과목","pool-subject",["전체",...unique(source.map(subject))]);
+        const group=choicesEl(settings,"교재·회차","pool-group",[["전체",""],...state.groups.map((g,i)=>[g.name+" · "+g.kind,String(i)])],"");
+        const level=choicesEl(settings,"난이도","pool-level",["전체","쉬움","보통","어려움"]);
+        const filter=choicesEl(settings,"학습 상태","pool-state",status,["papers","ox"].includes(mode)?"all":mode);
+        const sort=choicesEl(settings,"출제 순서","pool-sort",["등록 순서","새 문제 우선","오답 우선","무작위"],mode==="all"?"새 문제 우선":"등록 순서");
+        const from=field(settings,"시작 번호","pool-first","number",1),size=field(settings,"문제 수","pool-count","number",mode==="papers"?100:10);
+        from.min=size.min=1;size.max=100;
+        const balance=field(settings,"과목 균등 배분","pool-balance","checkbox",mode!=="papers");
+        const info=make("p",undefined,"finished"),summary=make("div"),result=make("div");
+        const play=action("선택 범위 풀기",()=>freePractice(selection,"혼합 연습"));
+        const exam=button("모의고사 시작",()=>{jumpHome();offerExam(selection.map(freeCard))});
+        const all=button("전체 풀기",()=>freePractice(distinct(filtered),"전체 연습"));
+        const chips=line();
+        for(const n of [5,10,20,40,100])chips.append(button(n+"문제",()=>{size.value=n;draw()}));
+        chips.append(button("OX 퀴즈",()=>{category.value="OX";size.value=5;draw()}));
+        box.append(chips,info,line(play,exam,all),small("자율 연습은 회독에서 제외합니다. 복습일이 된 문제는 복습에 반영해요. 같은 문제는 한 번만 뽑고, 부족하면 가능한 만큼 출제합니다."),summary,result);
+        let selection=[],filtered=[];
+        const handouts=new Set(state.library.filter(m=>m.type==="손필기").map(m=>m.id));
+        const validStatus=(q)=>{
+          const p=pin(q),past=history.get(q.id)||[],v=due.get(q.id);
+          switch(filter.value){
+            case "saved":return p.star||p.memo;
+            case "star":return p.star;
+            case "formula":return !!q.hint;
+            case "written":return handouts.has(q.resource);
+            case "memo":return p.memo;
+            case "flag":return p.flag;
+            case "due":return v&&ready(v);
+            case "wrong":return !!v;
+            case "blank":return blanks.has(q.id);
+            case "complete":return !v&&past.some(a=>!a.correct);
+            case "new":return !past.length;
+            case "right":return past.at(-1)?.correct;
+            case "untried":return !past.some(a=>a.batch);
+            case "tested":return past.some(a=>a.batch);
+            default:return true;
+          }
+        };
+        function draw(){
+          const term=search.value.trim().toLowerCase();
+          const ids=group.value===""?null:new Set(state.groups[+group.value].questions.map(q=>q.id));
+          filtered=source.filter(q=>(!ids||ids.has(q.id))&&
+            (category.value==="전체"||(category.value==="OX"?q.type==="ox":q.kind===category.value))&&
+            (level.value==="전체"||level.value===(q.level||"보통"))&&
+            (sub.value==="전체"||sub.value===subject(q))&&validStatus(q)&&
+            [q.title,...q.choices,q.unit,q.subject,q.name,q.hint,q.core,q.steps,q.explanation,q.source,pin(q).memo].join(" ").toLowerCase().includes(term));
+          if(sort.value==="무작위")filtered=shuffle(filtered);
+          else if(sort.value!=="등록 순서"){
+            const score=q=>(sort.value==="오답 우선"&&due.has(q.id)?-100000:0)+(history.get(q.id)?.length||0);
+            filtered.sort((a,b)=>score(a)-score(b));
+          }
+          const start=from.valueAsNumber-1,n=size.valueAsNumber;
+          const pool=distinct(filtered.slice(start));
+          selection=integer(start,0,source.length-1)&&integer(n,1,100)?(balance.checked?balanced(pool):pool).slice(0,n):[];
+          info.textContent="검색 "+filtered.length+"개 · 출제 "+selection.length+"개"+(!selection.length&&filtered.length?" · 시작 번호와 문항 수(1~100)를 확인하세요.":"");
+          play.disabled=exam.disabled=!selection.length;all.disabled=!filtered.length;
+          summary.replaceChildren();
+          if(selection.length)summary.append(small([...groupBy(selection,subject)].map(([k,v])=>k+" "+v.length).join(" · ")+" / 실전 "+selection.length*1.5+"분"));
+          if(mode==="papers"){
+            const papers=fold("회차별 진행 상황");papers.open=true;
+            for(const [i,g] of state.groups.entries()){
+              const qs=g.questions.map(q=>items.get(q.id)).filter(auto);
+              if(!qs.length||!qs.some(q=>filtered.includes(q)))continue;
+              const tried=qs.filter(q=>history.has(q.id)).length;
+              const marks=qs.flatMap(q=>history.get(q.id)||[]).filter(a=>a.batch);
+              row(papers,head(make("b",g.name),button("이 회차 선택",()=>{group.value=String(i);from.value=1;size.value=Math.min(100,qs.length);draw()})),
+                small(g.kind+" · "+tried+"/"+qs.length+"문제 경험 · "+(marks.length?"실전 정답률 "+rate(marks.filter(a=>a.correct).length,marks.length):"실전 미응시")));
+            }
+            summary.append(papers);
+          }
+          result.replaceChildren();
+          if(!filtered.length)result.append(small("조건에 맞는 문항이 없습니다. 필터나 검색어를 바꿔 보세요."));
+          const selected=new Set(selection);
+          paginate(result,filtered,(q,i)=>{
+            const v=due.get(q.id),p=pin(q);
+            const note=[q.kind,subject(q),q.unit,types[q.type],q.level||"보통",p.star?"★":"",p.flag?"검토":"",v?reviewInfo(q.id):"",selected.has(q)?"출제 예정":""].filter(Boolean).join(" · ");
+            const rowEl=row(result,small(note),make("strong",(i+1)+". "+q.title));
+            if(p.memo)rowEl.append(small("메모 · "+p.memo));
+            rowEl.append(line(button("한 문제 풀기",()=>freePractice([q])),button("해설",()=>peek(q)),button(p.star?"즐겨찾기 해제":"즐겨찾기",()=>{updatePin(q,{star:!p.star});draw()}),button("메모",()=>annotate(q,draw))));
+          });
+        }
+        for(const e of [search,category,sub,group,level,filter,sort,balance,size,from])e.oninput=()=>{if(![from,size].includes(e))from.value=1;draw()};
+        draw();
+      }
+      function peek(q){
+        if(lockPlan())return;
+        watchReader();
+        const b=openPanel("reader","문제와 해설");
+        b.append(small(subject(q)+" · "+types[q.type]),make("h3",q.title,"question"));
+        stemExtras(q,b,false);
+        if(q.type!=="short")options(q).forEach((v,i)=>b.append(make("p",(i+1)+". "+v)));
+        b.append(make("p","정답 · "+keys(q).map(k=>answerText(q,k)).join(" 또는 "),"finished"));
+        if(q.explanation)b.append(make("p",q.explanation,"preserve"));
+        coach(b,q,null);
+        b.append(line(action("이 문제 풀기",()=>freePractice([q]))));
+      }
+      // Version history and opted-in media live in a separate per-file browser database.
+      const recoveryKey="study.rollback:"+key;
+      let dbPromise,latestCopy=null,historyWarning="",counter=0,folder=null,mirrorQueue=Promise.resolve(),mirrorNote="";
+      function database(){
+        if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{
+          const req=indexedDB.open("private:"+key,1);
+          req.onupgradeneeded=()=>{for(const store of ["history","files","handles"])req.result.createObjectStore(store)};
+          req.onerror=()=>reject(req.error);
+          req.onsuccess=()=>resolve(req.result);
+        });
+        return dbPromise;
+      }
+      async function storeValue(name,op,k,v){
+        const db=await database();
+        return new Promise((resolve,reject)=>{
+          const tx=db.transaction(name,op==="get"||op==="getAllKeys"?"readonly":"readwrite"),s=tx.objectStore(name);
+          const r=op==="put"?s.put(v,k):op==="getAllKeys"?s.getAllKeys():s[op](k);
+          tx.oncomplete=()=>resolve(r.result);tx.onabort=()=>reject(tx.error);tx.onerror=()=>reject(tx.error);
+        });
+      }
+      let archiveQueue=Promise.resolve();
+      function archive(raw,label,tag="recent"){
+        if(!raw)return;
+        const now=Date.now(),id=tag+"|"+now+"|"+(++counter)+"|"+Math.random().toString(36).slice(2),date=today(now);
+        archiveQueue=archiveQueue.then(async()=>{
+          const data={raw,label,now};
+          await storeValue("history","put",id,data);
+          if(tag==="recent")await storeValue("history","put","day|"+date,data);
+          const ids=await storeValue("history","getAllKeys");
+          for(const [group,n] of [["recent",24],["day",30],["before",12],["conflict",12]]){
+            const old=ids.filter(v=>v.startsWith(group+"|")).slice(0,-n);
+            for(const v of old)await storeValue("history","delete",v);
+          }
+        }).catch(()=>{historyWarning="이전 기록 보관이 제한됩니다. 개인 백업을 내려받으세요.";storageLabel()});
+      }
+      function safetyCopy(label){
+        const raw=JSON.stringify(state);
+        latestCopy={raw,label,now:Date.now()};
+        try{localStorage.setItem(recoveryKey,JSON.stringify(latestCopy))}
+        catch{
+          if(!confirm("이 브라우저에 교체 전 사본을 저장할 공간이 부족합니다. 개인 백업을 먼저 권장합니다. 계속할까요?"))return false;
+        }
+        archive(raw,label,"before");return true;
+      }
+      function adoptState(p,reason){
+        jumpHome();state=p;current=today();view="day";
+        clearEntry();fill();paint();setDisplay();save(reason);expire();$("result").textContent="";
+      }
+      function afterSave(raw,reason){
+        sendPC(raw,reason);
+        if(reason)archive(raw,reason);
+        if(folder)queueMirror(raw);
+      }
+      async function writeJSON(dir,name,text){
+        const file=await dir.getFileHandle(name,{create:true}),out=await file.createWritable();
+        try{await out.write(text);await out.close()}catch(err){try{await out.abort()}catch{}throw err}
+      }
+      let mirrorNext=null;
+      function queueMirror(raw){
+        mirrorNext=raw;
+        mirrorQueue=mirrorQueue.then(async()=>{
+          const dir=folder,next=mirrorNext;mirrorNext=null;
+          if(!dir||!next)return;
+          let previous="";
+          try{
+            const file=await (await dir.getFileHandle("latest.json")).getFile();
+            previous=await file.text();readState(previous);
+          }catch(e){if(e.name!=="NotFoundError")throw e}
+          if(previous&&previous!==next)await writeJSON(dir,"previous.json",previous);
+          if(previous!==next)await writeJSON(dir,"latest.json",next);
+          mirrorNote="PC 사본 저장됨 · "+stamp(Date.now());storageLabel();
+        }).catch(()=>{folder=null;mirrorNote="폴더 저장 중단 · 설정에서 다시 연결하세요.";storageLabel()});
+      }
+      async function linkFolder(dir){
+        if(!dir)return;
+        if(await dir.requestPermission({mode:"readwrite"})!=="granted")return;
+        try{
+          const prior=await (await dir.getFileHandle("latest.json")).getFile();
+          const raw=await prior.text();readState(raw);
+          if(raw!==JSON.stringify(state)&&!confirm("선택한 폴더에 기존 신호노트 기록이 있습니다. 현재 브라우저 기록으로 바꾸고 직전 사본을 보관할까요? 기존 것을 읽으려면 취소 후 백업 불러오기를 선택하세요."))return;
+        }catch(e){if(e.name!=="NotFoundError")throw e}
+        folder=dir;queueMirror(JSON.stringify(state));
+        await storeValue("handles","put","dir",dir).catch(()=>{});
+      }
+      function startStorage(){
+        try{latestCopy=JSON.parse(localStorage.getItem(recoveryKey)||"null")}catch{}
+        if(disk&&!memoryOnly)archive(disk,"열었을 때","recent");
+        if(window.showDirectoryPicker)storeValue("handles","get","dir").then(async dir=>{
+          if(!dir)return;
+          if(await dir.queryPermission({mode:"readwrite"})==="granted"){
+            const raw=await (await (await dir.getFileHandle("latest.json")).getFile()).text();
+            if(raw===disk){folder=dir;mirrorNote="PC 사본 연결됨"}
+            else mirrorNote="폴더에 다른 사본이 있어요. 설정에서 확인하세요.";
+          }else mirrorNote="PC 사본 연결 대기 · 설정에서 다시 연결하세요.";
+          storageLabel();
+        }).catch(()=>{});
+        if(memoryOnly&&disk)message("저장된 내용을 읽지 못했습니다. 설정·복구에서 이전 기록을 확인하세요.");
+      }
+      function storagePanel(b){
+        pcTools(b);
+        b.append(make("h3","저장과 복구"),small($("storage-info").textContent));
+        const bar=line();
+        bar.append(button("개인 백업 받기",()=>$("backup").click()),button("백업 불러오기",()=>{if(!state.session){$("lab").close();$("restore").click()}else alert("실전을 먼저 마쳐 주세요.")}));
+        b.append(bar,small("백업에는 직접 넣은 문제와 자료 설명, 메모, 진도가 포함됩니다. 첨부 파일과 학습 노트 HTML은 따로 보관하세요. 공개 저장소나 공유 폴더에 개인 백업을 올리지 마세요."));
+        const log=small("");log.setAttribute("role","status");b.append(log);
+        if(window.showDirectoryPicker){
+          const controls=line(button("PC 폴더에 자동 저장",async()=>{
+            try{
+              const root=await showDirectoryPicker({mode:"readwrite"});
+              await linkFolder(await root.getDirectoryHandle("SignalNote-private",{create:true}));
+              await mirrorQueue;log.textContent=mirrorNote;
+            }catch(e){if(e.name!=="AbortError")log.textContent="저장할 수 없습니다. 다른 개인 폴더를 고르세요."}
+          }),button("다시 연결",async()=>{
+            try{
+              const dir=await storeValue("handles","get","dir");
+              if(!dir){log.textContent="PC 폴더를 먼저 선택하세요.";return}
+              await linkFolder(dir);await mirrorQueue;log.textContent=mirrorNote;
+            }catch{log.textContent="폴더 접근 권한과 저장된 사본을 확인하세요."}
+          }),button("연결 해제",async()=>{
+            folder=null;mirrorNext=null;await storeValue("handles","delete","dir").catch(()=>{});
+            mirrorNote="";storageLabel();log.textContent="자동 저장을 해제했습니다. PC에 저장한 파일은 유지됩니다.";
+          }));
+          b.append(fold("PC 사본 관리",small("직접 선택한 개인 폴더의 SignalNote-private에 latest.json과 previous.json을 저장합니다. 다른 기기에서는 백업 불러오기를 사용하세요."),controls));
+        }else b.append(small("이 환경에서는 폴더에 자동 저장할 수 없습니다. 개인 백업 파일을 보관하세요."));
+        const versions=make("div");
+        function restoreCopy(copy){
+          if(state.session){log.textContent="실전을 마치고 복구하세요.";return}
+          let p;try{p=readState(copy.raw)}catch{log.textContent="복구할 수 없는 사본입니다.";return}
+          if(!confirm(stamp(copy.now)+"의 "+p.groups.length+"개 묶음과 "+p.log.length+"회 기록으로 복구할까요?"))return;
+          if(!safetyCopy("복구 전"))return;
+          adoptState(p,"복구");message("이전 기록으로 복구했습니다.");
+        }
+        b.append(line(button("이전 기록 보기",async()=>{
+          versions.replaceChildren(small("저장 기록을 확인하고 있습니다."));
+          try{
+            await archiveQueue;
+            const ids=await storeValue("history","getAllKeys");
+            const copies=await Promise.all(ids.map(k=>storeValue("history","get",k)));
+            const seen=new Set([JSON.stringify(state)]);versions.replaceChildren();
+            for(const copy of copies.filter(Boolean).sort((a,b)=>b.now-a.now)){
+              if(seen.has(copy.raw))continue;
+              seen.add(copy.raw);
+              const p=JSON.parse(copy.raw);
+              row(versions,head(make("b",copy.label),button("이 기록으로 복구",()=>restoreCopy(copy))),small(stamp(copy.now)+" · "+p.groups.length+"묶음 · "+p.log.length+"회"));
+            }
+            if(!versions.children.length)versions.append(small("이전 기록이 없습니다."));
+          }catch{versions.replaceChildren(small("이전 기록을 읽을 수 없습니다."))}
+        }),button("교체 직전으로",()=>{if(latestCopy)restoreCopy(latestCopy);else log.textContent="교체 전 사본이 없습니다."}),
+          button("학습 기록 초기화",()=>{
+            if(state.session){log.textContent="실전을 먼저 마치세요.";return}
+            if(prompt("등록한 문제와 자료는 보존합니다. 점수, 진도, 표시, 메모를 지우려면 ‘초기화’를 입력하세요.")!=="초기화")return;
+            if(!safetyCopy("초기화 전"))return;
+            state.log=[];state.slots={};state.pins={};state.drafts={};state.practice=null;
+            for(const m of state.library){m.done="";m.bookmark=false;m.position=0;m.date="";m.note=""}
+            $("lab").close();replan("학습 기록을 초기화했습니다.");
+          })),versions);
+      }
+      // Personal sources are selected locally. JSON keeps references, never the attachment bytes.
+      const mediaFiles=new Map();
+      let disposeReader=()=>{},currentMaterial=null,libraryFilter="all";
+      const materialKey=()=>"m"+Date.now().toString(36)+Math.random().toString(36).slice(2);
+      const materialType=f=>/\.pdf$/i.test(f)?"pdf":/\.(png|jpe?g|webp|gif)$/i.test(f)?"image":/\.(mp4|webm|m4v|mov)$/i.test(f)?"video":/\.(mp3|m4a|wav|ogg)$/i.test(f)?"audio":"";
+      const extensions=".pdf,.webp,.jpg,.jpeg,.png,.gif,.mp4,.m4v,.mov,.webm,.mp3,.m4a,.wav,.ogg";
+      const secFrom=v=>{
+        const parts=String(v||"0").trim().split(":");
+        if(parts.length>3||!parts.every(n=>/^\d+(\.\d+)?$/.test(n)))return NaN;
+        return parts.reduce((s,n)=>s*60+Number(n),0);
+      };
+      async function attachAsset(m,file,keep){
+        if(!file||!materialType(file.name))throw Error("PDF, 이미지, 영상, 음성 파일을 선택하세요.");
+        await checkedFile(file,file.name);
+        const id=materialKey();
+        if(keep)try{await storeValue("files","put",id,file)}
+        catch{throw Error("파일을 보관할 공간이 부족합니다. ‘브라우저에 파일 기억’을 끄고 다시 등록하세요.")}
+        mediaFiles.set(id,file);m.asset=id;m.file=file.name;
+      }
+      async function checkedFile(file,name){
+        if(!file.size)throw Error("비어 있는 파일입니다.");
+        const kind=materialType(name);
+        if(kind==="pdf"){
+          if(!(await file.slice(0,1024).text()).includes("%PDF-"))throw Error("PDF 파일 형식을 확인하세요.");
+          return file.slice(0,file.size,"application/pdf");
+        }
+        if(kind==="image"){
+          const ext=name.split(".").at(-1).toLowerCase().replace(/^jpg$/,"jpeg");
+          return file.slice(0,file.size,"image/"+ext);
+        }
+        if(!kind)throw Error("지원하지 않는 파일입니다.");
+        return file;
+      }
+      async function getAsset(m){
+        if(!m.asset)return null;
+        if(mediaFiles.has(m.asset))return mediaFiles.get(m.asset);
+        const file=await storeValue("files","get",m.asset).catch(()=>null);
+        return file instanceof Blob?file:null;
+      }
+      function refreshLibrary(){
+        paint();
+        if($("lab").open&&$("material-list"))drawLibrary();
+      }
+      function markMaterial(m){
+        m.done=m.done?"":today();save("학습 자료 진도");refreshLibrary();
+      }
+      function materialRow(parent,m,compact=false){
+        const detail=[m.type,m.subject,m.unit,m.page?m.page+"쪽":"",prettyTime(m.seconds),m.done?"✓ 완료":m.plan===false?"자율 학습":m.date||"미배정"].filter(Boolean);
+        const d=make("div",undefined,"mission-item");
+        const buttons=line(button("열기",()=>openMaterial(m)),button(m.done?"완료 취소":"완료",()=>markMaterial(m)));
+        if(!compact){
+          buttons.append(button(m.bookmark?"책갈피 해제":"책갈피",()=>{m.bookmark=!m.bookmark;save("책갈피");drawLibrary()}),
+            button("수정",()=>editMaterial(m)),button("삭제",async()=>{
+              if(lockPlan()||!confirm("이 자료를 삭제할까요? 원본 파일은 유지됩니다. 연결한 문항은 그대로 남습니다."))return;
+              if(!safetyCopy("학습 자료 삭제 전"))return;
+              state.library=state.library.filter(x=>x.id!==m.id);
+              replan("자료를 삭제했습니다.");drawLibrary();
+            }));
+        }
+        d.append(small(detail.join(" · ")),make("b",(m.bookmark?"★ ":"")+m.title),buttons);
+        parent.append(d);
+      }
+      function libraryView(filter="all"){
+        if(lockPlan())return;
+        const b=tool("개념·손필기·강의"),add=action("자료 등록",()=>editMaterial());
+        const importBook=button("학습 노트 가져오기",()=>{
+          const fresh=book.notes.filter(n=>!state.library.some(m=>m.title===n.title&&m.subject===n.category));
+          if(!fresh.length){alert("추가할 노트가 없습니다. 같은 분류와 제목은 건너뜁니다.");return}
+          for(const n of fresh){
+            const m={id:materialKey(),subject:n.category,title:n.title,type:n.kind==="none"?"개념":"도식",unit:n.title,seconds:360,plan:true,source:n.source,
+              link:n.url,body:[n.core,...n.steps].join("\n"),caption:n.caption||""};
+            if(n.kind==="bars")m.bars=n.items.slice();
+            if(n.kind==="flow")m.cuts=n.items.join("\n");
+            state.library.push(m);
+          }
+          replan("학습 노트를 개인 자료로 가져왔습니다.");drawLibrary();
+        });
+        b.append(line(add,importBook,button("여러 파일 등록",bulkMedia)),small("학습 노트는 사본으로 가져옵니다. PDF·사진·영상·음성은 이 기기에서 엽니다. 개인 백업과 별도로 원본을 보관하세요."));
+        const grid=make("div",undefined,"filters-grid");
+        const input=field(grid,"제목·쪽·문제·약어 검색","material-search","search");
+        const type=choicesEl(grid,"목차","material-filter",[["전체","all"],...kindsOfMaterial,["책갈피","star"],["미완료","open"],["완료","done"]],filter);
+        const sub=choicesEl(grid,"과목","material-subject",["전체",...unique(state.library.map(m=>m.subject))]);
+        input.oninput=type.onchange=sub.onchange=drawLibrary;
+        const status=make("div"),list=make("div");list.id="material-list";status.id="material-total";
+        b.append(grid,status,list);drawLibrary();
+      }
+      function drawLibrary(){
+        if(!$("material-list"))return;
+        const search=$("material-search").value.trim().toLowerCase(),type=$("material-filter").value,sub=$("material-subject").value;
+        libraryFilter=type;
+        const list=$("material-list");list.replaceChildren();
+        const all=state.library.filter(m=>type==="all"||m.type===type||type==="star"&&m.bookmark||type==="done"&&m.done||type==="open"&&!m.done)
+          .filter(m=>sub==="전체"||sub===m.subject)
+          .filter(m=>[m.title,m.unit,m.subject,m.page?m.page+"쪽":"",m.body,m.cuts,m.note,m.file].join(" ").toLowerCase().includes(search));
+        $("material-total").replaceChildren(progressOf(all.filter(m=>m.done).length,all.length,"현재 목록 완료"));
+        if(!all.length)list.append(small(state.library.length?"해당 자료가 없습니다. 조건을 바꿔 보세요.":"자료를 등록하거나 학습 노트를 가져오세요."));
+        paginate(list,all,m=>materialRow(list,m));
+      }
+      async function durationOf(file){
+        return new Promise(resolve=>{
+          const media=make("video"),src=URL.createObjectURL(file);
+          const finish=()=>{clearTimeout(timeout);media.onloadedmetadata=media.onerror=null;const value=media.duration;media.removeAttribute("src");URL.revokeObjectURL(src);resolve(Number.isFinite(value)?Math.max(1,Math.ceil(value)):0)};
+          const timeout=setTimeout(finish,4500);
+          media.preload="metadata";media.onloadedmetadata=media.onerror=finish;media.src=src;
+        });
+      }
+      function bulkMedia(){
+        const b=openPanel("material-edit","여러 파일 등록");
+        const files=field(b,"강의 영상·음성 또는 손필기 이미지·PDF","media-files","file");
+        files.multiple=true;files.accept=extensions;
+        const sub=field(b,"과목","media-sub"),unit=field(b,"단원","media-unit");
+        const keep=field(b,"브라우저에 파일 기억 (기기 저장 공간 사용)","bulk-keep","checkbox",false);
+        b.append(small("파일명 순서로 배치합니다. 영상·음성은 길이를 읽어 반영하고, 그림과 PDF는 파일당 3분으로 시작합니다. 여러 쪽의 PDF는 ‘자료 등록’에서 쪽 범위를 지정할 수 있어요."));
+        const info=small("");info.setAttribute("role","status");
+        const go=action("선택 파일 등록",async()=>{
+          if(!files.files.length||lockPlan()){info.textContent="파일을 선택하세요.";return}
+          go.disabled=true;
+          const group=[];
+          try{
+            const bundle=[...files.files].sort((a,b)=>a.name.localeCompare(b.name,"ko",{numeric:true}));
+            for(const file of bundle){
+              info.textContent=(group.length+1)+" / "+bundle.length+" · "+file.name;
+              const av=["video","audio"].includes(materialType(file.name));
+              const seconds=av?await durationOf(file):180;
+              if(!integer(seconds,1,86400))throw Error(file.name+"의 재생 시간을 읽을 수 없습니다. 개별 등록에서 시간을 지정하세요.");
+              const m={id:materialKey(),title:file.name.replace(/\.[^.]+$/,""),type:av?"강의":"손필기",subject:sub.value.trim(),unit:unit.value.trim(),plan:true,seconds};
+              await attachAsset(m,file,keep.checked);group.push(m);
+              if(!$("material-edit").open||!go.isConnected)return;
+            }
+            state.library.push(...group);$("material-edit").close();replan(group.length+"개 자료를 등록했습니다.");libraryView();
+          }catch(err){info.textContent=err.message}finally{go.disabled=false}
+        });
+        b.append(line(go),info);
+      }
+      function editMaterial(old=null){
+        if(lockPlan())return;
+        const b=openPanel("material-edit",old?"학습 자료 수정":"학습 자료 등록");
+        const m=old||{},grid=make("div",undefined,"filters-grid");b.append(grid);
+        const type=choicesEl(grid,"종류","material-type",kindsOfMaterial,m.type||"개념");
+        const title=field(grid,"자료 제목","material-title","text",m.title||"");
+        const sub=field(grid,"과목","material-sub","text",m.subject||""),unit=field(grid,"단원","material-unit","text",m.unit||"");
+        const time=field(grid,"예상 시간 (초)","material-time","number",m.seconds||360);
+        const page=field(grid,"쪽 번호 또는 PDF 범위","material-page","text",m.page||"");
+        page.placeholder="예시 · 3 또는 3-12";
+        const file=field(b,"이 기기의 파일 (선택)","material-file","file");file.accept=extensions;
+        const keep=field(b,"브라우저에 파일 기억 (기기 저장 공간 사용)","file-keep","checkbox",false);
+        if(m.file)b.append(small("현재 파일 · "+m.file+" / 새 파일을 고르면 교체합니다."));
+        const body=field(b,"개념·필기 내용 또는 검색할 키워드","material-body","textarea",m.body||"");
+        const cuts=field(b,"장면·단계","material-cuts","textarea",m.cuts||"");
+        const guide=small("");b.append(guide);
+        const source=field(b,"출처·단위 (선택)","material-source","text",m.source||"");
+        const link=field(b,"참고 링크 (공개 HTTPS 주소)","material-link","text",m.link||"");
+        const plan=field(b,"공부일에 배정","material-plan","checkbox",m.plan!==false);
+        const error=small("");error.setAttribute("role","alert");error.classList.add("problem");
+        function format(){
+          const motion=type.value==="도식",media=["강의","약어"].includes(type.value);
+          cuts.parentElement.hidden=!motion&&!media;
+          cuts.placeholder=motion?"입력 | 2\n처리 | 4\n출력 | 8":"0:00 | 도입 | 교재 1쪽\n0:12 | 예제 | 3번 문제";
+          guide.textContent=motion?"단계마다 한 줄을 씁니다. 막대 길이는 단계명 뒤에 | 숫자를 붙입니다. [기본]과 [변경]처럼 대괄호 제목으로 조건을 나눌 수 있습니다.":
+            media?"한 줄에 시작 시각 | 제목 | 쪽·문제·뜻을 적으세요. 약어는 시각 | 약어 | 영어 전체 명칭 | 뜻으로 적으면 구간을 골라 반복할 수 있어요.":
+            "손필기와 그림은 JPG·PNG·PDF 등을 고를 수 있어요. 과목과 단원이 같은 강의와 손필기는 같은 날에 배정합니다.";
+        }
+        type.onchange=()=>{time.value=({"개념":360,"손필기":180,"그림":60,"도식":180,"강의":360,"약어":60})[type.value];plan.checked=type.value!=="그림";format()};
+        format();
+        file.onchange=async()=>{
+          const chosen=file.files[0];if(!chosen)return;
+          if(!title.value.trim())title.value=chosen.name.replace(/\.[^.]+$/,"");
+          if(["video","audio"].includes(materialType(chosen.name))){
+            if(type.value!=="약어")type.value="강의";
+            format();submit.disabled=true;
+            const seconds=await durationOf(chosen);
+            if(seconds)time.value=seconds;else error.textContent="재생 시간을 확인해 초 단위로 입력하세요.";
+            submit.disabled=false;
+          }else if(type.value==="개념"){type.value="손필기";type.onchange()}
+        };
+        const submit=action(old?"자료 저장":"자료 추가",async()=>{
+          if(lockPlan())return;
+          const rec={...m,id:m.id||materialKey(),title:title.value.trim(),type:type.value,subject:sub.value.trim(),unit:unit.value.trim(),
+            seconds:time.valueAsNumber,plan:plan.checked,body:body.value.trim(),cuts:cuts.value.trim(),source:source.value.trim(),link:link.value.trim(),page:page.value.trim()};
+          if(!rec.title||!integer(rec.seconds,1,86400)){error.textContent="제목과 1~86,400초 사이의 정수를 입력하세요.";return}
+          if(rec.link&&!webLink(rec.link)){error.textContent="공개 HTTPS 링크를 확인하세요.";return}
+          if(rec.type==="도식"&&!rec.cuts&&!rec.bars?.length){error.textContent="도식의 단계를 적어 주세요.";return}
+          if(["강의","약어"].includes(rec.type)&&rec.cuts){
+            let prev=-1;
+            for(const txt of lines(rec.cuts)){
+              const [when,label]=txt.split("|"),sec=secFrom(when);
+              if(!when.trim()||!label?.trim()||!(sec>prev&&sec<rec.seconds)){error.textContent="장면은 빠른 순서로, 재생 시간 안에서 ‘0:00 | 제목’처럼 적으세요.";return}
+              prev=sec;
+            }
+          }
+          const match=/^([1-9]\d{0,4})(?:\s*-\s*([1-9]\d{0,4}))?$/.exec(rec.page);
+          const first=+(match?.[1]||1),last=+(match?.[2]||first);
+          if(rec.page&&(!match||first>last||last-first>999||old&&first!==last)){error.textContent="쪽 번호를 확인하세요. 새 자료는 한 번에 1,000쪽까지 등록할 수 있습니다.";return}
+          submit.disabled=true;
+          try{
+            if(file.files[0])await attachAsset(rec,file.files[0],keep.checked);
+            if(!submit.isConnected||!$("material-edit").open)return;
+            if(old)Object.assign(old,rec);
+            else for(let i=first;i<=last;i++)state.library.push({...rec,id:materialKey(),page:rec.page?String(i):"",title:first===last?rec.title:rec.title+" · "+i+"쪽"});
+            $("material-edit").close();replan("자료를 저장하고 남은 일정에 반영했습니다.");libraryView();
+            for(const id of ["new-resource","new-picture"])if($(id)){
+              const section=$(id).closest("details");section.dispatchEvent(new Event("toggle"));
+            }
+          }catch(err){error.textContent=err.message}finally{submit.disabled=false}
+        });
+        b.append(line(submit),error);
+      }
+      function watchReader(){
+        disposeReader();disposeReader=()=>{};currentMaterial=null;
+      }
+      $("reader").addEventListener("close",()=>{if(!$("reader").open)watchReader()});
+      function highlight(text,term){
+        const p=make("p",undefined,"preserve");
+        const i=term?text.indexOf(term):-1;
+        if(i<0)p.textContent=text;
+        else p.append(text.slice(0,i),make("mark",term),text.slice(i+term.length));
+        return p;
+      }
+      function openMaterial(m,cue="",picture=false,autoplay=false){
+        if(!m||state.session&&!picture)return;
+        watchReader();currentMaterial=m;
+        const b=openPanel("reader",picture?"문제 그림":m.title);
+        const clean=[];disposeReader=()=>clean.forEach(f=>f());
+        const peers=state.library.filter(x=>x.type===m.type),i=peers.indexOf(m);
+        const linked=[...items.values()].filter(q=>auto(q)&&(q.resource===m.id||m.unit&&q.unit===m.unit&&q.subject===m.subject));
+        if(!picture){
+          const bookmark=button("",()=>{m.bookmark=!m.bookmark;save("자료 책갈피");update();refreshLibrary()});
+          const mark=button("",()=>{markMaterial(m);update()});
+          function update(){bookmark.textContent=m.bookmark?"★ 책갈피 해제":"☆ 책갈피";mark.textContent=m.done?"완료 취소":"학습 완료"}
+          update();
+          const prev=button("이전",()=>openMaterial(peers[i-1])),next=button("다음",()=>openMaterial(peers[i+1]));
+          prev.disabled=i===0;next.disabled=i===peers.length-1;
+          const range=m.page&&m.asset?peers.filter(v=>v.asset===m.asset&&v.page):[];
+          const byPage=range.length>1;
+          const move=make("input");move.type="number";move.value=byPage?m.page:i+1;
+          move.min=byPage?Math.min(...range.map(v=>+v.page)):1;
+          move.max=byPage?Math.max(...range.map(v=>+v.page)):peers.length;
+          move.className="page-input";move.setAttribute("aria-label",byPage?"이동할 쪽수":"자료 순번");
+          function jump(){
+            if(!move.value||!move.reportValidity())return;
+            const target=byPage?range.find(v=>+v.page===move.valueAsNumber):peers[move.valueAsNumber-1];
+            if(target)openMaterial(target);
+            else{move.setCustomValidity("등록한 쪽수를 입력하세요.");move.reportValidity()}
+          }
+          move.oninput=()=>move.setCustomValidity("");
+          move.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();jump()}};
+          if(["손필기","그림"].includes(m.type)){
+            const keys=e=>{
+              if(e.target.matches("input,textarea,select")||e.ctrlKey||e.altKey||e.metaKey)return;
+              if(!["ArrowLeft","ArrowRight"].includes(e.key))return;
+              e.preventDefault();(e.key==="ArrowRight"?next:prev).click();
+            };
+            $("reader").addEventListener("keydown",keys);
+            clean.push(()=>$("reader").removeEventListener("keydown",keys));
+          }
+          b.append(head(make("span",[m.type,m.subject,m.unit,m.page?m.page+"쪽":""].filter(Boolean).join(" · "),"category"),line(bookmark,mark)),
+            line(prev,move,make("span",byPage?"쪽 / "+move.max+"쪽":"/ "+peers.length),button("이동",jump),next,button("목차",()=>{$("reader").close();libraryView(m.type)})));
+        }
+        const media=make("div");b.append(media);
+        if(!picture){
+          if(m.body)b.append(highlight(m.body,cue));
+          if(cue&&!m.body?.includes(cue)&&!Number.isFinite(secFrom(cue)))b.append(small("관련 위치 · "+cue));
+          if(m.type==="도식")drawDiagram(m,b,clean);
+          if(m.source)b.append(small(m.source));if(m.link)b.append(visitURL(m.link,"관련 원문"));
+          if(linked.length){
+            const ox=linked.filter(q=>q.type==="ox");
+            const actions=line(action("관련 문제 "+linked.length+"개",()=>freePractice(linked,"단원 연습")));
+            for(const [name,pool] of [["단원 연습",linked.filter(q=>q.kind==="연습"&&q.type!=="ox")],["기출·실전",linked.filter(q=>q.kind!=="연습"&&q.type!=="ox")]]){
+              if(pool.length&&pool.length<linked.length)actions.append(button(name+" "+pool.length+"개",()=>freePractice(pool,name)));
+            }
+            if(ox.length)actions.append(button("단원 OX "+ox.length+"개",()=>freePractice(ox,"단원 OX")));
+            b.append(actions);
+          }
+          const notes=fold("내 필기");
+          const entry=field(notes,"다시 확인할 내용","material-note","textarea",m.note||"");
+          notes.append(button("필기 저장",()=>{m.note=entry.value;save("자료 필기");notes.open=false}));
+          b.append(notes);
+        }
+        if(!m.file){if(picture)media.append(small("연결된 그림 파일이 없습니다."));return}
+        media.append(small("파일 확인 중…"));
+        getAsset(m).then(async file=>{
+          if(currentMaterial!==m||!media.isConnected)return;
+          media.replaceChildren();
+          if(!file){
+            media.append(small("이 기기에서 원본을 다시 선택하세요. "+m.file));
+            const input=field(media,"파일 다시 연결","","file");input.accept=extensions;
+            const remember=field(media,"이 기기에 기억","","checkbox",false);
+            input.onchange=async()=>{
+              const f=input.files[0];if(!f)return;
+              if(f.name!==m.file){media.append(small("파일 이름이 다릅니다. 다른 원본으로 바꾸려면 자료 수정에서 선택하세요."));return}
+              try{await checkedFile(f,m.file)}catch(err){media.append(small(err.message));return}
+              mediaFiles.set(m.asset,f);
+              if(remember.checked)await storeValue("files","put",m.asset,f).catch(()=>alert("이 창에서만 연결됩니다."));
+              openMaterial(m,cue,picture);
+            };
+            return;
+          }
+          const safe=await checkedFile(file,m.file);
+          if(currentMaterial!==m||!media.isConnected)return;
+          const src=URL.createObjectURL(safe);
+          clean.push(()=>URL.revokeObjectURL(src));
+          const type=materialType(m.file);
+          if(type==="pdf"||type==="image"){
+            const pane=make("div",undefined,"reading-pane");
+            const view=make(type==="pdf"?"iframe":"img");
+            let zoom=100;
+            if(type==="pdf"){
+              view.title="PDF 자료";
+              view.src=src+"#page="+(+m.page||1)+"&view=FitH";
+            }else{view.src=src;view.alt=m.title}
+            const resize=n=>{zoom=Math.max(50,Math.min(350,n));view.style.width=zoom+"%";percent.textContent=zoom+"%"};
+            const percent=make("span","100%");
+            const tools=line(button("−",()=>resize(zoom-25)),percent,button("+",()=>resize(zoom+25)),button("너비 맞춤",()=>resize(100)),button("크게 보기",()=>{$("reader").classList.toggle("wide")}));
+            const alt=make("a","원본 열기 ↗");alt.href=view.src;alt.target="_blank";alt.rel="noopener";
+            tools.append(alt);
+            pane.append(view);media.append(tools,pane);
+            clean.push(()=>$("reader").classList.remove("wide"));
+          }else if(!picture)playMedia(m,media,src,clean,cue,peers[i+1],autoplay);
+        }).catch(()=>{media.replaceChildren(small("자료를 열 수 없습니다. 원본 파일을 다시 연결하세요."))});
+      }
+      function playMedia(m,box,src,clean,cue,next,autoplay){
+        const av=make(materialType(m.file)==="video"?"video":"audio");
+        av.controls=true;av.playsInline=true;av.src=src;av.preload="metadata";
+        const chapters=lines(m.cuts||"").map(line=>{
+          const [time,...labels]=line.split("|").map(s=>s.trim());return {time,start:secFrom(time),labels};
+        });
+        const active=make("p",undefined,"finished"),list=make("div",undefined,"chapters-list");
+        const go=sec=>{if(Number.isFinite(av.duration))av.currentTime=Math.max(0,Math.min(av.duration,sec))};
+        const speed=choicesEl(box,"재생 속도","","0.5 0.75 1 1.25 1.5 1.75 2".split(" "),String(m.speed||1));
+        const continuous=field(box,"다음 강의 자동 재생","","checkbox",m.continuous!==false);
+        const repeat=field(box,"현재 구간 반복","","checkbox",false);
+        let last=-1,disposed=false;
+        function play(){
+          av.play().catch(()=>{if(!disposed)active.textContent="재생 버튼을 눌러 이어 보세요."});
+        }
+        const sync=()=>{
+          if(disposed||!Number.isFinite(av.currentTime))return;
+          const pos=av.ended?0:Math.floor(av.currentTime);
+          if(pos!==m.position&&state.library.includes(m)){m.position=pos;save()}
+        };
+        function refresh(){
+          let n=chapters.findLastIndex(c=>c.start<=av.currentTime);
+          if(repeat.checked&&last>=0&&n>last){go(chapters[last].start);return}
+          if(n!==last){
+            last=n;active.textContent=n<0?"":chapters[n].labels.join(" · ");
+            for(const [i,b] of [...list.children].entries())b.setAttribute("aria-pressed",String(i===n));
+          }
+          if(Math.abs((m.position||0)-av.currentTime)>4)sync();
+        }
+        const controls=line(button("10초 전",()=>go(av.currentTime-10)),button("10초 후",()=>go(av.currentTime+10)),
+          button("현재 위치 저장",()=>{sync();active.textContent=duration(av.currentTime*1000)+" 저장됨"}),
+          button("처음부터",()=>{repeat.checked=false;go(0)}));
+        const input=field(controls,"시각","","text");input.className="time-input";input.placeholder="2:15";
+        controls.append(button("이동",()=>{repeat.checked=false;go(secFrom(input.value))}));
+        box.prepend(av,active,controls);
+        speed.onchange=()=>{m.speed=+speed.value;av.playbackRate=m.speed;save()};
+        continuous.onchange=()=>{m.continuous=continuous.checked;save()};
+        av.onloadedmetadata=()=>{
+          av.playbackRate=+speed.value;
+          const start=cue&&Number.isFinite(secFrom(cue))?secFrom(cue):m.position||0;go(start);
+          if(autoplay)play();
+        };
+        av.ontimeupdate=refresh;av.onpause=sync;
+        av.onerror=()=>active.textContent="이 브라우저에서 재생할 수 없습니다. 원본 형식을 확인하세요.";
+        av.onended=()=>{
+          if(repeat.checked){go(chapters[last]?.start||0);play();return}
+          if(continuous.checked&&next)openMaterial(next,"",false,true);
+        };
+        if(chapters.length){
+          const query=field(box,"장면·쪽·문제·약어 찾기","","search");
+          query.oninput=()=>{for(const btn of list.children)btn.hidden=!btn.textContent.toLowerCase().includes(query.value.trim().toLowerCase())};
+          for(const [i,c] of chapters.entries()){
+            list.append(button(c.time+"  "+c.labels.join(" · "),()=>{last=-1;go(c.start);play()}));
+          }
+          box.append(list);
+        }
+        clean.push(()=>{sync();disposed=true;av.onpause=av.onended=av.ontimeupdate=av.onerror=av.onloadedmetadata=null;av.pause();av.removeAttribute("src");av.load()});
+      }
+      function drawDiagram(m,parent,clean){
+        const groups=new Map();let name="기본",at=0,timer=null;
+        for(const line of lines(m.cuts||"")){
+          if(/^\[.+\]$/.test(line)){name=line.slice(1,-1);continue}
+          if(!groups.has(name))groups.set(name,[]);
+          const [label,value]=line.split("|").map(s=>s.trim());
+          groups.get(name).push({label,value:value&&Number.isFinite(+value)?+value:null});
+        }
+        if(!groups.size&&m.bars?.length)groups.set("기본",m.bars.map(str=>{
+          const i=str.lastIndexOf("=");return {label:str.slice(0,i),value:Number(str.slice(i+1))};
+        }));
+        if(!groups.size)return;
+        const frame=make("figure",undefined,"scene"),diagram=make("div",undefined,"scene-body"),caption=make("figcaption",m.caption||m.title);
+        const condition=choicesEl(frame,"조건","diagram-condition",[...groups.keys()]);
+        condition.parentElement.hidden=groups.size<2;
+        const status=make("p",undefined,"finished");
+        const range=field(frame,"재생 위치","diagram-range","range",0);
+        range.min=0;const speed=choicesEl(frame,"속도","diagram-speed",["0.5","0.75","1","1.25","1.5","2"],"1");
+        const toggle=button("재생",play),prev=button("이전 단계",()=>step(at-1)),next=button("다음 단계",()=>step(at+1));
+        const enlarge=button("확대",()=>{
+          $("reader").classList.toggle("wide");enlarge.textContent=$("reader").classList.contains("wide")?"축소":"확대";
+        });
+        const max=Math.max(1,...[...groups.values()].flat().map(s=>Math.abs(s.value||0)));
+        function paintScene(){
+          const steps=groups.get(condition.value);range.max=steps.length-1;range.value=at;prev.disabled=!at;next.disabled=at>=steps.length-1;
+          diagram.replaceChildren();
+          for(const [i,s] of steps.entries()){
+            const stage=make("div",undefined,"step-node");
+            stage.append(make("span",(i+1)+". "+s.label));
+            if(s.value!==null){
+              const bar=make("div",undefined,"track"),fill=make("div",undefined,"fill");
+              fill.style.width=(Math.abs(s.value)*100/max)+"%";bar.append(fill);stage.append(bar,make("b",s.value));
+            }
+            if(i===at)stage.setAttribute("aria-current","step");
+            diagram.append(stage);
+          }
+          status.textContent=(at+1)+" / "+steps.length+" · "+steps[at].label;
+          range.setAttribute("aria-valuetext",status.textContent);
+        }
+        function stop(){clearInterval(timer);timer=null;toggle.textContent="재생"}
+        function step(i){stop();at=Math.max(0,Math.min(+range.max,i));paintScene()}
+        function play(){
+          if(timer){stop();return}
+          if(at>=+range.max)at=0;
+          paintScene();toggle.textContent="일시 정지";
+          timer=setInterval(()=>{
+            if(document.hidden||!frame.isConnected||at>=+range.max){stop();return}
+            at++;paintScene();if(at>=+range.max)stop();
+          },1300/+speed.value);
+        }
+        range.oninput=()=>step(+range.value);
+        range.onkeydown=e=>{if(e.key===" "){e.preventDefault();if(!e.repeat)play()}};
+        condition.onchange=()=>{stop();at=0;paintScene()};
+        speed.onchange=()=>{if(timer){stop();play()}};
+        frame.prepend(caption);frame.insertBefore(diagram,range.parentElement);
+        frame.insertBefore(status,range.parentElement);
+        frame.append(line(toggle,prev,next,enlarge));parent.append(frame);paintScene();
+        clean.push(()=>{stop();$("reader").classList.remove("wide")});
+      }
+      // Schedule reading and video alongside the same day's questions.
+      function weakUnits(){
+        const weak=new Map();
+        for(const id of reviews.keys()){
+          const q=items.get(id),key=subject(q)+" · "+unit(q);
+          weak.set(key,(weak.get(key)||0)+1);
+        }
+        return new Map([...weak].filter(([,n])=>n>=2));
+      }
+      function balanced(pool,weak){
+        const score=q=>weak?.get(subject(q)+" · "+unit(q))||0;
+        const groups=[...groupBy(pool,subject).values()];
+        for(const g of groups)if(weak?.size)g.sort((a,b)=>score(b)-score(a));
+        const out=[];
+        for(let n=0;out.length<pool.length;n++)for(const g of groups)if(g[n])out.push(g[n]);
+        return out;
+      }
+      function planMaterials(available){
+        const todayKey=today(),weak=weakUnits();
+        const selected=state.library.filter(m=>m.plan!==false);
+        for(const m of state.library)if(!m.done&&(m.plan===false||!available.length&&m.date>=todayKey))m.date="";
+        if(!available.length)return;
+        const work=selected.filter(m=>!m.done&&(!m.date||m.date>=todayKey));
+        const score=m=>weak.get(subject(m)+" · "+unit(m))||0;
+        const videos=new Map();
+        for(const [type,list] of [...groupBy(work,m=>m.type)].sort(([a],[b])=>Number(b==="강의")-Number(a==="강의"))){
+          if(type==="개념")list.sort((a,b)=>score(b)-score(a));
+          let cursor=0,elapsed=0;
+          const total=available.reduce((s,d)=>s+minutes(state.config,d),0);
+          for(const d of available){
+            elapsed+=minutes(state.config,d);
+            const end=Math.ceil(list.length*elapsed/total);
+            while(cursor<end){
+              const m=list[cursor++],key=(m.subject||"")+"\n"+(m.unit||"");
+              if(type==="강의"&&m.unit&&!videos.has(key))videos.set(key,d);
+              m.date=type==="손필기"&&m.unit&&videos.has(key)?videos.get(key):d;
+            }
+          }
+        }
+      }
+      function suggestion(onlyEmpty=false,incoming=[],kind=""){
+        const begin=$("start-day").value,end=$("exam-day").value,rounds=$("rounds").valueAsNumber;
+        const note=$("estimate");
+        if(!validDate(begin)||!validDate(end)||end<=begin||Date.parse(end)-Date.parse(begin)>1096*DAY||!integer(rounds,1,30)){
+          note.textContent="시작일과 시험일, 회독 수를 확인하세요.";return;
+        }
+        const c={start:begin,exam:end,weekday:onlyEmpty&&$("weekday").value==="0"?0:1,weekend:onlyEmpty&&$("weekend").value==="0"?0:1,rest:exceptions,
+          off:days.map((_,i)=>i).filter(i=>$("weekdays").children[i].firstChild.checked)};
+        const n=dates(c).filter(d=>d>=today()).length;
+        if(!n){note.textContent="남은 공부일이 없습니다. 휴일과 시험일을 확인하세요.";return}
+        let sec=0;
+        for(const q of items.values())for(let i=1;i<=($("ox-separate").checked&&q.type==="ox"?1:rounds);i++)
+          if(!done.has(q.id+":"+i))sec+=weight(q);
+        for(const q of incoming)sec+=weight({...q,kind})*($("ox-separate").checked&&q.type==="ox"?1:rounds);
+        sec+=reviews.size*120+state.library.reduce((s,m)=>s+(m.plan!==false&&!m.done?m.seconds:0),0);
+        const avg=sec?Math.ceil(sec/60/n):60;
+        const block=Math.max(25,kind==="실전"?Math.min(150,Math.ceil(incoming.length*1.5)):0,
+          ...state.groups.filter(g=>g.kind==="실전").map(g=>Math.min(150,Math.ceil(g.questions.length*1.5))));
+        const value=Math.min(1440,Math.max(block,avg));
+        $("weekday").value=$("weekend").value=value;$("block").value=Math.min(value,Math.max(50,block));
+        note.textContent=(sec?"남은 "+prettyTime(sec)+" ÷ "+n+"일, 하루 평균 "+avg+"분입니다. ":"등록 전 기본값입니다. ")+
+          "실전 한 세트를 고려했습니다. 앞으로 생길 오답은 별도입니다. 계획 적용으로 저장하세요.";
+        return true;
+      }
+      $("suggest-time").onclick=()=>suggestion();
+      function blankTasks(){
+        const open=new Map();
+        for(const a of state.log){
+          const id=itemId(a.token);
+          if(a.batch&&a.response===""){if(!a.free||!open.has(id))open.set(id,a)}
+          else if(a.response?.trim()||a.response===undefined)open.delete(id);
+        }
+        return open;
+      }
+      function drawHome(){
+        const now=today(),s=stats.get(now),left=s?.left||[],materials=(s?.materials||[]).filter(m=>!m.done);
+        const box=$("mission"),total=[...items.values()].filter(auto),log=state.log.filter(a=>a.when===now);
+        box.replaceChildren();
+        if(!items.size&&!state.library.length){
+          box.append(make("p","문제를 넣고 바로 풀거나, 내 강의와 필기를 먼저 등록해 보세요. 날짜와 공부 시간은 나중에 바꿀 수 있어요.","small"));return;
+        }
+        const dayWork=left.filter(t=>ready(t)&&auto(t.q)&&!timed(t));
+        const extra=s?.outstanding||[];
+        const duration=left.reduce((n,t)=>n+(t.review?120:weight(t.q)),0)+materials.reduce((n,m)=>n+m.seconds,0)+extra.length*120;
+        const summary=make("div",undefined,"mission-summary");
+        const remaining=active.filter(d=>d>=now).length;
+        const label=now>=state.config.exam?"목표일 도달":remaining+"일 공부 가능";
+        const title=head(make("h2","오늘의 미션"),make("span",label,"small"));
+        const note=duration?"문제 "+(left.length+extra.length)+"개 · 자료 "+materials.length+"개 · 약 "+prettyTime(duration):
+          now>=state.config.exam?"미완료 과제와 오답 노트를 확인하세요.":!minutes(state.config,now)?"오늘은 쉬는 날입니다.":s?"오늘 분량을 마쳤습니다.":"오늘 배정된 과제가 없습니다.";
+        summary.append(title,make("p",note));
+        const bar=line();
+        if(state.session)bar.append(action("실전 이어 풀기",resumeExam));
+        else{
+          if(dayWork.length)bar.append(action("한 번에 풀기 · "+dayWork.length+"개",()=>practice(dayWork,dayWork[0])));
+          const trial=taskCards(left).find(t=>t.paper&&ready(t));
+          if(trial)bar.append(action("오늘 실전 시작",()=>offerExam(trial.paper)));
+          if(materials.length)bar.append(button("자료 열기",()=>openMaterial(materials[0])));
+          if(extra.length)bar.append(button("미응답 보충",()=>freePractice(extra.map(t=>t.q),"미응답 보충")));
+          if(total.some(q=>q.kind==="기출"))bar.append(button("기출 10문제",()=>quickRun("기출",10)));
+          if(total.some(q=>q.type==="ox"))bar.append(button("OX 5문제",()=>quickRun("ox",5)));
+          if(pending.some(t=>ready(t)&&auto(t.q)))bar.append(button("오늘 오답 복습",()=>browse("due")));
+        }
+        summary.append(bar);
+        const info=make("div",undefined,"goal-card");
+        info.append(progressOf(log.length,state.pref.goal,"자율 목표 · 오늘 풀이"),small("연속 학습 "+streak()+"일 · 오늘 정답 "+log.filter(a=>a.correct).length+"회"));
+        const recent=state.log.at(-1);
+        if(recent)info.append(button("최근 결과 보기",()=>{if(!lockPlan())showReport(setFor(recent),"최근 풀이")}));
+        else info.append(button("목표 수정",showOptions));
+        box.append(summary,info);
+        const strip=$("round-progress");strip.replaceChildren();
+        const rounds=fold("회독별 진도와 전체 체크 목록");
+        let count=0;
+        for(let i=1;i<=state.config.rounds;i++){
+          const target=[...items.values()].filter(q=>roundsFor(q)>=i);
+          if(target.length)rounds.append(progressOf(target.filter(q=>credited(q.id+":"+i)).length,target.length,i+"회독"));
+          count+=target.filter(q=>!credited(q.id+":"+i)).length;
+        }
+        for(const [k,list] of groupBy(state.library,m=>m.type))rounds.append(progressOf(list.filter(m=>m.done).length,list.length,k));
+        const next=[...stats.keys()].sort().find(d=>d>=now&&stats.get(d).left.some(t=>timed(t)));
+        rounds.append(small("기본 분량 "+count+"회 남음"+(remaining?" · 하루 평균 "+Math.ceil(count/remaining)+"회":"")+(next?" · 다음 실전 "+next:"")));
+        if(state.library.length)rounds.append(button("전체 체크 목록",()=>libraryView("all")));
+        strip.append(rounds);
+      }
+      function renderExtras(left){
+        const out=$("day-extra");out.replaceChildren();
+        const now=today();
+        if(view==="day"&&current>=now&&current>=state.config.start&&current<state.config.exam){
+          const rest=state.config.rest.includes(current);
+          if(!state.config.off.includes(dow(current))){
+            const b=button(rest?"공부일로 변경":"쉬는 날로 지정",()=>{
+              if(lockPlan())return;
+              const c={...state.config,rest:rest?state.config.rest.filter(d=>d!==current):[...state.config.rest,current]};
+              if(!dates(c).some(d=>d>=now)){out.append(small("공부일이 하루 이상 필요합니다."));return}
+              const selected=current;
+              state.config=c;fill();replan("남은 과제를 다시 배정했습니다.");openDay(selected);
+            });
+            b.className="link-btn";out.append(b);
+          }
+        }
+        const ms=view==="review"?[]:state.library.filter(m=>view==="late"?m.date&&m.date<now&&!m.done:m.date===current);
+        if(ms.length){
+          const group=fold("읽기·강의 "+ms.filter(m=>m.done).length+" / "+ms.length);
+          group.open=true;
+          paginate(group,ms,m=>materialRow(group,m,true),8);out.append(group);
+        }
+        const blanks=[...blankTasks()].filter(([id,a])=>view==="day"?a.date===current:view==="late"?a.date<now:true).map(([id])=>items.get(id)).filter(auto);
+        if(blanks.length){
+          const makeup=button("미응답 보충 · "+blanks.length+"개",()=>freePractice(blanks,"미응답 보충"));
+          makeup.dataset.makeup="true";
+          out.append(line(makeup),small("답하면 원래 날짜의 진도에 반영합니다. 기존 실전 점수는 유지됩니다."));
+        }
+        if(view==="review")out.append(line(button("완료한 오답",()=>browse("complete")),button("과목별 선택",()=>browse("wrong"))));
+      }
+      function extraInputs(parent,prefix,initial){
+        const section=fold("힌트·해설·관련 자료"),grid=make("div",undefined,"q-fields");
+        section.append(grid);parent.append(section);
+        const els={};
+        for(const [key,label] of Object.entries(metaFields)){
+          const id=prefix+key,val=initial[key]||"";
+          if(key==="level"){
+            els[key]=field(grid,label,id,"select",val,[["묶음 설정",""],"쉬움","보통","어려움"]);continue;
+          }
+          if(["resource","picture"].includes(key)){
+            const sel=field(grid,label,id,"select","",[]);
+            function refresh(){
+              const keyId=sel.options.length?sel.value:val;
+              sel.replaceChildren(new Option("연결 안 함",""));
+              for(const m of state.library)if(key!=="picture"||["그림","손필기"].includes(m.type))sel.add(new Option(m.type+" · "+m.title,m.id));
+              sel.value=keyId;if(sel.selectedIndex<0)sel.value="";
+            }
+            refresh();section.addEventListener("toggle",()=>{if(section.open)refresh()});
+            els[key]=sel;continue;
+          }
+          els[key]=field(grid,label,id,["hint","steps","whyWrong","table","alternatives","correction"].includes(key)?"textarea":"text",val);
+        }
+        grid.append(small("개념·손필기·강의에서 자료를 먼저 등록하세요. 그림은 문제에, 관련 자료는 풀이에 나옵니다. 같은 문항 이름을 쓰면 여러 회차에서 메모와 즐겨찾기를 공유합니다."));
+        return ()=>{
+          const meta=Object.fromEntries(Object.entries(els).map(([k,e])=>[k,e.value.trim()]));
+          if(meta.link){let url;try{url=new URL(meta.link)}catch{}
+            if(!url||url.protocol!=="https:"||url.username||url.password)throw Error("로그인 정보가 없는 HTTPS 주소를 입력하세요.");
+          }
+          return meta;
+        };
+      }
+      function annotate(q,after=()=>{}){
+        const b=openPanel("annotation","내 메모");
+        b.append(small(subject(q)),make("b",q.title));
+        const input=field(b,"헷갈린 조건이나 다시 확인할 점","memo-text","textarea",pin(q).memo||"");
+        input.rows=6;input.maxLength=1200;
+        b.append(small("메모를 지우려면 내용을 비우고 저장하세요."),line(action("메모 저장",()=>{
+          if(state.session&&expire())return;
+          updatePin(q,{memo:input.value.trim()});$("annotation").close();after();
+        })));
+        input.focus();
+      }
+      function questionActions(q,exam){
+        const tools=make("div",undefined,"tools"),msg=small("");msg.classList.add("tool-status");msg.setAttribute("role","status");
+        const star=button("",()=>{updatePin(q,{star:!pin(q).star});draw()});
+        const flag=button("",()=>{updatePin(q,{flag:!pin(q).flag});draw();tools.dispatchEvent(new Event("pin-change"))});
+        star.id="pin-star";flag.id="pin-flag";
+        const memo=button("내 메모",()=>annotate(q,draw));
+        const size=button("글자 크기",()=>{
+          const sizes=["작게","기본","크게","아주 크게"];
+          state.pref.size=sizes[(sizes.indexOf(state.pref.size)+1)%4];setDisplay();save("환경 설정");msg.textContent=state.pref.size;
+        });
+        const theme=button("테마",()=>{state.pref.theme=state.pref.theme==="dark"?"light":"dark";setDisplay();save("환경 설정")});
+        size.setAttribute("aria-label","글자 크기");size.title="글자 크기";size.textContent="가±";
+        theme.setAttribute("aria-label","테마 변경");theme.title="테마 변경";theme.textContent="◐";
+        const controls=line(star,flag,memo,size,theme);
+        if(exam){
+          const cb=field(tools,"선택 후 자동 이동","exam-jump","checkbox",state.pref.jump);
+          cb.onchange=()=>{state.pref.jump=cb.checked;save()};
+        }else if(q.type!=="short"){
+          const cb=field(tools,"선택 즉시 채점","quick-grade","checkbox",state.pref.instant);
+          cb.onchange=()=>{state.pref.instant=cb.checked;save("채점 방식")};
+        }
+        const note=make("div");
+        function draw(){
+          const p=pin(q);
+          star.textContent=p.star?"★ 즐겨찾기 해제":"☆ 즐겨찾기";
+          flag.textContent=p.flag?"검토 해제":"검토 표시";
+          star.setAttribute("aria-pressed",String(!!p.star));flag.setAttribute("aria-pressed",String(!!p.flag));
+          memo.textContent=p.memo?"메모 수정":"내 메모";
+          note.replaceChildren();
+          if(!exam&&p.memo)note.append(fold("저장한 메모",make("p",p.memo,"preserve")));
+        }
+        tools.prepend(controls);tools.append(note,msg);draw();return tools;
+      }
+      function bindKeys({prev,next,enter}){
+        room.onkeydown=e=>{
+          if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||e.repeat||e.target.matches("input:not([type=radio]),textarea,select"))return;
+          const key=e.key.toLowerCase();
+          const options=paper.querySelectorAll('input[name="pick"]');
+          let i=/^[0-9]$/.test(key)?Number(key||0)-1:-1;if(key==="0")i=9;
+          if(paper.querySelector(".ox")){if(["o","ㅐ"].includes(key))i=0;if(["x","ㅌ"].includes(key))i=1}
+          if(options[i]){e.preventDefault();options[i].click();return}
+          if(["b","ㅠ","f","ㄹ"].includes(key)){e.preventDefault();$(["b","ㅠ"].includes(key)?"pin-star":"pin-flag")?.click()}
+          if(key==="arrowright"||key==="arrowleft"){e.preventDefault();(key==="arrowleft"?prev:next)()}
+          if(key==="enter"&&enter&&!e.target.closest("button,a,summary")){e.preventDefault();enter()}
+        };
+      }
+      function stemExtras(q,b,exam){
+        if(q.table){
+          const table=make("table"),wrap=make("div",undefined,"table-wrap");
+          table.append(make("caption","문제 자료"));
+          for(const [i,txt] of lines(q.table).entries()){
+            const tr=make("tr");
+            for(const value of txt.split(/\t|\|/))tr.append(make(i?"td":"th",value.trim()));
+            table.append(tr);
+          }
+          wrap.append(table);b.append(wrap);
+        }
+        const picture=state.library.find(m=>m.id===q.picture);
+        if(picture)b.append(button("문제 그림 확대",()=>openMaterial(picture,"",true)));
+        if(!exam&&q.hint)b.append(fold("ƒ(x) 공식 힌트",make("p",q.hint,"preserve")));
+      }
+      function coach(b,q,a){
+        if(q.core)b.append(make("h4","핵심 개념"),make("p",q.core,"preserve"));
+        if(q.steps){
+          const steps=make("ol");for(const txt of lines(q.steps))steps.append(make("li",txt));
+          b.append(make("h4","단계별 풀이"),steps);
+        }
+        if(q.whyWrong&&(!a||!a.correct))b.append(make("h4",a?"내가 틀린 이유 · 확인할 조건":"확인할 조건"),make("p",q.whyWrong,"preserve"));
+        if(q.alternatives){
+          const ul=make("ol");
+          q.alternatives.split("\n").forEach((s,i)=>{
+            const li=make("li",s||"설명 없음");li.value=i+1;ul.append(li);
+          });
+          b.append(fold("보기별 해설",ul));
+        }
+        if(q.correction)b.append(fold("교정 이유와 이전 문구",make("p",q.correction,"preserve")));
+        if(q.source)b.append(small(q.source));
+        if(q.link)b.append(visitURL(q.link,"원문 확인"));
+        if(q.resource){
+          const ref=state.library.find(m=>m.id===q.resource);
+          if(ref)b.append(line(button("관련 "+ref.type+" · "+ref.title,()=>openMaterial(ref,q.cue))));
+          else b.append(small("연결했던 자료가 없습니다. 문항 관리에서 다시 연결하세요."));
+        }
+        if(a?.memo)b.append(fold("풀이 당시 메모",make("p",a.memo,"preserve")));
+      }
+      // Optional PC mode only runs when the user opens the companion's private loopback URL.
+      const localPC=location.protocol==="http:"&&location.hostname==="127.0.0.1"&&/^\/personal\/[\w-]{43}\/index\.html$/.test(location.pathname);
+      const pcKey="study.pending:"+key;
+      let seq=0,pcSending=false,pcLoading=false,pcConflict=false,pcTimer=0,pcMessage="",pcPending=null;
+      async function requestPC(body){
+        const res=await fetch("records",{method:"POST",mode:"same-origin",cache:"no-store",
+          headers:{"X-Study":"1","Content-Type":"application/json"},body:JSON.stringify(body),signal:AbortSignal.timeout(6000)});
+        if(!res.ok)throw Error("PC 저장 응답 오류");
+        return res.json();
+      }
+      function pcLabel(text){
+        pcMessage=text;storageLabel();
+        if($("pc-note"))$("pc-note").textContent=text;
+      }
+      function pendingMarker(){
+        try{
+          if(pcPending)localStorage.setItem(pcKey,String(seq));
+          else if(localStorage.getItem(key)===disk)localStorage.removeItem(pcKey);
+        }catch{}
+      }
+      function sendPC(raw,label){
+        if(!localPC||pcLoading)return;
+        pcPending={raw,label};pendingMarker();
+        clearTimeout(pcTimer);
+        if(!pcConflict)pcTimer=setTimeout(pumpPC,label?40:320);
+      }
+      function conflictPC(){
+        pcConflict=true;
+        archive(JSON.stringify(state),"PC 기록 충돌 전","conflict");
+        pcLabel("PC에 다른 기록이 있습니다. 설정·복구에서 최신 기록을 확인하세요.");
+      }
+      async function pumpPC(){
+        if(pcSending||pcConflict||!pcPending||!localPC)return;
+        pcSending=true;
+        try{
+          while(pcPending&&!pcConflict){
+            const value=pcPending;
+            const result=await requestPC({op:"save",seq,...value});
+            if(result.conflict){conflictPC();return}
+            seq=result.seq;
+            if(value===pcPending)pcPending=null;
+            pendingMarker();
+            pcLabel(result.copyFailed?"PC 저장 완료 · 복구 사본의 디스크 공간을 확인하세요.":"PC에 저장됨 · "+stamp(Date.now()));
+          }
+        }catch{
+          pcLabel("PC 연결 대기 중 · 이 브라우저에 임시 저장합니다.");
+          clearTimeout(pcTimer);pcTimer=setTimeout(pumpPC,5000);
+        }finally{pcSending=false}
+      }
+      async function startPC(latest=false){
+        if(!localPC||pcSending||pcLoading)return;
+        pcLoading=true;clearTimeout(pcTimer);
+        $("planner").inert=true;
+        try{
+          const remote=await requestPC({op:"read"});
+          let marker=null;
+          try{marker=localStorage.getItem(pcKey)}catch{}
+          if(!latest&&disk&&remote.raw!==disk&&(marker!==null||pcPending)){
+            if(remote.seq!==Number(marker??seq)){conflictPC();return}
+            seq=remote.seq;
+            pcPending={raw:disk,label:"임시 기록 재연결"};pcConflict=false;return;
+          }
+          if(latest&&remote.raw!==disk){
+            if(!confirm("현재 화면의 기록을 보관하고 PC의 최신 기록을 열까요?")||!safetyCopy("PC 기록 열기 전"))return;
+          }
+          if(remote.raw){
+            const p=readState(remote.raw);
+            if(disk!==remote.raw){
+              jumpHome();state=p;clearEntry();fill();paint();setDisplay();save("PC에서 불러오기");
+            }
+          }else if(disk)pcPending={raw:disk,label:"브라우저 기록 이전"};
+          seq=remote.seq;pcConflict=false;
+          if(remote.raw)pcPending=null;
+          pendingMarker();pcLabel(remote.recovered?"PC 사본에서 복구됨 · "+remote.recovered:remote.raw?"PC 기록 연결됨":"PC 자동 저장 켜짐");
+        }catch{
+          pcLabel("PC 연결 대기 중 · 설정에서 다시 연결할 수 있습니다.");
+          pcTimer=setTimeout(()=>startPC(),6000);
+        }finally{
+          pcLoading=false;$("planner").inert=false;
+          if(pcPending&&!pcConflict)pumpPC();
+        }
+      }
+      function pcTools(b){
+        if(!localPC)return;
+        const info=small(pcMessage);info.id="pc-note";
+        const list=make("div");
+        b.append(info,line(button("다시 연결",()=>startPC()),button("PC 최신 기록 열기",()=>startPC(true)),
+          button("PC 이전 기록 보기",async()=>{
+            try{
+              const entries=await requestPC({op:"list"});list.replaceChildren();
+              if(entries.length<=1)list.append(small("복구할 이전 기록이 없습니다."));
+              for(const e of entries.slice(1))row(list,head(make("b",e.label),button("복구",async()=>{
+                if(state.session||pcConflict||!confirm("이 시점의 기록으로 되돌릴까요?"))return;
+                try{
+                  const {raw}=await requestPC({op:"read",seq:e.seq}),p=readState(raw);
+                  if(safetyCopy("PC 복구 전"))adoptState(p,"이전 기록 복구");
+                }catch{info.textContent="사본을 읽을 수 없습니다."}
+              })),small(stamp(e.at)));
+            }catch{info.textContent="저장 프로그램을 다시 연결하세요."}
+          })),list);
+      }
       $("study-tabs").hidden=false;
       $("notes-tab").onclick=()=>{location.hash="study";showPlanner(false)};
       $("plan-tab").onclick=()=>{location.hash="plan";showPlanner(true)};
-      fill();index();refreshEntry();expire();
+      fill();index();refreshEntry();setDisplay();
       if(location.hash==="#plan")showPlanner(true);
+      initTools();
       window.addEventListener("hashchange",()=>showPlanner(location.hash==="#plan"));
       document.addEventListener("visibilitychange",()=>{
         if(!document.hidden){syncStorage();if(!expire()&&!$("planner").hidden)paint();}

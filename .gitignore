@@ -1,0 +1,21 @@
+# Keep personal study data and local attachments out of the public demo.
+study-private-*.json
+SignalNote-private/
+SignalNoteStarter/
+recovery-*/
+*.sqlite3*
+local.key
+latest.json
+previous.json
+__pycache__/
+starter/*.json
+starter/*.pdf
+starter/*.mp4
+starter/*.mp3
+starter/*.wav
+starter/*.m4a
+starter/*.webm
+starter/*.jpg
+starter/*.jpeg
+starter/*.png
+starter/*.webp

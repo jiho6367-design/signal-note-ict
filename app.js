@@ -3,6 +3,16 @@
 const search = document.querySelector("#search");
 const guidePaper = document.querySelector("#guide-paper");
 const subject = document.querySelector("#subject");
+const artFilter = document.querySelector("#art-filter");
+const clearFilters = document.querySelector("#reset-filters");
+// Keep the filter available offline without loading all five diagram collections.
+const animated = new Set([
+  "2022-1-2", "2022-1-13", "2022-1-14", "2022-1-15", "2022-1-48", "2022-1-65",
+  "2022-2-4", "2022-2-14", "2022-2-26", "2022-2-33", "2022-2-34", "2022-2-47",
+  "2022-3-17", "2022-3-22", "2022-3-28", "2022-3-54",
+  "2023-1-4", "2023-1-5", "2023-1-8", "2023-1-15", "2023-1-18", "2023-1-29", "2023-1-81",
+  "2023-2-2", "2023-2-9", "2023-2-13", "2023-2-16", "2023-2-17", "2023-2-23", "2023-2-84"
+]);
 const year = document.querySelector("#year");
 const noteList = document.querySelector("#note-list");
 const paperList = document.querySelector("#paper-list");
@@ -70,6 +80,7 @@ function createNote(note) {
   const trail = element("p", `${paperLabel(paper)} ${note.number}번 · ${note.subject}`, "trail");
   const details = element("details");
   details.append(element("summary", "부가 설명"));
+  if (animated.has(note.id)) trail.append(element("span", "재생 도식", "art-tag"));
   if (note.concept) details.append(prose("p", note.concept, "concept"));
   const steps = element("ol");
   for (const step of note.steps) steps.append(prose("li", step));
@@ -96,6 +107,8 @@ function getMatches() {
   return guideNotes.filter((note) => {
     if (guidePaper.value && note.paper !== guidePaper.value) return false;
     if (subject.value && note.subject !== subject.value) return false;
+    if (artFilter.value === "diagram" && !note.diagram) return false;
+    if (artFilter.value === "motion" && !animated.has(note.id)) return false;
     if (number) return note.number === Number(number[1]);
     const label = paperLabel(paperByKey.get(note.paper));
     return normalize(`${label} ${note.number}번 ${note.title} ${note.subject} ${note.core} ${note.concept ?? ""}`).includes(query);
@@ -103,6 +116,7 @@ function getMatches() {
 }
 
 function renderNotes() {
+  clearFilters.hidden = !(search.value || guidePaper.value || subject.value || artFilter.value);
   const matches = getMatches();
   const count = Math.ceil(matches.length / pageSize);
   page = Math.min(page, Math.max(0, count - 1));
@@ -150,6 +164,7 @@ function renderPapers() {
       const jump = link(`해설 ${guideCounts.get(key)}개 보기`, "#notes");
       jump.addEventListener("click", () => {
         guidePaper.value = key;
+        artFilter.value = "";
         subject.value = "";
         search.value = "";
         resetPage();
@@ -168,6 +183,7 @@ function openNoteFromHash() {
   const note = guideById.get(id);
   if (!note) return;
   guidePaper.value = note.paper;
+  artFilter.value = "";
   subject.value = "";
   search.value = "";
   page = Math.floor(getMatches().findIndex((item) => item.id === id) / pageSize);
@@ -210,6 +226,7 @@ async function showDiagram(note, container) {
       const figure = element("figure", "", "lessonArt");
       // The published data contains only checked SVG/HTML exported from the study diagrams.
       figure.innerHTML = art.static;
+      allowZoom(figure, figure, note.title);
       container.append(figure);
     }
   } catch {
@@ -217,6 +234,27 @@ async function showDiagram(note, container) {
     retry.addEventListener("click", () => { container.replaceChildren(); showDiagram(note, container); });
     container.replaceChildren(element("p", "도식을 불러오지 못했어요.", "visual-status"), retry);
   }
+}
+
+function allowZoom(figure, tools, title) {
+  const expand = element("button", "확대", "expand-art");
+  expand.setAttribute("aria-haspopup", "dialog");
+  const modal = element("dialog", "", "art-view");
+  modal.setAttribute("aria-label", title || "도식 확대");
+  const close = element("button", "닫기");
+  close.addEventListener("click", () => modal.close());
+  expand.addEventListener("click", () => {
+    figure.before(modal);
+    modal.append(close, figure);
+    expand.hidden = true;
+    modal.showModal();
+  });
+  modal.addEventListener("close", () => {
+    modal.replaceWith(figure);
+    expand.hidden = false;
+    expand.focus({ preventScroll: true });
+  });
+  tools.append(expand);
 }
 
 function motionPlayer(modes) {
@@ -236,6 +274,10 @@ function motionPlayer(modes) {
   track.step = "1";
   track.setAttribute("aria-label", "도식 단계");
   const controls = element("div", "", "controls");
+  const speed = element("button", "1배속", "motion-speed");
+  speed.title = "재생 속도 변경";
+  const rates = [1, 1.25, 1.5, 2, 0.5, 0.75];
+  let rate = 0;
   const output = element("div", "", "visual-status");
   output.setAttribute("aria-live", "polite");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -268,9 +310,11 @@ function motionPlayer(modes) {
   next.addEventListener("click", () => move(frame + 1));
   track.addEventListener("input", () => move(Number(track.value)));
   mode.addEventListener("change", () => move(0));
-  play.addEventListener("click", () => {
+  function togglePlayback() {
+    if (reduced.matches) return stop();
     if (timer !== null) { stop(); return; }
     const final = modes[Number(mode.value)].frames.length - 1;
+    if (!final) return;
     if (frame === final) { frame = 0; draw(); }
     output.setAttribute("aria-live", "off");
     play.textContent = "일시 정지";
@@ -279,15 +323,28 @@ function motionPlayer(modes) {
       frame += 1;
       draw();
       if (frame === final) stop();
-    }, 750);
+    }, 750 / rates[rate]);
+  }
+  play.addEventListener("click", togglePlayback);
+  speed.addEventListener("click", () => {
+    rate = (rate + 1) % rates.length;
+    speed.textContent = rates[rate] + "배속";
+    if (timer !== null) { stop(); togglePlayback(); }
   });
-  play.hidden = reduced.matches;
+  track.addEventListener("keydown", event => {
+    if (event.key !== " " || reduced.matches) return;
+    event.preventDefault();
+    if (!event.repeat) togglePlayback();
+  });
+  track.title = "방향키로 단계 이동 · 스페이스바로 재생 또는 일시 정지";
+  play.hidden = speed.hidden = reduced.matches;
   // Read the preference on focus and before starting so detached cards have no global listeners.
   controls.addEventListener("focusin", () => {
-    play.hidden = reduced.matches;
+    play.hidden = speed.hidden = reduced.matches;
     if (reduced.matches) stop();
   });
-  controls.append(prev, play, next);
+  controls.append(prev, play, next, speed);
+  allowZoom(figure, controls, modes[0].title);
   figure.append(caption, mode, canvas, track, controls, output);
   draw();
   return figure;
@@ -296,6 +353,12 @@ function motionPlayer(modes) {
 search.addEventListener("input", resetPage);
 guidePaper.addEventListener("change", resetPage);
 subject.addEventListener("change", resetPage);
+artFilter.addEventListener("change", resetPage);
+clearFilters.addEventListener("click", () => {
+  subject.value = guidePaper.value = search.value = artFilter.value = "";
+  resetPage();
+  search.focus();
+});
 year.addEventListener("change", renderPapers);
 prevPage.addEventListener("click", () => movePage(-1));
 nextPage.addEventListener("click", () => movePage(1));

@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="정보통신기사 필기 회차별 기출 출처와 신호노트의 핵심 풀이, 단계별 설명, 움직이는 도식.">
   <title>신호노트 · 정보통신기사 필기</title>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <link rel="stylesheet" href="diagrams.css">
   <script src="notes.js" defer></script>
   <script src="guides.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip" href="#notes">핵심 풀이로 이동</a>
@@ -52,9 +52,10 @@
       <div class="filters">
         <label>회차 <select id="guide-paper" aria-label="회차"><option value="">전체 회차</option></select></label>
         <label>과목 <select id="subject" aria-label="과목"><option value="">전체 과목</option></select></label>
+        <label>도식 <select id="art-filter" aria-label="도식"><option value="">전체 해설</option><option value="diagram">도식 포함</option><option value="motion">재생 도식</option></select></label>
         <label>해설 찾기 <input id="search" type="search" placeholder="개념 또는 문항 번호" autocomplete="off"></label>
       </div>
-      <p id="results" role="status" aria-live="polite"></p>
+      <div class="filter-result"><p id="results" role="status" aria-live="polite"></p><button id="reset-filters" type="button" hidden>필터 초기화</button></div>
       <div id="note-list" class="notes"></div>
       <nav id="pagination" class="pagination" aria-label="풀이 페이지">
         <button id="prev-page" type="button">이전</button>

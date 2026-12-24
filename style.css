@@ -168,3 +168,23 @@ main{padding-top:2.8rem}
   .jump a{padding-inline:.15rem}
   .jump a:last-child{grid-column:1/-1;color:var(--blue)}
 }
+.filter-result { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.4rem; }
+.filter-result #results { flex:1; min-width:11rem }
+#reset-filters { padding:.32rem .68rem; min-height:40px; font-size:.88rem }
+.art-tag { display:inline-block; margin-left:.58rem; background:#e9f1ff; color:#194cbb; padding:.1rem .44rem; border-radius:.4rem; font-size:.8rem; font-weight:650 }
+.art-view { width:min(94vw,70rem); max-width:none; max-height:92vh; border:0; border-radius:1rem; padding:1rem; color:var(--ink); background:white; overscroll-behavior:contain }
+.art-view::backdrop { background:rgba(13,30,63,.57) }
+.art-view > button { display:block; margin-left:auto }
+.art-view .lessonArt svg:not(.ic), .art-view .pnState { max-width:none }
+.expand-art { margin-top:.55rem }
+.controls .expand-art { margin-top:0 }
+.guide-art select { max-width:100% }
+@media(max-width:910px){.filters label:last-child{flex:1 1 40%;min-width:0}}
+@media(max-width:500px){
+  .filters input,.filters select { font-size:.9rem; padding-inline:.36rem }
+  .filter-result #results { font-size:.84rem }
+  .guide-art .lessonArt { padding:.85rem }
+  .art-view { padding:.56rem; width:96vw }
+  .art-view .lessonArt { padding:.5rem; margin-top:.5rem }
+  .guide-art button { padding:.42rem .6rem; min-height:42px; font-size:.9rem }
+}

@@ -451,6 +451,23 @@ footer { background: #f6f8fc; }
 @media(max-width:430px){.date-tools .numbers{grid-template-columns:1fr}}
 #practice .snippet,.plan-heading{margin-top:2rem}
 #practice .snippet pre{max-width:none}
+#quiz,#features,#pc{scroll-margin-top:1.35rem}
+.feature-links{display:flex;gap:.35rem 1rem;flex-wrap:wrap;margin-top:1rem;font-size:.93rem;font-weight:600}
+.feature-links a{padding:.4rem 0}
+@media(max-width:740px){.feature-links{justify-content:center;gap:.3rem .85rem;font-size:.86rem}}
+.feature-map{border-top:1px solid var(--line);margin:1.25rem 0 2.6rem;counter-reset:topic}
+.feature-map .fold{counter-increment:topic}
+.feature-map .fold summary{gap:.8rem;justify-content:flex-start}
+.feature-map .fold summary::before{content:counter(topic,decimal-leading-zero);color:var(--blue);font-size:.86rem;font-variant-numeric:tabular-nums;letter-spacing:.02em;font-weight:740}
+.feature-map .fold summary .icon{margin-left:auto}
+.feature-map .fold[open] summary{color:var(--navy)}
+.feature-map .fold p{margin-inline-start:2rem}
+#practice .feature-map .snippet{margin:1.1rem 0 .5rem 2rem;max-width:49rem}
+.feature-map pre{tab-size:4}
+@media(max-width:600px){
+  .feature-map .fold p,#practice .feature-map .snippet{margin-inline-start:0}
+  .feature-map .fold summary{font-size:1rem}
+}
 .numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:1.2rem 0}
 .numbers label{font-weight:620;font-size:.92rem}
 .numbers input{display:block;width:100%;font-size:1rem;min-height:44px;padding:.55rem;border:1px solid #bccce4;border-radius:.55rem;margin-top:.3rem}
