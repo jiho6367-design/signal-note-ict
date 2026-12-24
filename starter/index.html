@@ -148,6 +148,55 @@
       .note{padding:1.05rem}.note h2{font-size:1.18rem}.core{font-size:1rem}
       dialog form{padding:1rem}
     }
+    #study-tabs{display:flex;gap:1.3rem;border-bottom:1px solid var(--line);margin-top:.75rem}
+    #study-tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;padding:.8rem .35rem;color:var(--muted);font-size:1rem}
+    #study-tabs [aria-pressed="true"]{border-color:var(--brand);color:var(--brand)}
+    #planner{margin:1.5rem 0}
+    .planner-top{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+    .plan-box{padding:1.15rem 1.35rem;background:white;border:1px solid var(--line);border-radius:.95rem;margin-top:.95rem;min-width:0}
+    .plan-box summary{width:100%}
+    .plan-box p{margin-top:.55rem}
+    .plan-box form{display:grid;gap:.85rem;margin-top:1rem}
+    .plan-box form button{justify-self:start}
+    .plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+    .plan-grid input,.plan-grid select,.plan-box input[type=date]{height:44px;padding:.42rem;min-width:0}
+    .plan-box fieldset{padding:0;border:0;margin:0;min-width:0}
+    .plan-box legend{font-size:.89rem;font-weight:650}
+    #weekdays{display:flex;gap:.4rem;flex-wrap:wrap}
+    #weekdays label{display:flex;align-items:center;gap:.4rem;background:var(--soft);padding:.35rem .65rem;border-radius:.5rem;cursor:pointer}
+    #weekdays input{width:1rem;height:1rem;margin:0;accent-color:var(--brand)}
+    .plan-box .actions{align-items:end;gap:.45rem}
+    #planner button{font-size:.84rem;padding:.5rem .7rem}
+    #planner button:disabled{opacity:.52;cursor:default}
+    #rest-list:empty{display:none}
+    #groups>div{border-top:1px solid var(--line);margin-top:.75rem;padding-top:.75rem}
+    #plan-feedback,#result,.finished{color:var(--teal);font-size:.9rem;font-weight:600}
+    #plan-feedback:not(:empty){margin-top:.7rem}
+    #plan-alert{color:#934017;font-size:.9rem}
+    #overall{width:100%;height:.8rem;accent-color:var(--brand)}
+    .summary-box .actions{margin-top:.8rem}
+    .agenda{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+    #dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.26rem;margin:.7rem 0;text-align:center}
+    #dates>span{color:var(--muted);font-size:.85rem}
+    #planner #dates button{position:relative;border:1px solid transparent;background:var(--soft);padding:.4rem 0;min-height:3.25rem;line-height:1.3}
+    #dates small{display:block;color:var(--brand);font-size:.73rem}
+    #planner #dates button:hover,#planner #dates .now{border-color:#83a8ec}
+    #planner #dates .rest,#planner #dates .rest small{color:#62738c;background:#f2f3f6}
+    #planner #dates [aria-pressed="true"],#planner #dates [aria-pressed="true"] small{background:var(--brand);color:white}
+    #dates .due::after{content:"";position:absolute;top:3px;right:3px;width:6px;height:6px;background:#f79027;border-radius:50%}
+    #day-stats{color:var(--muted);font-size:.88rem}
+    .assignment{padding:1rem 0;border-top:1px solid var(--line);margin-top:.8rem}
+    .assignment .small{margin:0 0 .3rem}
+    .assignment details p{white-space:pre-line}
+    .assignment .actions{margin-top:.6rem}
+    .assignment button:first-child{color:var(--teal);background:#e5f6ef;border-color:#aedfcb}
+    .assignment button+button{color:#903b27;background:#fff2e8;border-color:#f7c9bc}
+    #tasks{max-height:32rem;overflow:auto}
+    #mix{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.55rem}
+    #mix span{background:var(--soft);font-size:.81rem;color:var(--brand);padding:.15rem .48rem;border-radius:.45rem}
+    #mix span:last-child{color:var(--teal)}
+    @media(max-width:800px){.agenda{grid-template-columns:minmax(0,1fr);gap:0}.plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.plan-box{padding:1rem}#weekdays label{padding:.35rem .45rem}}
+    @media(max-width:480px){#dates{gap:.1rem}.plan-grid{grid-template-columns:minmax(0,1fr)}.calendar{padding:.85rem .52rem}#planner button{font-size:.81rem;padding:.5rem .55rem}}
   </style>
 </head>
 <body>
@@ -169,6 +218,84 @@
     </div>
   </header>
   <main class="wrap">
+    <nav id="study-tabs" aria-label="학습 화면" hidden>
+      <button type="button" aria-pressed="true" id="notes-tab">학습 노트</button>
+      <button type="button" aria-pressed="false" id="plan-tab">시험 계획표</button>
+    </nav>
+    <section id="planner" hidden aria-label="시험 계획표">
+      <div class="planner-top">
+        <div><h2>시험 계획표</h2><p class="small" id="storage-info"></p></div>
+        <div class="actions">
+          <button id="backup">개인 기록 백업</button>
+          <button id="restore">백업 불러오기</button>
+          <input type="file" id="restore-file" accept=".json" hidden>
+        </div>
+      </div>
+      <details class="plan-box" id="settings" open>
+        <summary>계획 설정</summary>
+        <form id="plan-form">
+          <div class="plan-grid">
+            <label>시작일<input id="start-day" type="date" required></label>
+            <label>시험일<input id="exam-day" type="date" required></label>
+            <label>목표 회독 수<input id="rounds" type="number" min="1" max="30" value="2" required></label>
+            <label>평일 공부 시간 (분)<input id="weekday" type="number" min="0" max="1440" value="60" required></label>
+            <label>주말 공부 시간 (분)<input id="weekend" type="number" min="0" max="1440" value="120" required></label>
+            <label>최대 집중 시간 (분)<input id="block" type="number" min="1" max="1440" value="50" required></label>
+          </div>
+          <fieldset><legend>매주 쉬는 요일</legend><div id="weekdays"></div></fieldset>
+          <div class="actions"><label>추가로 쉬는 날<input type="date" id="rest-date"></label><button type="button" id="rest-add">휴일 추가</button></div>
+          <div id="rest-list" class="actions"></div>
+          <p class="small">시험 전날까지 배정합니다. 0분인 날은 쉽니다. 지난 과제와 완료 기록을 유지하고 남은 분량을 공부 시간에 비례해 다시 나눕니다.</p>
+          <button class="strong">계획 적용</button>
+        </form>
+      </details>
+      <details class="plan-box" id="bank" open>
+        <summary>문항 등록 <span id="bank-count"></span></summary>
+        <p class="small">교재명과 번호만 등록해도 됩니다. 해설을 가져오면 제목을 보고 풀고, 답을 펼쳐 스스로 채점할 수 있어요.</p>
+        <form id="bank-form">
+          <div class="plan-grid">
+            <label>문항 유형<select id="kind"><option>기출</option><option selected>연습</option><option>실전</option></select></label>
+            <label>교재·세트 이름<input id="group" maxlength="80" placeholder="예시 · 수학 1단원" required></label>
+            <label>추가 방식<select id="mode"><option value="range">번호로 등록</option><option value="lines">직접 입력</option><option value="notes">현재 노트의 해설 가져오기</option></select></label>
+          </div>
+          <div class="plan-grid" id="range-fields">
+            <label>첫 번호<input id="first" type="number" min="1" max="999999" value="1" required></label>
+            <label>문항 수<input id="size" type="number" min="1" max="5000" value="20" required></label>
+          </div>
+          <label hidden id="lines-field">한 줄에 한 문항 · 정답은 | 뒤에 선택 입력<textarea id="lines" rows="4" placeholder="12 × 4는? | 48"></textarea></label>
+          <button class="strong">묶음 추가</button>
+        </form>
+        <div id="groups"></div>
+      </details>
+      <p id="plan-feedback" role="status"></p>
+      <div id="dashboard" hidden>
+        <div class="plan-box summary-box">
+          <h2 id="plan-title"></h2><p id="plan-total"></p>
+          <progress id="overall" value="0" max="1" aria-label="전체 회독 진도"></progress>
+          <p id="plan-alert"></p>
+          <div class="actions"><button id="today">오늘</button><button id="next-study">다음 공부일</button><button id="late">미완료 과제</button><button id="review">오답 노트</button><button id="undo">마지막 채점 취소</button></div>
+        </div>
+        <div class="agenda">
+          <div class="plan-box calendar">
+            <div class="planner-top"><button id="prev-month" aria-label="이전 달">‹</button><b id="month"></b><button id="next-month" aria-label="다음 달">›</button></div>
+            <div id="dates"></div>
+            <p class="small">숫자는 남은 문항 수입니다. 주황색 점은 오답 복습일입니다.</p>
+          </div>
+          <div class="plan-box" id="day-panel">
+            <h2 id="day-label"></h2>
+            <p id="day-stats"></p>
+            <div id="mix"></div>
+            <p id="result" role="status"></p>
+            <div id="tasks"></div>
+          </div>
+        </div>
+      </div>
+      <details class="plan-box"><summary>배정과 저장 방식</summary>
+        <p>기출·연습은 한 문제에 2분, 실전은 90초, 오답은 2분으로 계산합니다. 실전 첫 회독은 집중 시간에 따라 100·40·20문항 단위로 먼저 잡고, 단위보다 적거나 시간이 부족한 나머지도 일반 분량에 포함합니다. 시간이 모자라면 초과 시간을 표시합니다.</p>
+        <p>틀리면 당일 다시 풀고, 맞히면 실제 복습일에서 1일, 3일, 7일 뒤에 차례로 복습합니다. 쉬는 날이면 다음 공부일로 넘기며, 시험 이후의 복습은 오답 노트에 남깁니다. 복습은 회독 진도와 별개입니다.</p>
+        <p>공개용 HTML에는 학습 노트만 저장됩니다. 계획표에 등록한 문항과 기록은 이 브라우저에서만 사용합니다. 파일을 옮기거나 브라우저를 바꾸기 전에 개인 기록을 백업하세요. 백업에는 문항과 성적이 포함되므로 공개하지 마세요.</p>
+      </details>
+    </section>
     <div class="filters">
       <label>분류
         <select id="category"><option value="">전체 분류</option></select>
@@ -582,6 +709,466 @@
     document.getElementById("editor").hidden = !editable;
     status.hidden = !editable;
     refresh();
+    // Private planner state is deliberately separate from the shareable book.
+    if (editable) setupPlanner();
+    function setupPlanner() {
+      const $ = id => document.getElementById(id);
+      const DAY = 86400000;
+      function today() {
+        const d = new Date();
+        return new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+      }
+      const advance = (d,n) => new Date(Date.parse(d)+n*DAY).toISOString().slice(0,10);
+      const dow = d => new Date(d).getUTCDay();
+      const validDate = d => typeof d === "string" && /^[1-9]\d{3}-\d\d-\d\d$/.test(d) &&
+        Number.isFinite(Date.parse(d)) && advance(d,0) === d && d < "9999-01-01";
+      const days = ["일","월","화","수","목","금","토"];
+      const kinds = ["기출","연습","실전"];
+      const integer = (v,min,max) => Number.isInteger(v) && min<=v && v<=max;
+      const key = "study.plan.v1:" + (location.protocol === "file:" ? location.pathname : location.pathname.replace(/index\.html$/,""));
+      const button = (label, action) => {
+        const b = make("button",label);
+        b.type="button";
+        b.addEventListener("click",action);
+        return b;
+      };
+      function message(value) { $("plan-feedback").textContent=value; }
+      const initial = {start:today(),exam:advance(today(),28),rounds:2,weekday:60,weekend:120,block:50,off:[],rest:[]};
+      let state = {version:1, config:initial, groups:[], slots:{}, log:[]};
+      let current=today(), view="day", exceptions=[], memoryOnly=false;
+      let items, done, reviews, rows, pending, active, stats;
+      function validate(p) {
+        const c = p.config;
+        if (p.version!==1 || !validDate(c.start) || !validDate(c.exam) || c.exam<=c.start ||
+          (Date.parse(c.exam)-Date.parse(c.start))/DAY>1096 || !integer(c.rounds,1,30) ||
+          ![c.weekday,c.weekend].every(n=>integer(n,0,1440)) || !integer(c.block,1,1440) ||
+          !Array.isArray(c.off) || !c.off.every(n=>integer(n,0,6)) || !Array.isArray(c.rest) || !c.rest.every(validDate) ||
+          !Array.isArray(p.groups) || !Array.isArray(p.log) || !p.slots || typeof p.slots!=="object" || Array.isArray(p.slots)) throw Error("invalid");
+        const ids=new Set();
+        for (const group of p.groups) {
+          if (!kinds.includes(group.kind) || typeof group.name!=="string" || !Array.isArray(group.questions) || !group.questions.length) throw Error("group");
+          for (const q of group.questions) {
+            if (!integer(q.id,1,1e9) || ids.has(q.id) || typeof q.title!=="string" || typeof q.answer!=="string") throw Error("item");
+            ids.add(q.id);
+          }
+        }
+        if (ids.size>10000 || ids.size*c.rounds>100000) throw Error("capacity");
+        const tokenOK = t => typeof t==="string" && /^\d+:\d+$/.test(t) && ids.has(Number(t.split(":")[0])) && integer(+t.split(":")[1],1,30);
+        for (const [t,d] of Object.entries(p.slots)) if (!tokenOK(t) || !validDate(d)) throw Error("slot");
+        for (const a of p.log) if (!tokenOK(a.token) || !validDate(a.when) || !validDate(a.date) ||
+          typeof a.correct!=="boolean" || typeof a.review!=="boolean") throw Error("log");
+      }
+      try {
+        const saved=localStorage.getItem(key);
+        if (saved) { const p=JSON.parse(saved); validate(p); state=p; }
+      } catch { memoryOnly=true; }
+      function save() {
+        if (!memoryOnly) {
+          try { localStorage.setItem(key,JSON.stringify(state)); }
+          catch { memoryOnly=true; }
+        }
+        storageLabel();
+      }
+      function storageLabel() {
+        $("storage-info").textContent=memoryOnly ? "자동 저장 불가 · 창을 닫기 전에 개인 기록을 백업하세요." :
+          "이 브라우저에 자동 저장 · 공개용 HTML과 별도";
+      }
+      function index() {
+        items=new Map();
+        for (const g of state.groups) for (const q of g.questions) items.set(q.id,{...q,kind:g.kind,name:g.name});
+        done=new Set();
+        reviews=new Map();
+        for (const a of state.log) {
+          const id=+a.token.split(":")[0];
+          if (!a.review) done.add(a.token);
+          if (!a.correct) reviews.set(id,{stage:0,due:a.when,token:a.token});
+          else if (a.review && reviews.has(id)) {
+            const stage=reviews.get(id).stage+1;
+            if (stage>3) reviews.delete(id);
+            else reviews.set(id,{stage,due:advance(a.when,[0,1,3,7][stage]),token:a.token});
+          }
+        }
+      }
+      function minutes(c,d) {
+        const w=dow(d);
+        return c.off.includes(w)||c.rest.includes(d)?0:[0,6].includes(w)?c.weekend:c.weekday;
+      }
+      function dates(c) {
+        const list=[];
+        for (let d=c.start; d<c.exam; d=advance(d,1)) if(minutes(c,d)) list.push(d);
+        return list;
+      }
+      const weight=q=>q.kind==="실전"?90:120;
+      function schedule() {
+        index();
+        const c=state.config, now=today(), slots={}, used=new Map(), available=dates(c).filter(d=>d>=now);
+        const completedDates=new Map(state.log.filter(a=>!a.review).map(a=>[a.token,a.date]));
+        for (const [t,d] of Object.entries({...state.slots,...Object.fromEntries(completedDates)})) {
+          const [id,r]=t.split(":").map(Number);
+          if (items.has(id) && r<=c.rounds && (d<now || done.has(t))) {
+            slots[t]=d;
+            used.set(d,(used.get(d)||0)+weight(items.get(id)));
+          }
+        }
+        state.slots=slots;
+        if (!available.length) return;
+        function put(token,d) {
+          slots[token]=d;
+          used.set(d,(used.get(d)||0)+weight(items.get(+token.split(":")[0])));
+        }
+        // Keep complete timed sets together. Later passes use the remaining capacity.
+        const reserved=new Set();
+        const trials=state.groups.filter(g=>g.kind==="실전");
+        for (const [i,g] of trials.entries()) {
+          const tokens=g.questions.map(q=>q.id+":1").filter(t=>!slots[t]);
+          const target=Math.min(Math.floor((i+1)*available.length/(trials.length+1)),Math.max(0,available.length-c.rounds));
+          const choices=available.map((d,j)=>({d,j})).filter(x=>!reserved.has(x.d))
+            .sort((a,b)=>Math.abs(a.j-target)-Math.abs(b.j-target));
+          let offset=0;
+          for (const n of [100,40,20]) {
+            for (const {d} of choices) {
+              if (tokens.length-offset<n) break;
+              if (reserved.has(d)||Math.min(c.block,minutes(c,d)-(used.get(d)||0)/60)<1.5*n) continue;
+              if(c.rounds>1 && d===available.at(-1) && available.length>1)continue;
+              reserved.add(d);
+              for(let j=0;j<n;j++) put(tokens[offset++],d);
+            }
+          }
+        }
+        // Spread repeat visits to reserved sets over subsequent study days.
+        const sets = new Map();
+        for (const [token,d] of Object.entries(slots)) {
+          const [id,r]=token.split(":").map(Number);
+          if(r!==1||items.get(id).kind!=="실전")continue;
+          if(!sets.has(d))sets.set(d,[]);
+          sets.get(d).push(id);
+        }
+        const orderedDates=[...sets.keys()].sort();
+        for (const [i,d] of orderedDates.entries()){
+          let later=available.filter(day=>day>d && !reserved.has(day) && day<(orderedDates[i+1]||c.exam));
+          if(!later.length)later=available.filter(day=>day>d);
+          if(!later.length)continue;
+          const queue=[];
+          for(let r=2;r<=c.rounds;r++)for(const id of sets.get(d)){
+            const t=id+":"+r;
+            if(!slots[t])queue.push(t);
+          }
+          const weights=later.map(day=>minutes(c,day));
+          const sum=weights.reduce((a,b)=>a+b,0);
+          let elapsed=0,position=0;
+          for(const [j,day] of later.entries()){
+            elapsed+=weights[j];
+            const quota=Math.ceil(queue.length*elapsed/sum);
+            while(position<quota)put(queue[position++],day);
+          }
+        }
+        // Interleave each pass by the cumulative share of each type.
+        const sequence=[];
+        for(let r=1;r<=c.rounds;r++) {
+          const pools=kinds.map(k=>[...items.values()].filter(q=>q.kind===k).map(q=>q.id+":"+r).filter(t=>!slots[t]));
+          const past=pools[0], other=pools[1].concat(pools[2]), total=past.length+other.length;
+          let a=0,b=0;
+          for(let i=1;i<=total;i++) sequence.push(a<Math.round(i*past.length/total)?past[a++]:other[b++]);
+        }
+        const budget=available.reduce((n,d)=>n+minutes(c,d)*60,0);
+        const demand=sequence.reduce((n,t)=>n+weight(items.get(+t.split(":")[0])),0)
+          +available.reduce((n,d)=>n+(used.get(d)||0),0);
+        const scale=Math.max(1,demand/budget);
+        let capacity=available.map(d=>Math.max(0,Math.round(minutes(c,d)*60*scale)-(used.get(d)||0)));
+        if(!capacity.some(Boolean)) capacity=available.map(d=>minutes(c,d));
+        const total=capacity.reduce((a,b)=>a+b,0);
+        let cumulative=0,pos=0;
+        for(const [i,d] of available.entries()) {
+          cumulative+=capacity[i];
+          const target=Math.ceil(cumulative*sequence.length/total);
+          while(pos<target) {
+            const t=sequence[pos++], [id,r]=t.split(":").map(Number);
+            const previous=slots[id+":"+(r-1)];
+            let date=d;
+            if(previous && date<=previous) {
+              const j=available.indexOf(previous);
+              date=available[j+1] || available.at(-1);
+            }
+            put(t,date);
+          }
+        }
+      }
+
+
+      function build() {
+        index();
+        rows=new Map();pending=[];active=dates(state.config);
+        const list=d=>{if(!rows.has(d))rows.set(d,[]);return rows.get(d)};
+        for(const [token,date] of Object.entries(state.slots)){
+          const [id,round]=token.split(":").map(Number);
+          if(round>state.config.rounds)continue;
+          list(date).push({token,date,round,q:items.get(id),complete:done.has(token),review:false});
+        }
+        for(const a of state.log) if(a.review) list(a.date).push({...a,q:items.get(+a.token.split(":")[0]),complete:true});
+        for(const [id,v] of reviews) {
+          const date=active.find(d=>d>=v.due);
+          const entry={...v,q:items.get(id),review:true,complete:false,date:date||v.due,outside:!date};
+          pending.push(entry);
+          if(date) list(date).push(entry);
+        }
+        stats=new Map();
+        let completed=0,assigned=0,extra=0;
+        for(const [d,arr] of rows){
+          arr.sort((a,b)=>Number(b.review)-Number(a.review)||a.round-b.round);
+          const left=arr.filter(t=>!t.complete);
+          const time=Math.ceil(arr.reduce((s,t)=>s+(t.review?120:weight(t.q)),0)/60);
+          stats.set(d,{left,time});
+          if(time>minutes(state.config,d)&&d>=today())extra++;
+          for(const t of arr)if(!t.review){assigned++;if(t.complete)completed++}
+        }
+        const total=state.config.rounds*items.size;
+        $("plan-title").textContent="시험일 "+state.config.exam+" · "+state.config.rounds+"회독";
+        $("plan-total").textContent="기본 "+completed+" / "+total+"회 완료 · 복습 대기 "+pending.length+"개";
+        $("overall").max=total||1;
+        $("overall").value=completed;
+        $("plan-alert").textContent=[
+          total>assigned?"미배정 "+(total-assigned)+"회 · 공부일을 늘려 주세요.":"",
+          extra?"공부 시간 초과 "+extra+"일 · 분량을 유지했습니다.":"",
+          pending.some(t=>t.outside)?"시험 전 배정할 수 없는 복습은 오답 노트에 남습니다.":""
+        ].filter(Boolean).join(" ");
+        const overdue=[...stats].reduce((n,[d,s])=>n+(d<today()?s.left.length:0),0);
+        $("late").textContent="미완료 과제 "+overdue;
+        $("undo").disabled=!state.log.length;
+      }
+      function openDay(d) { current=d;view="day";renderPlan(); }
+      function calendar(){
+        const month=current.slice(0,7), start=month+"-01", grid=$("dates");
+        $("month").textContent=month.replace("-","년 ")+"월";
+        grid.replaceChildren();
+        for(const label of days) grid.append(make("span",label));
+        for(let i=0;i<dow(start);i++) grid.append(make("span",""));
+        for(let d=start;d.startsWith(month);d=advance(d,1)){
+          const s=stats.get(d), c=state.config, rest=d>=c.start&&d<c.exam&&!minutes(c,d);
+          const b=button(String(+d.slice(-2)),()=>openDay(d));
+          const label=d===c.exam?"시험":s?.left.length?String(s.left.length):s?"완료":rest?"휴식":"";
+          b.append(make("small",label));
+          b.setAttribute("aria-label",d+" "+label);
+          b.setAttribute("aria-pressed",String(d===current&&view==="day"));
+          if(d===today())b.classList.add("now");
+          if(s?.left.some(t=>t.review))b.classList.add("due");
+          if(rest || d===c.exam)b.classList.add("rest");
+          grid.append(b);
+        }
+      }
+      function grade(t,correct) {
+        const now=today();
+        if (t.date>now || (!t.review&&done.has(t.token))) return;
+        state.log.push({token:t.token,when:now,date:t.date,review:t.review,correct});
+        save();build();renderPlan();
+        const v=reviews.get(t.q.id);
+        $("result").textContent=t.q.title+" · "+(correct?"정답":"오답")+
+          (v?" · "+(v.stage===0?"오늘 다시 풀기":"다음 복습 "+(pending.find(x=>x.q.id===t.q.id)?.date||v.due)):"");
+      }
+      function renderPlan(){
+        calendar();
+        $("result").textContent="";
+        $("next-study").disabled=!active.some(d=>d>current&&stats.get(d)?.left.length);
+        const c=state.config, now=today(), s=stats.get(current);
+        const list=view==="review"?pending:view==="late"?[...stats].sort(([a],[b])=>a.localeCompare(b)).flatMap(([d,r])=>d<now?r.left:[]):rows.get(current)||[];
+        const left=list.filter(t=>!t.complete);
+        $("day-label").textContent=view==="review"?"오답 노트":view==="late"?"미완료 과제":current+" ("+days[dow(current)]+")";
+        const time=s?.time||0, limit=minutes(c,current);
+        $("day-stats").textContent=view==="day"?
+          (current===c.exam?"시험일":!limit&&current>=c.start&&current<c.exam?"쉬는 날":
+            "완료 "+(list.length-left.length)+"/"+list.length+" · 예상 "+time+"분 / "+limit+"분"+
+            (time>limit?" · "+(time-limit)+"분 초과":"")+(time>c.block?" · "+Math.ceil(time/c.block)+"번 이상으로 나눠 풀기":"")):
+          "남은 문항 "+left.length+"개";
+        if(view==="day"){
+          const actual=state.log.filter(a=>a.when===current);
+          if(actual.length)$("day-stats").textContent+=" · 이날 실제 풀이 "+actual.length+"회 (정답 "+actual.filter(a=>a.correct).length+"회)";
+        }
+        const tags=new Map();
+        for(const t of left){
+          const k=t.review?"오답 복습":t.q.kind+" "+t.round+"회독";
+          tags.set(k,(tags.get(k)||0)+1);
+        }
+        $("mix").replaceChildren(...[...tags].map(([k,n])=>make("span",k+" "+n+"개")));
+        const tasks=$("tasks");tasks.replaceChildren();
+        if(!list.length) tasks.append(make("p",view==="day"?"배정된 문항이 없습니다.":"남은 문항이 없습니다.","small"));
+        const ordered=left.concat(list.filter(t=>t.complete));
+        let pos=0;
+        const more=button("더 보기",append);
+        function append(){
+          more.remove();
+          for(const t of ordered.slice(pos,pos+40)){
+            const box=make("article",undefined,"assignment");
+            const tag=t.review?"오답 복습":t.q.kind+" "+t.round+"회독";
+            box.append(make("p",tag+" · "+t.q.name+(view!=="day"?" · "+t.date:"")+(t.outside?" · 시험 전 미배정":""),"small"));
+            box.append(make("strong",t.q.title));
+            if(t.complete) box.append(make("span"," ✓ 완료","finished"));
+            else {
+              if(t.q.answer){
+                const solution=make("details");
+                solution.append(make("summary","정답·해설 확인"),make("p",t.q.answer));
+                box.append(solution);
+              }
+              if(t.date>now) box.append(make("p","배정일부터 채점할 수 있어요.","small"));
+              else if(!t.review&&t.round>1&&!done.has(t.q.id+":"+(t.round-1))) box.append(make("p","이전 회독을 먼저 완료하세요.","small"));
+              else {
+                const controls=make("div",undefined,"actions");
+                controls.append(button("맞혔어요",()=>grade(t,true)),button("틀렸어요",()=>grade(t,false)));
+                box.append(controls);
+              }
+            }
+            tasks.append(box);
+          }
+          pos+=40;if(pos<ordered.length)tasks.append(more);
+        }
+        append();
+      }
+      function paint() {
+        build();
+        $("dashboard").hidden=!items.size;
+        $("bank-count").textContent="· "+items.size+"문항";
+        const groups=$("groups");groups.replaceChildren();
+        for(const g of state.groups) {
+          const row=make("div",undefined,"planner-top");
+          row.append(make("span",g.name+" · "+g.kind+" "+g.questions.length+"개"),
+            button("묶음 삭제",()=>{
+              if(!confirm("이 묶음과 해당 풀이 기록을 삭제할까요?"))return;
+              const ids=new Set(g.questions.map(q=>q.id));
+              state.groups=state.groups.filter(item=>item!==g);
+              state.log=state.log.filter(a=>!ids.has(+a.token.split(":")[0]));
+              replan("묶음을 삭제했습니다.");
+            }));
+          groups.append(row);
+        }
+        if(items.size)renderPlan();
+      }
+      function replan(text){
+        schedule();save();view="day";
+        const planned=new Set(Object.values(state.slots));
+        current=dates(state.config).find(d=>d>=today()&&planned.has(d))||today();
+        $("result").textContent="";
+        paint();message(text);
+      }
+      function showRest(){
+        $("rest-list").replaceChildren(...exceptions.map(d=>button(d+" ×",()=>{exceptions=exceptions.filter(x=>x!==d);showRest()})));
+      }
+      function fill(){
+        const c=state.config;
+        $("start-day").value=c.start;$("exam-day").value=c.exam;
+        for(const name of ["rounds","weekday","weekend","block"])$(name).value=c[name];
+        $("weekdays").replaceChildren();
+        days.forEach((name,i)=>{
+          const label=make("label"),input=make("input");
+          input.type="checkbox";input.checked=c.off.includes(i);
+          label.append(input,name);$("weekdays").append(label);
+        });
+        exceptions=[...c.rest];showRest();
+        $("settings").open=$("bank").open=!state.groups.length;
+        storageLabel();
+      }
+
+
+      function applyConfig(){
+        if(!$("plan-form").reportValidity()) return false;
+        const c={start:$("start-day").value,exam:$("exam-day").value,rest:exceptions.slice(),
+          off:days.map((_,i)=>i).filter(i=>$("weekdays").children[i].firstChild.checked)};
+        for(const name of ["rounds","weekday","weekend","block"]) c[name]=$(name).valueAsNumber;
+        try { validate({...state,config:c}); }
+        catch {message("시험일은 시작일 다음 날부터 1,096일 이내로, 전체 분량은 10만 회 이하로 설정하세요.");return false}
+        if(!dates(c).some(d=>d>=today())){message("시험 전 공부일이 없습니다. 날짜와 휴일, 공부 시간을 확인하세요.");return false}
+        state.config=c;return true;
+      }
+      $("rest-add").onclick=()=>{
+        const d=$("rest-date").value;
+        if(!validDate(d)) return message("휴일 날짜를 선택하세요.");
+        if(!exceptions.includes(d))exceptions.push(d);
+        exceptions.sort();showRest();$("rest-date").value="";message("계획 적용을 누르면 휴일이 반영됩니다.");
+      };
+      $("plan-form").onsubmit=e=>{
+        e.preventDefault();
+        if(!applyConfig())return;
+        $("settings").open=false;
+        replan("계획을 적용했습니다."+(state.groups.length?"":" 문항을 등록하세요."));
+      };
+      $("mode").onchange=()=>{
+        const mode=$("mode").value;
+        $("range-fields").hidden=$("first").disabled=$("size").disabled=mode!=="range";
+        $("lines-field").hidden=$("lines").disabled=mode!=="lines";
+      };
+      $("bank-form").onsubmit=e=>{
+        e.preventDefault();
+        const name=$("group").value.trim(),kind=$("kind").value,mode=$("mode").value;
+        if(!name || state.groups.some(g=>g.name===name&&g.kind===kind))return message("비어 있거나 중복된 묶음 이름입니다.");
+        let questions=[];
+        if(mode==="range"){
+          const from=$("first").valueAsNumber;
+          questions=Array.from({length:$("size").valueAsNumber},(_,i)=>({title:(from+i)+"번",answer:""}));
+        } else if(mode==="lines"){
+          questions=lines($("lines").value).map(line=>{
+            const [title,...rest]=line.split("|");return {title:title.trim(),answer:rest.join("|").trim()};
+          });
+        } else questions=book.notes.map(q=>({title:q.title,answer:[q.core,...q.steps].join("\n")}));
+        if(!questions.length||questions.some(q=>!q.title))return message("등록할 문항이 없습니다. 제목을 확인하세요.");
+        if(items.size+questions.length>10000 || (items.size+questions.length)*$("rounds").valueAsNumber>100000)
+          return message("문항 1만 개, 회독을 포함한 전체 분량 10만 회까지 등록할 수 있어요.");
+        if(!applyConfig())return;
+        let id=Math.max(0,...items.keys());
+        for(const q of questions)q.id=++id;
+        state.groups.push({name,kind,questions});
+        $("group").value="";$("lines").value="";$("bank").open=$("settings").open=false;
+        replan(questions.length+"개를 추가하고 계획을 적용했습니다.");
+      };
+      $("today").onclick=()=>openDay(today());
+      $("next-study").onclick=()=>{
+        const d=active.find(d=>d>current&&stats.get(d)?.left.length);
+        if(d)openDay(d);
+      };
+      $("late").onclick=()=>{view="late";renderPlan()};
+      $("review").onclick=()=>{view="review";renderPlan()};
+      for(const [id,offset] of [["prev-month",-1],["next-month",1]])$(id).onclick=()=>{
+        const date=new Date(current.slice(0,7)+"-01");
+        date.setUTCMonth(date.getUTCMonth()+offset);
+        openDay(date.toISOString().slice(0,10));
+      };
+      $("undo").onclick=()=>{
+        const a=state.log.at(-1);
+        if(!a || !confirm("마지막 채점을 취소할까요?"))return;
+        state.log.pop();save();build();openDay(a.date);
+        $("result").textContent="채점을 취소했습니다.";
+      };
+      $("backup").onclick=()=>{
+        const url=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:"application/json"}));
+        const a=make("a");a.href=url;a.download="study-private-"+today()+".json";a.click();
+        setTimeout(()=>URL.revokeObjectURL(url),60000);
+      };
+      $("restore").onclick=()=>$("restore-file").click();
+      $("restore-file").onchange=async e=>{
+        const file=e.target.files[0];if(!file)return;
+        e.target.value="";
+        let p;
+        try {p=JSON.parse(await file.text());validate(p)}
+        catch {return message("읽을 수 없는 백업입니다. 기존 기록은 유지됩니다.")}
+        if(!confirm("현재 계획과 기록을 백업의 "+p.groups.length+"개 묶음으로 교체할까요?"))return;
+        state=p;current=today();view="day";fill();paint();save();$("result").textContent="";
+        message("개인 백업을 불러왔습니다.");
+      };
+      function showPlanner(open) {
+        $("planner").hidden=!open;
+        $("add").hidden=$("rename").hidden=open;
+        $("save").textContent=open?"공개 노트만 저장":"HTML로 저장";
+        $("notes-tab").setAttribute("aria-pressed",String(!open));
+        $("plan-tab").setAttribute("aria-pressed",String(open));
+        $("notes").hidden=document.querySelector(".filters").hidden=document.querySelector(".status").hidden=open;
+        if(open)paint();
+      }
+      $("study-tabs").hidden=false;
+      $("notes-tab").onclick=()=>{location.hash="study";showPlanner(false)};
+      $("plan-tab").onclick=()=>{location.hash="plan";showPlanner(true)};
+      fill();index();
+      if(location.hash==="#plan")showPlanner(true);
+      window.addEventListener("hashchange",()=>showPlanner(location.hash==="#plan"));
+      document.addEventListener("visibilitychange",()=>{
+        if(!document.hidden&&!$("planner").hidden)paint();
+      });
+    }
   </script>
 </body>
 </html>
