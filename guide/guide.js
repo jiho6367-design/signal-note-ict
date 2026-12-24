@@ -164,7 +164,8 @@ updateChecklist();
 const links = all(".section-links a");
 const panels = all(".chapters > section");
 function showSection() {
-  const index = Math.max(0, links.findIndex(link => link.hash === location.hash));
+  const target = location.hash === "#quiz" ? "#practice" : location.hash;
+  const index = Math.max(0, links.findIndex(link => link.hash === target));
   const active = panels[index];
   for (const panel of panels) panel.hidden = panel !== active;
   for (const link of links) {
@@ -174,7 +175,9 @@ function showSection() {
   const next = links[(index + 1) % links.length];
   one("#next-part").href = next.hash;
   one("#next-part span").textContent = next.textContent;
-  if (location.hash === links[index].hash) {
+  if (location.hash === "#quiz") {
+    one("#quiz").scrollIntoView({ block: "start" });
+  } else if (location.hash === links[index].hash) {
     active.scrollIntoView({ block: "start" });
   } else if (location.hash === "#top") window.scrollTo(0, 0);
 }

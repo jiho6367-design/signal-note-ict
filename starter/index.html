@@ -197,6 +197,92 @@
     #mix span:last-child{color:var(--teal)}
     @media(max-width:800px){.agenda{grid-template-columns:minmax(0,1fr);gap:0}.plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.plan-box{padding:1rem}#weekdays label{padding:.35rem .45rem}}
     @media(max-width:480px){#dates{gap:.1rem}.plan-grid{grid-template-columns:minmax(0,1fr)}.calendar{padding:.85rem .52rem}#planner button{font-size:.81rem;padding:.5rem .55rem}}
+    /* The same ink, ruled blue and teal as the notebook, with one focused question at a time. */
+    .q-fields{display:grid;gap:.7rem;min-width:0;border:0;padding:0;margin:0;grid-template-columns:minmax(0,1fr)}
+    .q-fields label,.plan-box form>*{min-width:0}
+    .q-fields .type-row{display:flex;align-items:center;gap:.65rem}
+    .q-fields select{width:auto;min-width:8rem}
+    #bank-form,#edit-q{grid-template-columns:minmax(0,1fr)}
+    #bank-form .actions,#lines-field .actions,#play-actions,.assignment .actions{margin-top:.6rem;align-items:center}
+    #bank-form .small{margin-top:.25rem}
+    #bank-form textarea,.quiz-room input,#edit-q textarea{min-height:44px}
+    #play-actions:empty,.problem:empty,#preview:empty,#legacy:empty{display:none}
+    .problem,.fail{color:#91311a}
+    .problem{font-size:.9rem;font-weight:650}
+    #preview,#legacy,.answer-panel,.guide-box{background:var(--soft);padding:.85rem 1rem;margin-top:.75rem;border-radius:.7rem}
+    #preview ol,#legacy ol{max-height:13rem;overflow:auto;font-size:.88rem}
+    #preview .problem button{padding:.2rem .45rem;margin-left:.4rem;color:inherit}
+    #legacy{margin:0 0 1rem}
+    #legacy p{margin:.4rem 0}
+    #groups .actions{align-items:center}
+    #groups .actions button{border-color:transparent;background:var(--soft);color:var(--brand)}
+    #groups .actions button:last-child{color:var(--warm);background:white}
+    #groups .actions button:hover{border-color:currentColor}
+    #resume{border-left:4px solid var(--brand)}
+    #resume p{margin:0}
+    #tasks .assignment strong,.question,.answer-panel p,.answer-panel strong,.q-row p,.option{white-space:pre-wrap;overflow-wrap:anywhere}
+    #tasks .assignment button.solve{background:#eaf1ff;color:#194abf;border-color:#cbdcfa}
+    #tasks .assignment button.neutral{background:white;color:var(--brand);border-color:var(--line)}
+    #tasks .assignment button:hover{border-color:currentColor}
+    #tasks .assignment p.small{margin-top:.25rem}
+    .quiz-room{width:min(43rem,calc(100% - 1rem));max-height:92dvh;overscroll-behavior:contain}
+    .room-top{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;position:sticky;top:0;z-index:2;padding:.9rem 1.35rem;background:#edf4ff;border-bottom:1px solid var(--line)}
+    .room-top h2{font-size:1.1rem;flex:1}
+    .room-top button{padding:.42rem .68rem;background:white}
+    .room-body{padding:1.35rem 1.6rem 1.5rem}
+    .room-body p+.actions,.room-body .actions+.actions,.room-body p+p,.room-body .actions+p{margin-top:.65rem}
+    .room-body .actions{align-items:center}
+    .room-body .actions.end{justify-content:flex-end}
+    .quiz-room progress{width:100%;height:.53rem;accent-color:var(--brand)}
+    #paper .actions+p{margin-top:.6rem}
+    #paper form+.small{margin-top:.65rem}
+    #planner .plan-box{scroll-margin-top:.8rem}
+    #plan-feedback .actions{margin-top:.5rem}
+    #timer{color:var(--brand);font-variant-numeric:tabular-nums;font-size:1.22rem;font-weight:750}
+    #timer.urgent{color:#9b3314}
+    #paper h3{font-size:clamp(1.15rem,2.8vw,1.36rem);letter-spacing:-.025em;line-height:1.6;margin:.75rem 0 1rem}
+    #paper h3:focus,#results h3:focus{outline:none}
+    #paper form{padding:0;display:grid;gap:.65rem;grid-template-columns:minmax(0,1fr)}
+    #paper .actions{margin-bottom:.45rem}
+    #paper .options{display:grid;gap:.55rem;margin:0;padding:0;border:0;min-width:0}
+    #paper .options.ox{grid-template-columns:1fr 1fr}
+    .option{display:flex;align-items:center;gap:.75rem;border-radius:.7rem;border:1px solid #bccde5;padding:.75rem .9rem;cursor:pointer;font-size:1rem;font-weight:500;line-height:1.55;min-width:0}
+    .option input{margin:0;accent-color:var(--brand);width:1.15rem;height:1.15rem;min-height:0;flex:none}
+    #paper .option input{min-height:0}
+    .option:has(:checked){color:#1645ac;background:#edf4ff;border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+    .option:hover{border-color:var(--brand)}
+    .option:focus-within{outline:2px solid #c35713;outline-offset:2px}
+    .option input:focus{outline:none}
+    .ox .option{justify-content:center;font-weight:750;font-size:1.3rem}
+    .answer-panel{border-left:4px solid var(--teal);margin-bottom:.9rem;background:#edf9f5}
+    .answer-panel.miss{background:#fff5ec;border-color:var(--warm)}
+    .answer-panel>strong{font-size:1.05rem;color:var(--teal)}
+    .answer-panel.miss>strong{color:var(--warm)}
+    .answer-panel p{margin-top:.55rem;font-size:.96rem}
+    .answer-panel .explain{padding-top:.65rem;border-top:1px solid #16274425}
+    .sheet{display:flex;flex-wrap:wrap;gap:.4rem;max-height:12rem;overflow:auto;padding:.35rem;margin:.65rem -.25rem}
+    .sheet button{min-width:2.45rem;padding:.5rem .4rem;font-variant-numeric:tabular-nums}
+    .sheet .picked{background:#dcf6ee;color:#045b50;border-color:#86cabc}
+    .sheet [aria-current]{background:var(--brand);color:white;border-color:var(--brand)}
+    .q-row{padding:.9rem 0;border-bottom:1px solid var(--line)}
+    .q-row button{flex-shrink:0}
+    .q-row .planner-top>div{min-width:0;flex:1}
+    .q-row p{line-height:1.5}
+    .q-row details{margin-top:.35rem;border:0;padding:0}
+    .q-row summary{font-size:.9rem}
+    .score{color:var(--brand);font-size:1.55rem;letter-spacing:-.045em;margin:0}
+    #results [aria-pressed="true"]{background:#edf4ff;color:var(--brand);border-color:var(--brand)}
+    .quiz-room button:disabled{opacity:.55;cursor:default}
+    body:has(dialog[open]){overflow:hidden}
+    @media(max-width:620px){
+      .room-body{padding:1rem}.room-top{padding:.65rem .8rem;gap:.5rem}
+      .quiz-room{max-height:96dvh;border-radius:.85rem}
+      #timer{font-size:1rem}.room-top h2{font-size:1rem}
+      .option{gap:.5rem;padding:.7rem}
+      #tasks{max-height:none}
+      .quiz-room button{min-height:42px;font-size:.87rem;padding:.5rem .6rem}
+      #paper .actions button{flex:1 1 auto}
+    }
   </style>
 </head>
 <body>
@@ -226,11 +312,13 @@
       <div class="planner-top">
         <div><h2>시험 계획표</h2><p class="small" id="storage-info"></p></div>
         <div class="actions">
+          <button id="go-bank" class="strong">문항 등록</button>
           <button id="backup">개인 기록 백업</button>
           <button id="restore">백업 불러오기</button>
           <input type="file" id="restore-file" accept=".json" hidden>
         </div>
       </div>
+      <div id="resume" hidden class="plan-box" role="status"></div>
       <details class="plan-box" id="settings" open>
         <summary>계획 설정</summary>
         <form id="plan-form">
@@ -251,19 +339,32 @@
       </details>
       <details class="plan-box" id="bank" open>
         <summary>문항 등록 <span id="bank-count"></span></summary>
-        <p class="small">교재명과 번호만 등록해도 됩니다. 해설을 가져오면 제목을 보고 풀고, 답을 펼쳐 스스로 채점할 수 있어요.</p>
-        <form id="bank-form">
+        <p class="small">문제와 정답을 넣으면 여기서 풀고 바로 채점할 수 있어요. 교재 번호나 노트 해설만 있다면 먼저 등록한 뒤 정답을 추가하세요.</p>
+        <form id="bank-form" autocomplete="off">
           <div class="plan-grid">
-            <label>문항 유형<select id="kind"><option>기출</option><option selected>연습</option><option>실전</option></select></label>
+            <label>학습 방식<select id="kind"><option>기출</option><option selected>연습</option><option>실전</option></select></label>
             <label>교재·세트 이름<input id="group" maxlength="80" placeholder="예시 · 수학 1단원" required></label>
-            <label>추가 방식<select id="mode"><option value="range">번호로 등록</option><option value="lines">직접 입력</option><option value="notes">현재 노트의 해설 가져오기</option></select></label>
+            <label>추가 방식<select id="mode"><option value="single">한 문제씩 입력</option><option value="lines">여러 문제 붙여넣기</option><option value="range">번호로 등록</option><option value="notes">현재 노트의 해설 가져오기</option></select></label>
           </div>
-          <div class="plan-grid" id="range-fields">
-            <label>첫 번호<input id="first" type="number" min="1" max="999999" value="1" required></label>
-            <label>문항 수<input id="size" type="number" min="1" max="5000" value="20" required></label>
+          <p id="kind-hint" class="small"></p>
+          <div class="plan-grid" id="range-fields" hidden>
+            <label>첫 번호<input id="first" type="number" min="1" max="999999" value="1" required disabled></label>
+            <label>문항 수<input id="size" type="number" min="1" max="5000" value="20" required disabled></label>
           </div>
-          <label hidden id="lines-field">한 줄에 한 문항 · 정답은 | 뒤에 선택 입력<textarea id="lines" rows="4" placeholder="12 × 4는? | 48"></textarea></label>
-          <button class="strong">묶음 추가</button>
+          <fieldset id="single-fields" class="q-fields"></fieldset>
+          <div id="lines-field" hidden>
+            <label>한 줄에 한 문제<textarea id="lines" rows="6" spellcheck="false" placeholder="12 × 4는? | 48 | 12를 네 번 더합니다." disabled></textarea></label>
+            <p class="small">문제 | 정답 | 해설 순으로 적으세요. 해설은 생략할 수 있어요. 여러 정답 중 하나를 인정하려면 세미콜론(;)으로 나누세요.</p>
+            <div class="actions"><button type="button" id="sample-lines">입력 예시 넣기</button><button type="button" id="line-format">입력 규칙 보기</button></div>
+            <div id="format-help" class="small" hidden>
+              <p>객관식 | 문제 | 정답 번호 | 첫 보기 | 둘째 보기 | 해설=풀이</p>
+              <p>OX | 문장 | O 또는 X | 해설</p>
+              <p>객관식 보기는 2~10개입니다. 정답으로 인정할 보기 번호를 1부터 적고, 해설은 마지막 칸에 ‘해설=’으로 시작하세요. 구분 기호가 문장에 들어가면 한 문제씩 입력하세요.</p>
+            </div>
+            <div id="preview" aria-live="polite"></div>
+          </div>
+          <p id="bank-error" role="alert" class="problem"></p>
+          <div class="actions"><button class="strong" id="add-set">문항 등록</button><button type="button" id="cancel-add" hidden>추가 취소</button></div>
         </form>
         <div id="groups"></div>
       </details>
@@ -273,7 +374,7 @@
           <h2 id="plan-title"></h2><p id="plan-total"></p>
           <progress id="overall" value="0" max="1" aria-label="전체 회독 진도"></progress>
           <p id="plan-alert"></p>
-          <div class="actions"><button id="today">오늘</button><button id="next-study">다음 공부일</button><button id="late">미완료 과제</button><button id="review">오답 노트</button><button id="undo">마지막 채점 취소</button></div>
+          <div class="actions"><button id="today">오늘</button><button id="next-study">다음 공부일</button><button id="late">미완료 과제</button><button id="review">오답 노트</button><button id="history">풀이 기록</button><button id="undo">마지막 채점 취소</button></div>
         </div>
         <div class="agenda">
           <div class="plan-box calendar">
@@ -286,12 +387,14 @@
             <p id="day-stats"></p>
             <div id="mix"></div>
             <p id="result" role="status"></p>
+            <div id="play-actions" class="actions"></div>
             <div id="tasks"></div>
           </div>
         </div>
       </div>
       <details class="plan-box"><summary>배정과 저장 방식</summary>
         <p>기출·연습은 한 문제에 2분, 실전은 90초, 오답은 2분으로 계산합니다. 실전 첫 회독은 집중 시간에 따라 100·40·20문항 단위로 먼저 잡고, 단위보다 적거나 시간이 부족한 나머지도 일반 분량에 포함합니다. 시간이 모자라면 초과 시간을 표시합니다.</p>
+        <p>기출·연습과 오답 복습은 답을 제출하면 바로 채점합니다. 실전에서는 문항당 90초씩 합친 시간을 씁니다. 제출하거나 시간이 끝나면 빈칸도 오답으로 처리합니다. 실전 중에는 창을 닫아도 시간이 흐릅니다.</p>
         <p>틀리면 당일 다시 풀고, 맞히면 실제 복습일에서 1일, 3일, 7일 뒤에 차례로 복습합니다. 쉬는 날이면 다음 공부일로 넘기며, 시험 이후의 복습은 오답 노트에 남깁니다. 복습은 회독 진도와 별개입니다.</p>
         <p>공개용 HTML에는 학습 노트만 저장됩니다. 계획표에 등록한 문항과 기록은 이 브라우저에서만 사용합니다. 파일을 옮기거나 브라우저를 바꾸기 전에 개인 기록을 백업하세요. 백업에는 문항과 성적이 포함되므로 공개하지 마세요.</p>
       </details>
@@ -311,6 +414,35 @@
     <section id="notes" aria-label="학습 해설"></section>
     <noscript>이 파일을 쓰려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
   </main>
+  <dialog id="manage" aria-labelledby="manage-title" class="quiz-room">
+    <div class="room-top"><h2 id="manage-title">문항 관리</h2><button type="button" data-cancel>닫기</button></div>
+    <div class="room-body">
+      <div id="legacy"></div>
+      <label>문제 찾기<input id="find-q" type="search" placeholder="제목이나 문항 번호" autocomplete="off"></label>
+      <div id="q-list"></div>
+    </div>
+  </dialog>
+  <dialog id="item-editor" aria-labelledby="item-title">
+    <form id="edit-q" autocomplete="off">
+      <h2 id="item-title">문항 수정</h2>
+      <fieldset id="edit-fields" class="q-fields"></fieldset>
+      <p class="small">바뀐 정답은 다음 풀이부터 적용돼요. 이전 점수와 복습 일정은 그대로 남습니다.</p>
+      <p class="problem" role="alert" id="edit-error"></p>
+      <div class="dialog-buttons"><button data-cancel type="button">취소</button><button class="strong">수정 저장</button></div>
+    </form>
+  </dialog>
+  <dialog id="quiz" aria-labelledby="quiz-title" class="quiz-room">
+    <div class="room-top">
+      <h2 id="quiz-title">문제 풀기</h2>
+      <span id="timer" role="timer" hidden></span>
+      <button type="button" id="leave-quiz">닫기</button>
+    </div>
+    <div id="paper" class="room-body"></div>
+  </dialog>
+  <dialog id="report" aria-labelledby="report-title" class="quiz-room">
+    <div class="room-top"><h2 id="report-title">풀이 기록</h2><button type="button" data-cancel>닫기</button></div>
+    <div id="results" class="room-body"></div>
+  </dialog>
   <dialog id="rename-dialog" aria-labelledby="rename-heading">
     <form id="rename-form">
       <h2 id="rename-heading">제목 변경</h2>
@@ -714,8 +846,8 @@
     function setupPlanner() {
       const $ = id => document.getElementById(id);
       const DAY = 86400000;
-      function today() {
-        const d = new Date();
+      function today(time=Date.now()) {
+        const d = new Date(time);
         return new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
       }
       const advance = (d,n) => new Date(Date.parse(d)+n*DAY).toISOString().slice(0,10);
@@ -734,21 +866,87 @@
       };
       function message(value) { $("plan-feedback").textContent=value; }
       const initial = {start:today(),exam:advance(today(),28),rounds:2,weekday:60,weekend:120,block:50,off:[],rest:[]};
-      let state = {version:1, config:initial, groups:[], slots:{}, log:[]};
+      let state = {version:2, config:initial, groups:[], slots:{}, log:[], drafts:{}, session:null};
       let current=today(), view="day", exceptions=[], memoryOnly=false;
-      let items, done, reviews, rows, pending, active, stats;
+      let items, done, reviews, rows, pending, active, stats, attempts;
+      const types={short:"단답형",choice:"객관식",ox:"OX",manual:"직접 확인",legacy:"이전 자료"};
+      const auto=q=>["short","choice","ox"].includes(q.type);
+      const keys=q=>q.answer.split("\n");
+      const options=q=>q.type==="ox"?["O","X"]:q.choices;
+      const match=(q,value)=>auto(q)&&!!value.trim()&&keys(q).includes(value.trim());
+      function itemError(q) {
+        if(!q.title.trim())return "문제를 입력하세요.";
+        if(!auto(q))return "";
+        const answers=keys(q);
+        if(answers.some(a=>!a.trim()))return "정답을 입력하세요. 빈 답은 등록할 수 없어요.";
+        if(q.type==="ox" && !/^[OX]$/.test(q.answer))return "OX 정답은 O 또는 X 중 하나를 적으세요.";
+        if(q.type==="choice"){
+          if(q.choices.length<2||q.choices.length>10||q.choices.some(s=>!s.trim()))return "빈칸 없이 보기를 2~10개 입력하세요.";
+          if(new Set(q.choices).size!==q.choices.length)return "같은 보기가 두 번 들어갔어요.";
+          if(answers.some(a=>!/^[1-9]\d*$/.test(a)||Number(a)>q.choices.length))return "정답 번호는 1~"+q.choices.length+" 사이여야 해요.";
+        }
+        return "";
+      }
+      function validateItem(q) {
+        if(!Object.hasOwn(types,q.type)||typeof q.type!=="string"||typeof q.title!=="string"||
+           typeof q.answer!=="string"||typeof q.explanation!=="string"||!Array.isArray(q.choices)||
+           !q.choices.every(s=>typeof s==="string")||itemError(q))throw Error("문항 오류");
+      }
+      // Version 1 used the same field for note text and answer keys. Keep it until the owner chooses.
+      function readState(text) {
+        const p=JSON.parse(text);
+        if(p.version===1){
+          for(const g of p.groups)for(const q of g.questions){
+            q.type=q.answer?"legacy":"manual";
+            q.explanation="";q.choices=[];
+          }
+          p.version=2;p.drafts={};p.session=null;
+        }
+        validate(p);
+        return p;
+      }
+      function validateQuiz(p,bank,tokenOK){
+        if(!p.drafts||typeof p.drafts!=="object"||Array.isArray(p.drafts))throw Error("drafts");
+        for(const [k,v] of Object.entries(p.drafts)){
+          if(typeof v!=="string"||!(k.startsWith("r:")&&bank.has(+k.slice(2))||tokenOK(k)))throw Error("draft");
+        }
+        const solved=new Set();
+        for(const a of p.log){
+          if(!a.review){
+            if(solved.has(a.token))throw Error("duplicate attempt");
+            solved.add(a.token);
+          }
+          if(a.original)validateItem(a.original);
+        }
+        const r=p.session;
+        if(r===null)return;
+        if(!Array.isArray(r.tokens)||!r.tokens.length||r.tokens.length>100||
+           new Set(r.tokens).size!==r.tokens.length||!integer(r.pos,0,r.tokens.length-1)||
+           !integer(r.start,1,Number.MAX_SAFE_INTEGER)||r.deadline!==r.start+90000*r.tokens.length||
+           !validDate(today(r.deadline))||!Array.isArray(r.answers)||r.answers.length!==r.tokens.length)throw Error("session");
+        let group;
+        for(const [i,t] of r.tokens.entries()){
+          if(!tokenOK(t)||!p.slots[t]||solved.has(t)||typeof r.answers[i]!=="string")throw Error("entry");
+          const [id,n]=t.split(":").map(Number), row=bank.get(id);
+          if(row.group.kind!=="실전"||!auto(row.q)||n>p.config.rounds||n>1&&!solved.has(id+":"+(n-1))||
+             (group&&group!==row.group))throw Error("paper");
+          group=row.group;
+        }
+      }
       function validate(p) {
         const c = p.config;
-        if (p.version!==1 || !validDate(c.start) || !validDate(c.exam) || c.exam<=c.start ||
+        if (p.version!==2 || !validDate(c.start) || !validDate(c.exam) || c.exam<=c.start ||
           (Date.parse(c.exam)-Date.parse(c.start))/DAY>1096 || !integer(c.rounds,1,30) ||
           ![c.weekday,c.weekend].every(n=>integer(n,0,1440)) || !integer(c.block,1,1440) ||
           !Array.isArray(c.off) || !c.off.every(n=>integer(n,0,6)) || !Array.isArray(c.rest) || !c.rest.every(validDate) ||
           !Array.isArray(p.groups) || !Array.isArray(p.log) || !p.slots || typeof p.slots!=="object" || Array.isArray(p.slots)) throw Error("invalid");
-        const ids=new Set();
+        const ids=new Set(), bank=new Map();
         for (const group of p.groups) {
           if (!kinds.includes(group.kind) || typeof group.name!=="string" || !Array.isArray(group.questions) || !group.questions.length) throw Error("group");
           for (const q of group.questions) {
             if (!integer(q.id,1,1e9) || ids.has(q.id) || typeof q.title!=="string" || typeof q.answer!=="string") throw Error("item");
+            validateItem(q);
+            bank.set(q.id,{q,group});
             ids.add(q.id);
           }
         }
@@ -756,36 +954,65 @@
         const tokenOK = t => typeof t==="string" && /^\d+:\d+$/.test(t) && ids.has(Number(t.split(":")[0])) && integer(+t.split(":")[1],1,30);
         for (const [t,d] of Object.entries(p.slots)) if (!tokenOK(t) || !validDate(d)) throw Error("slot");
         for (const a of p.log) if (!tokenOK(a.token) || !validDate(a.when) || !validDate(a.date) ||
-          typeof a.correct!=="boolean" || typeof a.review!=="boolean") throw Error("log");
+          typeof a.correct!=="boolean" || typeof a.review!=="boolean" ||
+          (a.response!==undefined && typeof a.response!=="string") ||
+          (a.batch!==undefined && !integer(a.batch,1,Number.MAX_SAFE_INTEGER))) throw Error("log");
+        validateQuiz(p,bank,tokenOK);
+
       }
+      let disk=null;
       try {
-        const saved=localStorage.getItem(key);
-        if (saved) { const p=JSON.parse(saved); validate(p); state=p; }
-      } catch { memoryOnly=true; }
+        disk=localStorage.getItem(key);
+        if(disk!==null)state=readState(disk);
+      } catch {memoryOnly=true}
+      // Ignore stale handlers after another tab has finished the same paper.
+      function syncStorage() {
+        if(memoryOnly)return false;
+        try {
+          const raw=localStorage.getItem(key);
+          if(raw===disk)return false;
+          const incoming=raw===null?{version:2,config:initial,groups:[],slots:{},log:[],drafts:{},session:null}:readState(raw);
+          disk=raw;state=incoming;
+          for(const id of ["quiz","manage","item-editor","report"])$(id).close();
+          clearEntry();fill();paint();
+          message("다른 창에서 바뀐 기록을 불러왔습니다.");
+          expire();
+          return true;
+        }catch{memoryOnly=true;storageLabel();return false}
+      }
       function save() {
-        if (!memoryOnly) {
-          try { localStorage.setItem(key,JSON.stringify(state)); }
-          catch { memoryOnly=true; }
+        if(syncStorage())return false;
+        if(!memoryOnly){
+          try {
+            const next=JSON.stringify(state);
+            localStorage.setItem(key,next);
+            disk=next;
+          }catch{memoryOnly=true}
         }
         storageLabel();
+        return true;
       }
       function storageLabel() {
         $("storage-info").textContent=memoryOnly ? "자동 저장 불가 · 창을 닫기 전에 개인 기록을 백업하세요." :
           "이 브라우저에 자동 저장 · 공개용 HTML과 별도";
+        if(memoryOnly&&$("quiz").open&&!$("storage-warning")){
+          const warning=make("p","자동 저장 불가 · 닫기 전에 개인 기록을 백업하세요.","problem");
+          warning.id="storage-warning";warning.setAttribute("role","alert");$("paper").prepend(warning);
+        }
       }
       function index() {
         items=new Map();
         for (const g of state.groups) for (const q of g.questions) items.set(q.id,{...q,kind:g.kind,name:g.name});
-        done=new Set();
+        done=new Set();attempts=new Map();
         reviews=new Map();
         for (const a of state.log) {
           const id=+a.token.split(":")[0];
-          if (!a.review) done.add(a.token);
-          if (!a.correct) reviews.set(id,{stage:0,due:a.when,token:a.token});
+          if (!a.review){done.add(a.token);attempts.set(a.token,a)}
+          if (!a.correct) reviews.set(id,{stage:0,due:a.when,token:a.token,source:a});
           else if (a.review && reviews.has(id)) {
             const stage=reviews.get(id).stage+1;
             if (stage>3) reviews.delete(id);
-            else reviews.set(id,{stage,due:advance(a.when,[0,1,3,7][stage]),token:a.token});
+            else reviews.set(id,{stage,due:advance(a.when,[0,1,3,7][stage]),token:a.token,source:a});
           }
         }
       }
@@ -955,14 +1182,185 @@
           grid.append(b);
         }
       }
-      function grade(t,correct) {
-        const now=today();
-        if (t.date>now || (!t.review&&done.has(t.token))) return;
-        state.log.push({token:t.token,when:now,date:t.date,review:t.review,correct});
-        save();build();renderPlan();
-        const v=reviews.get(t.q.id);
-        $("result").textContent=t.q.title+" · "+(correct?"정답":"오답")+
-          (v?" · "+(v.stage===0?"오늘 다시 풀기":"다음 복습 "+(pending.find(x=>x.q.id===t.q.id)?.date||v.due)):"");
+      function action(text,fn,cls="strong"){
+        const b=button(text,fn);b.className=cls;return b;
+      }
+      function reveal(d){
+        if(!d.open)d.showModal();
+        d.scrollTop=0;
+      }
+      function ready(t){
+        if(t.complete)return false;
+        // Returning to this tab rebuilds the calendar but not the original attempt.
+        if(t.review)return t.date<=today() && reviews.get(t.q.id)?.source===t.source;
+        return !done.has(t.token)&&(t.round===1||done.has(t.q.id+":"+(t.round-1)));
+      }
+      const timed=t=>!t.review&&t.q.kind==="실전";
+      const draftKey=t=>t.review?"r:"+t.q.id:t.token;
+      const itemId=t=>Number(t.split(":")[0]);
+      function lockPlan(){
+        if(!state.session)return false;
+        message("실전이 진행 중입니다. 제출하거나 실전을 취소한 뒤 변경하세요.");
+        $("resume").scrollIntoView({block:"center"});
+        return true;
+      }
+      function reviewInfo(id){
+        const v=pending.find(t=>t.q.id===id);
+        if(!v)return "";
+        const label=v.stage===0&&v.date===today()?"오늘 다시 풀기":v.date<=today()?"복습 대기 · "+v.date:"다음 복습 "+v.date;
+        return label+(v.outside?" · 시험 전 미배정":"");
+      }
+      function record(t,correct,extra={}){
+        const a={token:t.token,when:today(),date:t.date,review:t.review,correct,...extra};
+        state.log.push(a);
+        delete state.drafts[draftKey(t)];
+        if(!correct)delete state.drafts["r:"+t.q.id];
+        return a;
+      }
+      function commitGrades(){
+        if(!save())return false;
+        build();renderPlan();resumeBanner();
+        return true;
+      }
+      function grade(t,correct){
+        if(lockPlan()||!ready(t)||auto(t.q)||t.date>today())return;
+        record(t,correct);
+        if(commitGrades())$("result").textContent=[t.q.title,correct?"정답":"오답",reviewInfo(t.q.id)].filter(Boolean).join(" · ");
+      }
+      function undoLast(){
+        if(lockPlan())return;
+        const a=state.log.at(-1);
+        if(!a||!confirm(a.batch?"마지막 실전 전체의 채점과 복습 배정을 취소할까요?":"마지막 채점과 복습 배정을 취소할까요?"))return;
+        do{
+          const removed=state.log.pop();
+          delete state.drafts["r:"+itemId(removed.token)];
+        }while(a.batch&&state.log.at(-1)?.batch===a.batch);
+        if(!save())return;
+        build();openDay(a.date);resumeBanner();
+        $("result").textContent="채점을 취소했습니다.";
+      }
+      function answerText(q,value){
+        if(!value?.trim())return "미응답";
+        if(q.type==="choice")return value+"번 · "+(q.choices[+value-1]||"");
+        return value.trim();
+      }
+      function verdict(a,q,withDue=false){
+        const box=make("div",undefined,"answer-panel"+(a.correct?"":" miss"));
+        const label=a.correct?"정답":a.batch&&!a.response?.trim()?"미응답 · 오답":"오답";
+        box.append(make("strong",label));
+        if(a.response!==undefined){
+          box.append(make("p","내 답  ·  "+answerText(q,a.response)));
+          box.append(make("p","정답  ·  "+keys(q).map(k=>answerText(q,k)).join("  또는  ")));
+          if(q.explanation)box.append(make("p",q.explanation,"explain"));
+        }else box.append(make("p","직접 채점한 기록입니다.","small"));
+        if(withDue){
+          const due=reviewInfo(itemId(a.token));
+          if(due||a.review)box.append(make("p",due||"오답 복습을 모두 마쳤어요.","finished"));
+        }
+        return box;
+      }
+      function showReport(entries,title){
+        const out=$("results");
+        $("report-title").textContent=title;out.replaceChildren();
+        const correct=entries.filter(a=>a.correct).length,blank=entries.filter(a=>a.batch&&!a.response?.trim()).length;
+        if(!entries.length)out.append(make("p","아직 풀이 기록이 없습니다."));
+        else{
+          const score=make("h3",correct+" / "+entries.length+" 정답 · "+Math.round(100*correct/entries.length)+"%","score");
+          out.append(score,make("p","오답 "+(entries.length-correct)+"개"+(blank?" (미응답 "+blank+"개 포함)":"")));
+          const bar=make("div",undefined,"actions"),list=make("div");
+          const all=button("전체",()=>filter(false)),miss=button("오답만",()=>filter(true));
+          bar.append(all,miss);
+          if(pending.length)bar.append(action("오답 노트 열기",()=>{
+            $("report").close();
+            if($("planner").hidden){location.hash="plan";showPlanner(true)}
+            view="review";renderPlan();$("day-panel").scrollIntoView({block:"start"});
+          }));
+          out.append(bar,list);
+          function filter(onlyWrong){
+            all.setAttribute("aria-pressed",String(!onlyWrong));miss.setAttribute("aria-pressed",String(onlyWrong));
+            const data=onlyWrong?entries.filter(a=>!a.correct):entries;
+            list.replaceChildren();
+            if(!data.length)list.append(make("p","오답이 없습니다."));
+            let pos=0;
+            const more=button("기록 더 보기",append);
+            function append(){
+              more.remove();
+              for(const a of data.slice(pos,pos+30)){
+                const current=items.get(itemId(a.token)), q=a.original||current;
+                const row=make("article",undefined,"q-row");
+                const kind=a.review?"오답 복습":current.kind+" "+a.token.split(":")[1]+"회독";
+                row.append(make("p",a.when+" · "+current.name+" · "+kind+(a.original?" · 수정 전":""),"small"));
+                const label=a.correct?"정답":a.batch&&!a.response?.trim()?"미응답":"오답";
+                row.append(make("p",label+" · "+q.title,a.correct?"finished":"fail"));
+                const details=make("details");details.append(make("summary","답과 해설"),verdict(a,q,true));row.append(details);
+                if(a.batch&&title==="풀이 기록")row.append(button("이 실전 결과",()=>showReport(state.log.filter(b=>b.batch===a.batch),"실전 결과")));
+                list.append(row);
+              }
+              pos+=30;if(pos<data.length)list.append(more);
+            }
+            append();
+          }
+          filter(false);
+        }
+        reveal($("report"));
+      }
+      $("history").onclick=()=>{if(!lockPlan())showReport([...state.log].reverse(),"풀이 기록")};
+      function renderPlayActions(left){
+        const bar=$("play-actions");bar.replaceChildren();
+        if(state.session){bar.append(action("실전 이어 풀기",resumeExam));return}
+        const due=left.filter(t=>auto(t.q)&&!timed(t)&&ready(t)&&t.date<=today());
+        if(due.length)bar.append(action((due.some(t=>state.drafts[draftKey(t)])?"이어서 풀기":"바로 풀기")+" · "+due.length+"문항",()=>practice(due,due.find(t=>state.drafts[draftKey(t)])||due[0])));
+      }
+      // Show each timed paper once, without exposing its questions before starting.
+      function taskCards(left){
+        const list=[],sets=new Map();
+        for(const t of left){
+          if(!timed(t)||!auto(t.q)){list.push(t);continue}
+          const open=ready(t),k=JSON.stringify([t.q.name,t.date,t.round,open]);
+          let card=sets.get(k);
+          if(!card||card.paper.length===100){
+            card={...t,paper:[]};sets.set(k,card);list.push(card);
+          }
+          card.paper.push(t);
+        }
+        return list;
+      }
+      function renderTask(t,box,practiceList){
+        const q=t.q;
+        if(t.complete){
+          box.append(make("span"," ✓ 완료","finished"));
+          const a=t.review?t:attempts.get(t.token);
+          if(a){
+            const d=make("details");
+            d.append(make("summary",(a.correct?"정답":"오답")+" · 풀이 결과"),verdict(a,a.original||q));
+            box.append(d);
+          }
+          return;
+        }
+        const controls=make("div",undefined,"actions");
+        if(state.session){box.append(make("p","실전 진행 중","small"));return}
+        if(t.review&&t.date>today())box.append(make("p",t.date+"부터 복습할 수 있어요.","small"));
+        else if(!ready(t))box.append(make("p","이전 회독을 먼저 완료하세요.","small"));
+        else if(auto(q)){
+          if(timed(t)){
+            controls.append(action("실전 시작 · "+t.paper.length+"문항",()=>offerExam(t.paper),"solve"));
+          }else{
+            const label=state.drafts[draftKey(t)]?"이어 풀기":t.date>today()?"미리 풀기":t.review?"다시 풀기":"문제 풀기";
+            controls.append(action(label,()=>practice(practiceList,t),"solve"));
+          }
+        }else{
+          if(q.type==="legacy")box.append(make("p","이전 파일의 정답과 해설을 문항 관리에서 구분해 주세요.","small"));
+          else {
+            if(q.explanation){
+              const solution=make("details");
+              solution.append(make("summary","해설 확인"),make("p",q.explanation));box.append(solution);
+            }
+            if(t.date>today())box.append(make("p","배정일부터 직접 채점할 수 있어요.","small"));
+            else controls.append(button("맞혔어요",()=>grade(t,true)),button("틀렸어요",()=>grade(t,false)));
+          }
+          controls.append(action("정답 등록",()=>editItem(q.id),"neutral"));
+        }
+        if(controls.childElementCount)box.append(controls);
       }
       function renderPlan(){
         calendar();
@@ -988,9 +1386,11 @@
           tags.set(k,(tags.get(k)||0)+1);
         }
         $("mix").replaceChildren(...[...tags].map(([k,n])=>make("span",k+" "+n+"개")));
+        renderPlayActions(left);
         const tasks=$("tasks");tasks.replaceChildren();
         if(!list.length) tasks.append(make("p",view==="day"?"배정된 문항이 없습니다.":"남은 문항이 없습니다.","small"));
-        const ordered=left.concat(list.filter(t=>t.complete));
+        const practiceList=left.filter(t=>auto(t.q)&&!timed(t)&&ready(t));
+        const ordered=taskCards(left).concat(list.filter(t=>t.complete));
         let pos=0;
         const more=button("더 보기",append);
         function append(){
@@ -999,22 +1399,8 @@
             const box=make("article",undefined,"assignment");
             const tag=t.review?"오답 복습":t.q.kind+" "+t.round+"회독";
             box.append(make("p",tag+" · "+t.q.name+(view!=="day"?" · "+t.date:"")+(t.outside?" · 시험 전 미배정":""),"small"));
-            box.append(make("strong",t.q.title));
-            if(t.complete) box.append(make("span"," ✓ 완료","finished"));
-            else {
-              if(t.q.answer){
-                const solution=make("details");
-                solution.append(make("summary","정답·해설 확인"),make("p",t.q.answer));
-                box.append(solution);
-              }
-              if(t.date>now) box.append(make("p","배정일부터 채점할 수 있어요.","small"));
-              else if(!t.review&&t.round>1&&!done.has(t.q.id+":"+(t.round-1))) box.append(make("p","이전 회독을 먼저 완료하세요.","small"));
-              else {
-                const controls=make("div",undefined,"actions");
-                controls.append(button("맞혔어요",()=>grade(t,true)),button("틀렸어요",()=>grade(t,false)));
-                box.append(controls);
-              }
-            }
+            box.append(make("strong",t.paper?"제한 시간 "+t.paper.length*1.5+"분 · 제출 후 일괄 채점":t.q.title));
+            renderTask(t,box,practiceList);
             tasks.append(box);
           }
           pos+=40;if(pos<ordered.length)tasks.append(more);
@@ -1025,19 +1411,8 @@
         build();
         $("dashboard").hidden=!items.size;
         $("bank-count").textContent="· "+items.size+"문항";
-        const groups=$("groups");groups.replaceChildren();
-        for(const g of state.groups) {
-          const row=make("div",undefined,"planner-top");
-          row.append(make("span",g.name+" · "+g.kind+" "+g.questions.length+"개"),
-            button("묶음 삭제",()=>{
-              if(!confirm("이 묶음과 해당 풀이 기록을 삭제할까요?"))return;
-              const ids=new Set(g.questions.map(q=>q.id));
-              state.groups=state.groups.filter(item=>item!==g);
-              state.log=state.log.filter(a=>!ids.has(+a.token.split(":")[0]));
-              replan("묶음을 삭제했습니다.");
-            }));
-          groups.append(row);
-        }
+        renderGroups();
+        resumeBanner();
         if(items.size)renderPlan();
       }
       function replan(text){
@@ -1067,6 +1442,7 @@
 
 
       function applyConfig(){
+        if(lockPlan())return false;
         if(!$("plan-form").reportValidity()) return false;
         const c={start:$("start-day").value,exam:$("exam-day").value,rest:exceptions.slice(),
           off:days.map((_,i)=>i).filter(i=>$("weekdays").children[i].firstChild.checked)};
@@ -1088,33 +1464,506 @@
         $("settings").open=false;
         replan("계획을 적용했습니다."+(state.groups.length?"":" 문항을 등록하세요."));
       };
-      $("mode").onchange=()=>{
+      // Both input modes and the editor produce the same question format.
+      function question(type,title,answer,choices=[],explanation=""){
+        const answers=[...new Set(answer.split("\n").map(s=>s.trim()))];
+        const q={type,title:title.trim(),answer:answers.join("\n"),choices:[],explanation:explanation.trim()};
+        if(type==="ox")q.answer=q.answer.toUpperCase();
+        if(type==="choice")q.choices=choices.map(s=>s.trim());
+        if(type==="manual")q.answer="";
+        const error=itemError(q);
+        if(error)throw Error(error);
+        return q;
+      }
+      function makeFields(id,prefix,initial={}){
+        const field=$(id);field.replaceChildren();
+        function add(label,tag,name,placeholder,rows){
+          const el=make(tag),wrap=make("label",label);
+          el.id=prefix+name;
+          if(placeholder)el.placeholder=placeholder;
+          if(rows)el.rows=rows;
+          wrap.append(el);field.append(wrap);return el;
+        }
+        const type=add("문제 형식","select","type");
+        type.parentElement.className="type-row";
+        for(const key of ["short","choice","ox",...(initial.id?["manual"]:[])])type.add(new Option(types[key],key));
+        type.value=initial.type==="legacy"?"short":initial.type||"short";
+        const title=add("문제","textarea","title","12 × 4는?",2);
+        const choices=add("보기 · 한 줄에 하나씩, 번호 없이 2~10개","textarea","choices","24\n36\n48\n60",4);
+        const answer=add("정답","textarea","answer","48",2);
+        const ox=add("정답","select","ox");
+        ox.add(new Option("선택하세요",""));ox.add(new Option("O","O"));ox.add(new Option("X","X"));
+        const explanation=add("해설 (선택)","textarea","why","채점 후에 보여 줄 핵심 풀이와 부가 설명",2);
+        title.value=initial.title||"";choices.value=(initial.choices||[]).join("\n");
+        answer.value=initial.answer||"";ox.value=initial.type==="ox"?initial.answer:"";
+        explanation.value=initial.explanation||"";
+        function update(){
+          const val=type.value;
+          choices.parentElement.hidden=val!=="choice";
+          answer.parentElement.hidden=val!=="short"&&val!=="choice";
+          answer.parentElement.firstChild.textContent=val==="choice"?"정답 번호 · 여러 번호 중 하나를 인정하면 한 줄에 하나씩":"정답 · 여러 표현을 인정하면 한 줄에 하나씩";
+          answer.placeholder=val==="choice"?"3":"48";
+          ox.parentElement.hidden=val!=="ox";
+          if(initial.type==="legacy"&&val==="manual"&&!explanation.value)explanation.value=initial.answer;
+        }
+        type.onchange=update;update();
+        return ()=>question(type.value,title.value,type.value==="ox"?ox.value:answer.value.trim(),
+          choices.value.trim().split("\n"),explanation.value);
+      }
+      let collect=makeFields("single-fields","new-"),adding=null,managing=null;
+      function parseLine(line){
+        const cells=line.split("|").map(s=>s.trim());
+        let type="short";
+        if(cells[0]==="객관식"){type="choice";cells.shift()}
+        else if(cells[0].toUpperCase()==="OX"&&cells.length>=3){type="ox";cells.shift()}
+        else if(["단답","단답형"].includes(cells[0])&&cells.length>=3)cells.shift();
+        const title=cells.shift(),answer=(cells.shift()||"").split(";").join("\n");
+        let explanation="";
+        if(type==="choice"){
+          if(cells.at(-1)?.startsWith("해설="))explanation=cells.pop().slice(3);
+        }else{
+          if(cells.length>1)throw Error("칸이 너무 많아요. 문제, 정답, 해설만 구분하세요.");
+          explanation=cells[0]||"";
+        }
+        return question(type,title,answer,cells,explanation);
+      }
+      function preview(){
+        const area=$("lines"),out=$("preview"),list=make("ol"),questions=[],issues=[];
+        out.replaceChildren();
+        const rows=area.value.split("\n");
+        let offset=0;
+        for(const [i,line] of rows.entries()){
+          const start=offset;offset+=line.length+1;
+          if(!line.trim())continue;
+          try{
+            const q=parseLine(line);questions.push(q);
+            if(questions.length<=30){
+              const li=make("li",types[q.type]+" · "+q.title+" → "+keys(q).map(v=>answerText(q,v)).join(" 또는 "));
+              li.value=i+1;list.append(li);
+            }
+          }catch(err){
+            const li=make("li",err.message,"problem");li.value=i+1;
+            li.append(button((i+1)+"줄 수정",()=>{area.focus();area.setSelectionRange(start,start+line.length)}));
+            issues.push(li);
+          }
+        }
+        if(questions.length||issues.length){
+          list.prepend(...issues.slice(0,30));
+          out.append(make("strong","미리보기 · "+questions.length+"개 정상"+(issues.length?" · "+issues.length+"개 수정 필요":"")+
+             (questions.length>30||issues.length>30?" (각각 처음 30개 표시)":"")),list);
+        }
+        return {questions,issues};
+      }
+      function refreshEntry(){
         const mode=$("mode").value;
         $("range-fields").hidden=$("first").disabled=$("size").disabled=mode!=="range";
         $("lines-field").hidden=$("lines").disabled=mode!=="lines";
+        $("single-fields").hidden=$("single-fields").disabled=mode!=="single";
+        $("bank-error").textContent="";
+        $("kind-hint").textContent=(mode==="range"||mode==="notes")?
+          "정답이 없는 자료입니다. 직접 확인하거나 등록 후 ‘문항 관리’에서 정답을 넣으세요.":
+          $("kind").value==="실전"?"실전은 문항당 90초를 합산해 제한 시간을 정하고 마지막에 한꺼번에 채점해요.":
+          "답을 제출하면 바로 채점해요. 단답은 앞뒤 공백을 제외한 글자, 대소문자와 단위가 일치해야 해요.";
+      }
+      function clearEntry(){
+        adding=null;$("kind").disabled=$("group").disabled=false;
+        $("group").value="";$("lines").value="";$("preview").replaceChildren();
+        $("cancel-add").hidden=true;$("add-set").textContent="문항 등록";
+        collect=makeFields("single-fields","new-");refreshEntry();
+      }
+      $("kind").onchange=$("mode").onchange=refreshEntry;
+      $("lines").oninput=()=>{preview();$("bank-error").textContent=""};
+      $("sample-lines").onclick=()=>{
+        if($("lines").value.trim()&&!confirm("현재 입력한 내용을 예시로 바꿀까요?"))return;
+        $("lines").value="12 × 4는? | 48 | 12를 네 번 더하면 48입니다.\nOX | 0은 짝수다. | O | 0은 2의 배수입니다.\n객관식 | 2, 4, 9의 중앙값은? | 2 | 2 | 4 | 9 | 해설=크기순으로 놓았을 때 가운데 값입니다.\n1시간은 몇 분인가요? | 60;60분";
+        preview();$("bank-error").textContent="";
       };
+      $("line-format").onclick=()=>{
+        $("format-help").hidden=!$("format-help").hidden;
+        $("line-format").textContent=$("format-help").hidden?"입력 규칙 보기":"입력 규칙 접기";
+      };
+      $("cancel-add").onclick=clearEntry;
       $("bank-form").onsubmit=e=>{
-        e.preventDefault();
+        e.preventDefault();if(lockPlan())return;
+        const error=text=>{$("bank-error").textContent=text};
         const name=$("group").value.trim(),kind=$("kind").value,mode=$("mode").value;
-        if(!name || state.groups.some(g=>g.name===name&&g.kind===kind))return message("비어 있거나 중복된 묶음 이름입니다.");
+        if(!name)return error("교재나 세트 이름을 적으세요.");
+        const existing=state.groups.find(g=>g.name===name&&g.kind===kind);
         let questions=[];
         if(mode==="range"){
           const from=$("first").valueAsNumber;
-          questions=Array.from({length:$("size").valueAsNumber},(_,i)=>({title:(from+i)+"번",answer:""}));
-        } else if(mode==="lines"){
-          questions=lines($("lines").value).map(line=>{
-            const [title,...rest]=line.split("|");return {title:title.trim(),answer:rest.join("|").trim()};
-          });
-        } else questions=book.notes.map(q=>({title:q.title,answer:[q.core,...q.steps].join("\n")}));
-        if(!questions.length||questions.some(q=>!q.title))return message("등록할 문항이 없습니다. 제목을 확인하세요.");
+          questions=Array.from({length:$("size").valueAsNumber},(_,i)=>question("manual",(from+i)+"번",""));
+        }else if(mode==="lines"){
+          const result=preview();
+          if(result.issues.length)return error("잘못된 줄을 수정한 뒤 다시 등록하세요. 아직 저장된 문항은 없습니다.");
+          questions=result.questions;
+        }else if(mode==="single"){
+          try{questions=[collect()]}catch(err){return error(err.message)}
+        }else questions=book.notes.map(q=>question("manual",q.title,"",[],[q.core,...q.steps].join("\n")));
+        if(!questions.length)return error("등록할 문항이 없습니다. 내용을 확인하세요.");
         if(items.size+questions.length>10000 || (items.size+questions.length)*$("rounds").valueAsNumber>100000)
-          return message("문항 1만 개, 회독을 포함한 전체 분량 10만 회까지 등록할 수 있어요.");
+          return error("문항 1만 개, 회독을 포함한 전체 분량 10만 회까지 등록할 수 있어요.");
+        if(existing&&existing!==adding&&!confirm("같은 이름의 묶음이 있습니다. 기존 문항 뒤에 "+questions.length+"개를 추가할까요?"))return;
         if(!applyConfig())return;
         let id=Math.max(0,...items.keys());
+        if(id+questions.length>1e9)return error("문항 번호 한도를 넘었습니다.");
         for(const q of questions)q.id=++id;
-        state.groups.push({name,kind,questions});
-        $("group").value="";$("lines").value="";$("bank").open=$("settings").open=false;
+        const group=existing||{name,kind,questions:[]};
+        group.questions.push(...questions);
+        if(!existing)state.groups.push(group);
+        clearEntry();$("bank").open=$("settings").open=false;
         replan(questions.length+"개를 추가하고 계획을 적용했습니다.");
+        const links=make("div",undefined,"actions");
+        if(questions.some(auto))links.append(action("묶음 바로 풀기",()=>startGroup(group)));
+        links.append(button("이어서 등록",()=>addTo(group)),button("문항 관리",()=>manage(group)));
+        $("plan-feedback").append(links);
+        $("plan-feedback").scrollIntoView({block:"nearest"});
+      };
+      function addTo(g){
+        if(lockPlan())return;
+        adding=g;$("group").value=g.name;$("kind").value=g.kind;
+        $("group").disabled=$("kind").disabled=true;
+        $("cancel-add").hidden=false;$("add-set").textContent="이 묶음에 추가";
+        $("bank").open=true;refreshEntry();$("mode").focus();
+      }
+      function renderGroups(){
+        const groups=$("groups");groups.replaceChildren();
+        let legacy=0;
+        for(const g of state.groups){
+          const row=make("div",undefined,"planner-top"),bar=make("div",undefined,"actions");
+          const count=g.questions.filter(auto).length,old=g.questions.filter(q=>q.type==="legacy").length;
+          legacy+=old;
+          row.append(make("span",g.name+" · "+g.kind+" "+g.questions.length+"개 · 자동 채점 "+count+"개"+(old?" · 정답 확인 필요 "+old+"개":"")));
+          if(count)bar.append(button("묶음 바로 풀기",()=>startGroup(g)));
+          bar.append(button("문항 관리",()=>manage(g)),button("추가",()=>addTo(g)),button("묶음 삭제",()=>{
+            if(lockPlan()||!confirm("이 묶음과 해당 풀이 기록을 삭제할까요?"))return;
+            const ids=new Set(g.questions.map(q=>q.id));
+            state.groups=state.groups.filter(item=>item!==g);
+            state.log=state.log.filter(a=>!ids.has(itemId(a.token)));
+            for(const k in state.drafts)if(ids.has(k.startsWith("r:")?+k.slice(2):itemId(k)))delete state.drafts[k];
+            if(adding===g)clearEntry();
+            replan("묶음을 삭제했습니다.");
+          }));
+          row.append(bar);groups.append(row);
+        }
+        if(legacy)$("bank-count").textContent+=" · 이전 문항 "+legacy+"개 정답 확인 필요";
+      }
+      function manage(g){
+        if(lockPlan())return;
+        managing=g;$("find-q").value="";
+        $("manage-title").textContent="문항 관리 · "+g.name;
+        displayItems();reveal($("manage"));
+      }
+      $("find-q").oninput=displayItems;
+      function displayItems(){
+        const g=managing, list=$("q-list"), legacy=$("legacy");
+        const old=g.questions.filter(q=>q.type==="legacy");
+        list.replaceChildren();legacy.replaceChildren();
+        if(old.length){
+          legacy.append(make("strong","이전 문항 "+old.length+"개를 확인하세요."),
+            make("p","이전 파일에서는 정답과 해설을 한 칸에 보관했습니다. 아래 내용을 먼저 확인하세요. 두 종류가 섞여 있으면 문항별로 수정한 뒤 남은 자료에 적용하세요."));
+          const sample=make("ol");
+          for(const q of old)sample.append(make("li",q.title+" → "+q.answer));
+          const bar=make("div",undefined,"actions");
+          function convert(asAnswers){
+            if(asAnswers&&old.some(q=>!q.answer.trim()||q.answer.trim().includes("\n"))){
+              alert("여러 줄이거나 빈 내용은 문항별로 수정해 주세요. 나머지는 한 번에 바꿀 수 있습니다.");return;
+            }
+            if(!confirm(old.length+"개를 "+(asAnswers?"단답형 정답으로 사용":"해설로 유지")+"할까요?"))return;
+            for(const q of old){
+              if(asAnswers){q.type="short";q.answer=q.answer.trim()}
+              else {q.type="manual";q.explanation=q.answer;q.answer=""}
+            }
+            if(save()){paint();displayItems()}
+          }
+          bar.append(action("남은 자료를 단답형으로",()=>convert(true)),button("해설로 유지",()=>convert(false)));
+          legacy.append(sample,bar);
+        }
+        const find=$("find-q").value.toLowerCase().trim();
+        const data=g.questions.map((q,i)=>({q,n:i+1})).filter(({q,n})=>q.title.toLowerCase().includes(find)||String(n)===find);
+        let pos=0;
+        const more=button("문항 더 보기",append);
+        function append(){
+          more.remove();
+          for(const {q,n} of data.slice(pos,pos+30)){
+            const row=make("div",undefined,"q-row"),head=make("div",undefined,"planner-top"),text=make("div");
+            text.append(make("p",n+" · "+types[q.type],"small"),make("p",q.title));
+            if(auto(q))text.append(make("p","정답 · "+keys(q).map(k=>answerText(q,k)).join(" 또는 "),"finished"));
+            head.append(text,button("수정",()=>editItem(q.id)));row.append(head);list.append(row);
+          }
+          pos+=30;if(pos<data.length)list.append(more);
+        }
+        if(!data.length)list.append(make("p","해당 문항이 없습니다."));
+        append();
+      }
+      function editItem(id){
+        if(lockPlan())return;
+        const q=state.groups.flatMap(g=>g.questions).find(q=>q.id===id);
+        const read=makeFields("edit-fields","edit-",q.type==="manual"&&!$("manage").open?{...q,type:"short"}:q);
+        $("edit-error").textContent="";
+        $("edit-q").onsubmit=e=>{
+          e.preventDefault();
+          let updated;
+          try{updated=read()}catch(err){$("edit-error").textContent=err.message;return}
+          for(const a of state.log)if(itemId(a.token)===id&&!a.original)a.original={...q};
+          for(const k in state.drafts)if(k==="r:"+id||itemId(k)===id)delete state.drafts[k];
+          Object.assign(q,updated);
+          if(!save())return;
+          $("item-editor").close();paint();message("문항을 수정했습니다.");
+          if($("manage").open)displayItems();
+        };
+        reveal($("item-editor"));
+      }
+      // Practice checks one answer at a time. Timed papers commit all answers in one write.
+      const paper=$("paper"),room=$("quiz");
+      let ticker=null;
+      function openRoom(title,clock=false){
+        $("quiz-title").textContent=title;
+        $("timer").hidden=!clock;
+        $("leave-quiz").textContent=clock?"나가기":"닫기";
+        paper.replaceChildren();
+        if(!room.open)room.showModal();
+        room.scrollTop=0;
+      }
+      $("leave-quiz").onclick=()=>room.close();
+      room.addEventListener("close",()=>{paper.replaceChildren();resumeBanner()});
+      function focusQuestion(title){
+        title.tabIndex=-1;title.focus({preventScroll:true});room.scrollTop=0;
+      }
+      function startGroup(g){
+        if(lockPlan())return;
+        const set=new Set(g.questions.filter(auto).map(q=>q.id));
+        const available=[...rows.values()].flat().filter(t=>!t.review&&set.has(t.q.id)&&ready(t));
+        if(!available.length){
+          message("이 묶음에서 풀 수 있는 자동 채점 문항이 없습니다. 완료 기록과 배정 일정을 확인하세요.");
+          return;
+        }
+        const round=Math.min(...available.map(t=>t.round));
+        const tasks=available.filter(t=>t.round===round).sort((a,b)=>a.q.id-b.q.id);
+        if(g.kind==="실전")offerExam(tasks.slice(0,100));
+        else practice(tasks,tasks.find(t=>state.drafts[draftKey(t)])||tasks[0]);
+      }
+      function promptForm(q,value,onChange){
+        const form=make("form");form.autocomplete="off";
+        let field;
+        if(q.type==="short"){
+          const label=make("label","내 답");
+          field=make("input");field.type="text";field.id="my-answer";field.value=value;
+          field.placeholder="답을 입력하세요";field.spellcheck=false;field.autocapitalize="off";
+          field.oninput=()=>onChange(field.value);
+          label.append(field);form.append(label);
+        }else{
+          const wrap=make("fieldset",undefined,"options"+(q.type==="ox"?" ox":""));
+          wrap.setAttribute("aria-label","보기 선택");
+          options(q).forEach((text,i)=>{
+            const label=make("label",undefined,"option"),input=make("input");
+            input.type="radio";input.name="pick";input.value=q.type==="ox"?text:String(i+1);
+            input.checked=value===input.value;input.onchange=()=>onChange(input.value);
+            label.append(input,make("span",(q.type==="choice"?i+1+". ":"")+text));wrap.append(label);
+          });
+          form.append(wrap);
+        }
+        const error=make("p",undefined,"problem");error.setAttribute("role","alert");form.append(error);
+        const bar=make("div",undefined,"actions");
+        form.append(bar);paper.append(form);
+        return {form,bar,error};
+      }
+      function practice(tasks,first){
+        if(lockPlan())return;
+        // The task list is fixed for a run. Rebuild due dates after each submission.
+        const queue=[first,...tasks.filter(t=>t!==first)];
+        const total=queue.length;
+        let solved=0,correct=0,skipped=0;
+        function next(){
+          let t;
+          while(queue.length){
+            const old=queue.shift();
+            const task=old.review?pending.find(x=>x.q.id===old.q.id):old;
+            if(task&&ready(task)){t=task;break}
+          }
+          if(!t){
+            room.close();
+            $("result").textContent=solved+"회 풀이 · 정답 "+correct+"회 · 오답 "+(solved-correct)+"회"+(skipped?" · 건너뛴 "+skipped+"개는 미완료로 남겼어요.":"");
+            return;
+          }
+          const q=t.q,k=draftKey(t);
+          openRoom(t.review?"오답 복습":q.kind+" · "+t.round+"회독");
+          const top=make("div",undefined,"planner-top");
+          top.append(make("span",q.name+" · "+types[q.type],"category"),make("b",(total-queue.length)+" / "+total));
+          const progress=make("progress");progress.value=total-queue.length;progress.max=total;
+          progress.setAttribute("aria-label","현재 문제 순서");
+          paper.append(top,progress);
+          if(t.date>today())paper.append(make("p",t.date+" 분량을 미리 풉니다. 채점하면 해당 회독에 반영돼요.","small"));
+          const title=make("h3",q.title,"question");paper.append(title);
+          if(memoryOnly)storageLabel();
+          const {form,bar,error}=promptForm(q,state.drafts[k]||"",value=>{
+            if(!form.isConnected||!room.open)return;
+            delete state.drafts[k];
+            if(value)state.drafts[k]=value;
+            error.textContent="";save();
+          });
+          const submit=make("button","채점하기","strong");submit.type="submit";
+          bar.append(submit,button("건너뛰기",()=>{if(form.isConnected){skipped++;next()}}));
+          form.onsubmit=e=>{
+            e.preventDefault();
+            if(!form.isConnected||!room.open||!ready(t)||state.session)return;
+            const value=(state.drafts[k]||"").trim();
+            if(!value){error.textContent="답을 입력하거나 보기를 고르세요. 나중에 풀려면 건너뛰세요.";return}
+            submit.disabled=true;
+            const a=record(t,match(q,value),{response:value});
+            if(!commitGrades())return;
+            solved++;if(a.correct)correct++;
+            const result=verdict(a,q,true);
+            result.setAttribute("role","status");form.replaceWith(result);
+            const controls=make("div",undefined,"actions");
+            controls.append(action(queue.length?"다음 문제":"풀이 마치기",next));
+            if(!a.correct){
+              const retry=pending.find(x=>x.q.id===q.id);
+              if(retry&&ready(retry))controls.append(button("지금 다시 풀기",()=>{queue.unshift(retry);next()}));
+            }
+            controls.append(button("채점 취소",()=>{
+              if(state.log.at(-1)!==a)return;
+              undoLast();
+              if(state.log.at(-1)!==a){solved--;if(a.correct)correct--;queue.unshift(t);next()}
+            }));
+            paper.append(controls);
+            result.tabIndex=-1;result.focus({preventScroll:true});
+            controls.scrollIntoView({block:"nearest"});
+          };
+          focusQuestion(title);
+        }
+        next();
+      }
+      function duration(value){
+        const seconds=Math.max(0,Math.ceil(value/1000));
+        return Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
+      }
+      function offerExam(tasks){
+        if(lockPlan()||!tasks.length)return;
+        openRoom("실전 준비");
+        const count=tasks.length;
+        paper.append(make("h3",tasks[0].q.name),make("p",count+"문항 · 제한 시간 "+count*1.5+"분","score"),
+          make("p","한 문제에 90초씩 합산합니다. 제출 전에는 답을 바꿀 수 있고, 시간이 끝나면 미응답도 오답으로 채점합니다."),
+          make("p","창을 닫아도 시간은 흐릅니다. 돌아오면 이어서 풀거나 결과를 확인할 수 있어요.","small"));
+        if(tasks.some(t=>t.date>today()))paper.append(make("p","미리 푼 문제도 예정된 회독에 포함됩니다.","small"));
+        const bar=make("div",undefined,"actions");
+        bar.append(action("시험 시작",()=>{
+          if(!bar.isConnected||state.session||!tasks.every(ready))return;
+          const start=Date.now();
+          state.session={start,deadline:start+count*90000,tokens:tasks.map(t=>t.token),answers:Array(count).fill(""),pos:0};
+          if(!save())return;
+          paint();resumeExam();
+        }),button("돌아가기",()=>room.close()));
+        paper.append(bar);
+      }
+      function resumeBanner(){
+        const box=$("resume"),r=state.session;
+        box.hidden=!r;box.replaceChildren();
+        if(!r){
+          clearInterval(ticker);ticker=null;
+          const draft=Object.keys(state.drafts).reverse().map(k=>k.startsWith("r:")?
+            pending.find(t=>t.q.id===+k.slice(2)):rows.get(state.slots[k])?.find(t=>!t.review&&t.token===k))
+            .find(t=>t&&ready(t)&&auto(t.q)&&!timed(t));
+          if(draft){
+            const line=make("div",undefined,"planner-top");
+            line.append(make("p",draft.q.name+" · 제출하지 않은 답이 있어요."),action("이어서 풀기",()=>{
+              practice([draft],draft);
+            }));
+            box.hidden=false;box.append(line);
+          }
+          return;
+        }
+        const line=make("div",undefined,"planner-top"),remaining=make("b");
+        remaining.id="remaining";
+        line.append(make("p",items.get(itemId(r.tokens[0])).name+" · 실전 진행 중"),remaining,action("실전 이어 풀기",resumeExam),
+          button("실전 취소",()=>{
+            if(!confirm("진행 중인 실전의 답을 모두 지우고 채점 없이 취소할까요?"))return;
+            if(expire()||state.session!==r)return;
+            state.session=null;
+            if(save()){paint();message("실전을 취소했습니다. 다시 시작할 수 있습니다.")}
+          }));
+        box.append(line);
+        updateClock();
+        if(ticker===null)ticker=setInterval(()=>{if(!expire())updateClock()},500);
+      }
+      function updateClock(){
+        const r=state.session;
+        if(!r)return;
+        const ms=r.deadline-Date.now(),label=duration(ms);
+        if($("remaining"))$("remaining").textContent="남은 시간 "+label;
+        $("timer").textContent=label;$("timer").classList.toggle("urgent",ms<=60000);
+      }
+      function expire(){
+        const r=state.session;
+        if(!r||Date.now()<r.deadline)return false;
+        finishExam(r,true);return true;
+      }
+      function resumeExam(){
+        const r=state.session;
+        if(!r||expire())return;
+        openRoom("실전",true);updateClock();
+        const pos=r.pos,q=items.get(itemId(r.tokens[pos]));
+        const line=make("div",undefined,"planner-top"),count=make("span",undefined,"small");
+        line.append(make("b",q.name+" · "+(pos+1)+" / "+r.tokens.length),count);
+        const title=make("h3",q.title,"question");paper.append(line,title);
+        if(memoryOnly)storageLabel();
+        const sheet=make("div",undefined,"sheet");
+        sheet.setAttribute("aria-label","문항 이동");
+        const remaining=()=>r.answers.filter(a=>!a.trim()).length;
+        function update(){
+          count.textContent="미응답 "+remaining()+"개";
+          const b=sheet.children[pos];
+          if(b)setCell(b,pos);
+        }
+        function move(i){
+          if(r!==state.session||expire())return;
+          r.pos=i;if(save())resumeExam();
+        }
+        const {form,bar}=promptForm(q,r.answers[pos],value=>{
+          if(!form.isConnected||r!==state.session||expire())return;
+          r.answers[pos]=value;if(save())update();
+        });
+        form.onsubmit=e=>{e.preventDefault();if(pos+1<r.tokens.length)move(pos+1)};
+        const prev=button("이전",()=>move(pos-1)),next=button("다음",()=>move(pos+1));
+        prev.disabled=pos===0;next.disabled=pos===r.tokens.length-1;
+        bar.append(prev,next,button("답 지우기",()=>{
+          if(r!==state.session||expire())return;
+          r.answers[pos]="";move(pos);
+        }),action("최종 제출",()=>{
+          if(expire()||state.session!==r)return;
+          if(confirm("미응답 "+remaining()+"개를 오답으로 포함해 "+r.tokens.length+"문항을 제출할까요?"))finishExam(r,Date.now()>=r.deadline);
+        }));
+        function setCell(b,i){
+          const picked=!!r.answers[i].trim();
+          b.classList.toggle("picked",picked);
+          b.setAttribute("aria-label",(i+1)+"번 "+(picked?"답변 완료":"미응답"));
+          b.textContent=(i+1)+(picked?" ✓":"");
+          if(i===pos)b.setAttribute("aria-current","step");
+        }
+        r.tokens.forEach((_,i)=>{
+          const b=button("",()=>move(i));setCell(b,i);sheet.append(b);
+        });
+        paper.append(make("p","번호를 눌러 이동하세요. ✓는 답을 입력한 문제입니다.","small"),sheet);
+        update();focusQuestion(title);
+      }
+      function finishExam(r,expired){
+        if(!r||state.session!==r||syncStorage())return;
+        const when=today(expired?r.deadline:Date.now());
+        const batch=Math.max(r.start,(state.log.findLast(a=>a.batch)?.batch||0)+1);
+        state.session=null;
+        const entries=r.tokens.map((token,i)=>{
+          const q=items.get(itemId(token)),response=r.answers[i].trim();
+          return record({token,date:state.slots[token],review:false,q},match(q,response),{when,batch,response});
+        });
+        if(!commitGrades())return;
+        room.close();
+        showReport(entries,expired?"시간 종료 · 실전 결과":"실전 결과");
+      }
+      $("go-bank").onclick=()=>{
+        if(lockPlan())return;
+        $("bank").open=true;
+        $("bank").scrollIntoView({block:"start"});
+        $("bank").querySelector("summary").focus({preventScroll:true});
       };
       $("today").onclick=()=>openDay(today());
       $("next-study").onclick=()=>{
@@ -1128,13 +1977,9 @@
         date.setUTCMonth(date.getUTCMonth()+offset);
         openDay(date.toISOString().slice(0,10));
       };
-      $("undo").onclick=()=>{
-        const a=state.log.at(-1);
-        if(!a || !confirm("마지막 채점을 취소할까요?"))return;
-        state.log.pop();save();build();openDay(a.date);
-        $("result").textContent="채점을 취소했습니다.";
-      };
+      $("undo").onclick=undoLast;
       $("backup").onclick=()=>{
+        syncStorage();expire();
         const url=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:"application/json"}));
         const a=make("a");a.href=url;a.download="study-private-"+today()+".json";a.click();
         setTimeout(()=>URL.revokeObjectURL(url),60000);
@@ -1144,14 +1989,22 @@
         const file=e.target.files[0];if(!file)return;
         e.target.value="";
         let p;
-        try {p=JSON.parse(await file.text());validate(p)}
+        try {p=readState(await file.text())}
         catch {return message("읽을 수 없는 백업입니다. 기존 기록은 유지됩니다.")}
+        if(lockPlan())return;
         if(!confirm("현재 계획과 기록을 백업의 "+p.groups.length+"개 묶음으로 교체할까요?"))return;
-        state=p;current=today();view="day";fill();paint();save();$("result").textContent="";
+        state=p;current=today();view="day";clearEntry();fill();paint();save();expire();$("result").textContent="";
         message("개인 백업을 불러왔습니다.");
       };
       function showPlanner(open) {
         $("planner").hidden=!open;
+        $("book-title").textContent=open?"내 문제 풀기":book.title;
+        document.title=open?"시험 계획표 · 내 문제 풀기":book.title;
+        if($("guide-link")){
+          $("guide-link").href=open?"../guide/index.html#quiz":"../guide/index.html#start";
+          $("guide-link").textContent=open?"문항 입력과 자동 채점 사용법 ↗":"내 과목으로 바꾸는 방법 ↗";
+        }
+        status.textContent=open?"개인 문항과 풀이 기록은 아래 ‘개인 기록 백업’으로 저장하세요. 공개 노트에는 포함되지 않습니다.":"노트를 수정하면 창을 닫기 전에 HTML로 저장하세요.";
         $("add").hidden=$("rename").hidden=open;
         $("save").textContent=open?"공개 노트만 저장":"HTML로 저장";
         $("notes-tab").setAttribute("aria-pressed",String(!open));
@@ -1162,12 +2015,14 @@
       $("study-tabs").hidden=false;
       $("notes-tab").onclick=()=>{location.hash="study";showPlanner(false)};
       $("plan-tab").onclick=()=>{location.hash="plan";showPlanner(true)};
-      fill();index();
+      fill();index();refreshEntry();expire();
       if(location.hash==="#plan")showPlanner(true);
       window.addEventListener("hashchange",()=>showPlanner(location.hash==="#plan"));
       document.addEventListener("visibilitychange",()=>{
-        if(!document.hidden&&!$("planner").hidden)paint();
+        if(!document.hidden){syncStorage();if(!expire()&&!$("planner").hidden)paint();}
       });
+      window.addEventListener("storage",e=>{if(e.key===key||e.key===null)syncStorage()});
+      window.addEventListener("pageshow",()=>{syncStorage();expire()});
     }
   </script>
 </body>
