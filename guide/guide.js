@@ -197,3 +197,47 @@ window.addEventListener("afterprint", () => {
   folded = [];
   omitted = [];
 });
+
+const quantities = ["#days", "#past", "#practice-count"].map(one);
+function distribute() {
+  const list = one("#allocations");
+  list.replaceChildren();
+  if (quantities.some(field => !field.validity.valid)) {
+    one("#ratio").textContent = "공부일은 1~366일, 횟수는 각각 0~100,000 사이의 정수로 입력하세요.";
+    return;
+  }
+  const [days, past, practice] = quantities.map(field => field.valueAsNumber);
+  const total = past + practice;
+  if (!total) {
+    one("#ratio").textContent = "남은 문항이 없습니다.";
+    return;
+  }
+  const share = Math.round(1000 * past / total);
+  one("#ratio").textContent = "총 " + total + "회 · 기출 " + share / 10 + "% · 연습 " + (1000-share) / 10 + "%";
+  let assigned = 0;
+  let pastDone = 0;
+  for (let i = 1; i <= days; i++) {
+    const target = Math.ceil(total * i / days);
+    const cumulative = Math.round(target * past / total);
+    const amount = target - assigned;
+    const n = cumulative - pastDone;
+    const row = list.insertRow();
+    for (const value of [i + "일차", n, amount - n, amount]) row.insertCell().textContent = value;
+    assigned = target;
+    pastDone = cumulative;
+  }
+}
+for (const field of quantities) field.addEventListener("input", distribute);
+distribute();
+one("#date-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const span = (one("#exam-day").valueAsNumber - one("#begin-day").valueAsNumber) / 86400000;
+  const count = span - one("#rest-days").valueAsNumber - one("#mock-days").valueAsNumber;
+  if (!(count >= 1 && count <= 366)) {
+    one("#date-result").textContent = "남은 공부일이 1~366일이어야 합니다. 기존 값은 유지됩니다.";
+    return;
+  }
+  one("#days").value = count;
+  one("#date-result").textContent = span + "일 중 일반 공부일 " + count + "일을 반영했습니다.";
+  distribute();
+});

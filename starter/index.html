@@ -109,13 +109,56 @@
       .flow { display: grid; gap: 1.55rem; text-align: center; }
       .flow li + li::before { content: "↓"; top: -1.75rem; transform: none; left: calc(50% - .5rem); }
     }
+
+    :root { --ink:#162744; --brand:#2658d5; --line:#d9e3f1; --soft:#f6f9ff; font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif; letter-spacing:-.015em; }
+    .wrap {width:min(59rem,calc(100% - 3rem))}
+    header {color:var(--ink);background:#edf4ff;position:relative;isolation:isolate;border-bottom:1px solid #d3e2fa;padding-block:2.35rem}
+    header:before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#d7e6fc 1px,transparent 1px),linear-gradient(90deg,#d7e6fc 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(100deg,transparent 22%,black)}
+    .notebook {display:flex;align-items:center;gap:.7rem;flex:1 1 15rem;min-width:0}
+    .notebook svg {color:var(--brand);flex:none;width:2.15rem;height:2.15rem}
+    h1 {font-size:clamp(1.7rem,3.15vw,2.14rem);font-weight:780}
+    button,input,textarea,select{border-color:#bdcde4;border-radius:.6rem}
+    header button {background:white;border-color:#bccfea}
+    header button:hover{background:#f8fbff;border-color:#7297e1}
+    #save,#save:hover {color:white;background:var(--brand);border-color:var(--brand)}
+    #save:hover{background:#1944ab}
+    #save-message{color:#415675;margin-top:.8rem}
+    #guide-link{display:inline-block;color:var(--brand);font-weight:650;margin-top:.4rem}
+    .filters{margin-top:1.7rem;gap:1rem}
+    .filters input,.filters select{height:46px;padding-block:0}
+    .status{margin:.36rem 0}
+    .note{border-radius:1rem;box-shadow:0 4px 14px #163b7a08}
+    .category{font-size:.83rem;border-radius:.38rem;padding:.14rem .6rem;background:#e2f5f0}
+    .controls button{border:0;background:#f1f5fc;color:#365173}
+    .controls button:hover{background:#e4ecfb}
+    .controls button:last-child:hover{color:#9f3f29;background:#fff0eb}
+    .note h2{margin-top:.8rem;font-weight:750}
+    .core{color:#344663}
+    .track,.fill{border-radius:.35rem}
+    .fill{background:#779ff1}.bar-row:last-child .fill{background:var(--brand)}
+    figure{background:#f3f7ff;border-radius:.78rem}
+    .flow li{background:white;color:#17459e;border-color:#c7d9ff}
+    dialog{border-radius:1rem;box-shadow:0 20px 60px #17284838}
+    dialog form{padding:1.45rem}
+    @media(max-width:620px){
+      header{padding-block:1.5rem}.wrap{width:calc(100% - 2rem)}
+      .notebook{flex:auto;max-width:100%}.notebook svg{width:1.85rem;height:1.85rem}
+      .actions{gap:.4rem}.actions button{font-size:.87rem;padding-inline:.55rem;min-height:42px}
+      .filters{grid-template-columns:minmax(0,1fr);gap:.6rem;margin-top:1rem}
+      .note{padding:1.05rem}.note h2{font-size:1.18rem}.core{font-size:1rem}
+      dialog form{padding:1rem}
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap">
       <div class="title-line">
-        <h1 id="book-title">나의 통계 노트</h1>
+        <div class="notebook"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36">
+      <rect x="1" y="1" width="34" height="34" rx="10" fill="currentColor"/>
+      <path d="M7 19h5v-8h6v14h6v-8h5" stroke="white" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <circle cx="28.5" cy="10" r="2.25" fill="#ffdd69"/>
+    </svg><h1 id="book-title">나의 통계 노트</h1></div>
         <div class="actions" id="editor">
           <button id="rename" type="button">제목 변경</button>
           <button id="add" type="button">해설 추가</button>

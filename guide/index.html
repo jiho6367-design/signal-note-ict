@@ -7,8 +7,8 @@
   <meta name="description" content="통계와 영어 예제로 나만의 학습 사이트를 만드는 법. 브라우저에서 편집할 수 있는 HTML 시작 파일, 과목별 프롬프트, Codex 프로젝트 지침과 스킬을 받아 보세요.">
   <title>내 과목으로 신호노트 만들기 · 제작 가이드</title>
   <link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="guide.css?v=2">
-  <script src="guide.js?v=2" defer></script>
+  <link rel="stylesheet" href="guide.css?v=3">
+  <script src="guide.js?v=3" defer></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -122,6 +122,7 @@
     <div class="wrap section-links">
       <a href="#start" aria-current="location"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>시작하기</a>
       <a href="#process"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>제작 과정</a>
+      <a href="#practice"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>영상·계획</a>
       <a href="#prompts"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>프롬프트</a>
       <a href="#skills"><svg class="icon" aria-hidden="true"><use href="#i-skill"/></svg>지침과 스킬</a>
       <a href="#publish"><svg class="icon" aria-hidden="true"><use href="#i-world"/></svg>공개하기</a>
@@ -225,6 +226,79 @@
           <p>직접 만든 연습문제 한 개로 시작하세요. 답을 고르고 필요하면 힌트를 본 뒤 제출합니다. 핵심 풀이와 도식을 펼쳐 읽고, 다시 풀 때 이전 답이 미리 보이지 않는지 확인합니다.</p>
           <p>문제와 학습 기록은 개인용 파일에 보관하세요. 공개용은 빈 노트에 공유할 해설과 출처만 옮겨 담습니다. <a href="#prompts" data-jump-prompt="prompt-extend">기능 추가 프롬프트 보기</a></p>
         </details>
+      </section>
+      <section id="practice" aria-labelledby="practice-title" tabindex="-1">
+        <div class="section-title">
+          <h2 id="practice-title">PDF 강의 영상과 시험 계획</h2>
+          <p>개인 학습판에서 쓴 제작 절차를 예제와 계산기로 따라 해 보세요.</p>
+        </div>
+        <div class="lesson-layout">
+          <div>
+            <h3>PDF 한 쪽을 강의 영상으로</h3>
+            <ol class="steps">
+              <li><h4>가르칠 한 가지를 정합니다</h4><p>사용할 수 있는 PDF 한 쪽을 이미지로 내보냅니다. 쪽 번호와 크기를 기록하고, 제목·본문·표에서 설명할 구절의 위치를 표시하세요. 원문과 직접 덧붙일 설명을 구분합니다.</p></li>
+              <li><h4>대본을 쓰고 목소리를 녹음합니다</h4><p>핵심 한 줄, 이유, 예시 순으로 설명하세요. 직접 녹음한 음성을 영상 편집기의 시간축에 놓고 문장 중간이라도 대상이 바뀌는 순간마다 구간을 나눕니다.</p></li>
+              <li><h4>말하는 구절 위에 표시를 맞춥니다</h4><p>쪽 이미지를 배경으로 깔고 구간마다 밑줄이나 화살표를 올립니다. 이전 강조는 거두고 판서는 남기세요. 두 대상을 비교할 때만 함께 짚습니다. 표는 행과 열, 식은 분자와 분모를 구별하세요.</p></li>
+              <li><h4>문제와 풀이를 분리합니다</h4><p>보기를 읽을 때만 해당 보기를 짚고, 생각할 시간에는 힌트를 숨깁니다. 이어서 풀이 줄과 도식을 한 단계씩 공개하세요.</p></li>
+              <li><h4>짧은 MP4부터 확인합니다</h4><p>개인판은 초당 30프레임, H.264 영상과 AAC 음성으로 저장했습니다. 구간 전후와 중간 화면을 확인하고 소리와 함께 끝까지 재생하세요. 녹음을 바꾸면 강조 시점도 다시 맞춥니다.</p></li>
+            </ol>
+          </div>
+          <div class="source-map">
+            <h3>표시를 바꾸는 예시</h3>
+            <p>직접 만든 독서 기록에 맞춘 예시 시간표입니다. 실제 작업에서는 녹음을 듣고 시점을 정하세요.</p>
+            <dl class="files">
+              <div><dt>0~3초</dt><dd>“닷새 동안 40분을 읽었어요.” 합계 40분을 짚습니다.</dd></div>
+              <div><dt>3~6초</dt><dd>“하루 평균을 구하려면 5일로 나눠요.” 합계 표시를 지우고 5일에 밑줄을 긋습니다.</dd></div>
+              <div><dt>6~9초</dt><dd>“하루에 평균 8분이에요.” 판서 40 ÷ 5 = 8을 남기고 결과만 강조합니다.</dd></div>
+            </dl>
+            <p class="credit">반복 제작할 때는 쪽 번호, 시작·끝 시각, 대상 구절, 표시 좌표, 판서 내용을 표에 저장합니다. 화면 크기가 바뀌면 PDF와 표시를 같은 비율로 확대하세요.</p>
+          </div>
+        </div>
+        <div class="snippet">
+          <div class="snippet-tools"><h3>영상 대본과 장면표 요청문</h3><button class="button copy" data-copy="video-request" disabled><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>복사</span></button></div>
+          <pre id="video-request">제공한 PDF와 녹음에서 한 단원을 골라 초보자용 대본과 장면표를 만들어 줘. 원문 쪽과 구절, 실제 발화 시작·끝, 표시 위치, 추가 판서, 다음 화면으로 넘어갈 때 지울 표시를 구분해 줘. 녹음이 없으면 시간은 미정으로 남겨 줘. 수식과 단위를 원문에 대조하고 문제 풀이가 먼저 보이지 않도록 확인해 줘. 외부에 게시하지 마.</pre>
+        </div>
+        <div class="section-title plan-heading"><h2>하루 문항 수와 비율 맞추기</h2><p>시험 전날까지의 날짜에서 휴일과 온전한 실전 시험일을 뺍니다. 아래는 남은 일반 공부일에 두 유형을 나누는 계산기입니다.</p></div>
+        <div class="lesson-layout">
+          <div>
+            <h3>개인판의 배정 순서</h3>
+            <ol class="steps">
+              <li><h4>실전 시간을 먼저 확보합니다</h4><p>평일·주말 공부 시간과 한 번에 집중할 수 있는 시간 중 짧은 쪽을 봅니다. 개인판은 150분이면 100문항, 짧은 시간에는 60분이면 40문항, 30분이면 20문항을 우선 배정합니다. 단축 세트는 일반 분량에 포함합니다.</p></li>
+              <li><h4>회독까지 포함해 남은 양을 셉니다</h4><p>기출 50개와 연습 30개를 두 번씩 풀면 100회와 60회입니다. 여기서 완료한 분량을 유형별로 뺍니다. 오답 복습은 별도로 관리합니다.</p></li>
+              <li><h4>누적 목표를 기준으로 나눕니다</h4><p>전체 160회를 6일로 나누면 첫날은 27회입니다. 기출은 27 × 100 ÷ 160을 반올림해 17회, 나머지는 연습 10회입니다. 둘째 날은 누적 54회에서 첫날 분량을 뺍니다. 매일 따로 반올림할 때 생기는 오차를 막을 수 있습니다.</p></li>
+              <li><h4>이미 잡힌 분량을 먼저 뺍니다</h4><p>개인판은 실전 재풀이를 다음 실전 전까지 나눕니다. 하루 목표가 60회이고 재풀이가 25회라면 남은 35자리만 기출과 연습으로 채웁니다. 지난 미완료 과제와 진행 중인 세트는 남겨 두고 이후 일정만 다시 계산합니다.</p></li>
+            </ol>
+          </div>
+          <div class="source-map planner">
+            <h3>남은 분량 계산기</h3>
+            <p>재풀이가 날짜별로 따로 예약되지 않은 경우입니다. 회독을 반영한 남은 횟수를 넣으세요.</p>
+            <details class="date-tools">
+              <summary>시험일로 공부일 계산하기<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <form id="date-form">
+                <div class="numbers">
+                  <label>시작일<input id="begin-day" type="date" required></label>
+                  <label>시험일<input id="exam-day" type="date" required></label>
+                  <label>쉬는 날 수<input id="rest-days" type="number" min="0" value="0" required></label>
+                  <label>실전 전용일 수<input id="mock-days" type="number" min="0" value="0" required></label>
+                </div>
+                <p>시험일은 제외합니다. 쉬는 날과 실전 전용일은 겹치지 않게 세세요.</p>
+                <button class="button secondary" type="submit">공부일 반영</button>
+                <p id="date-result" role="status"></p>
+              </form>
+            </details>
+            <div class="numbers">
+              <label>공부일<input id="days" type="number" min="1" max="366" value="6" required></label>
+              <label>기출 횟수<input id="past" type="number" min="0" max="100000" value="100" required></label>
+              <label>연습 횟수<input id="practice-count" type="number" min="0" max="100000" value="60" required></label>
+            </div>
+            <p id="ratio" role="status"></p>
+            <div class="plan-table"><table><thead><tr><th>공부일</th><th>기출</th><th>연습</th><th>합계</th></tr></thead><tbody id="allocations"></tbody></table></div>
+          </div>
+        </div>
+        <div class="snippet">
+          <div class="snippet-tools"><h3>시험 일정 배정 요청문</h3><button class="button copy" data-copy="schedule-request" disabled><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>복사</span></button></div>
+          <pre id="schedule-request">시작일 [ ]부터 시험일 [ ] 전날까지 휴일 [ ]을 빼고, 평일 [ ]분·주말 [ ]분·연속 집중 [ ]분을 기준으로 계획을 짜 줘. 남은 기출 [ ]회와 연습 [ ]회, 실전 [ ]세트의 초회와 재풀이를 구분해 줘. 실전일을 먼저 확보하고 재풀이를 일반일 목표 안에 포함해 줘. 빈자리는 두 유형의 남은 비율에 따라 누적 반올림으로 나눠 줘. 과거 기록과 진행 중인 세트는 보존하고 오답 복습은 별도 표시해 줘. 날짜별 합계, 유형별 총합과 시간 초과일을 검산해 줘.</pre>
+        </div>
       </section>
       <section id="prompts" aria-labelledby="prompts-title" tabindex="-1">
         <div class="section-title">

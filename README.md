@@ -18,6 +18,8 @@ AI와 함께 만들 때는 [과목별 프롬프트](https://jiho6367-design.gith
 
 Codex로 해설을 자주 추가한다면 가이드에서 과목별 `AGENTS.md`와 [공개용 study-note 스킬](guide/study-note/SKILL.md)을 받을 수 있습니다. 스킬을 쓰려면 작업 폴더에 `.agents/skills/study-note/SKILL.md`로 저장하세요. 시작 파일은 AI 없이도 편집할 수 있습니다.
 
+[영상·계획 실습](https://jiho6367-design.github.io/signal-note-ict/guide/#practice)에서 PDF와 녹음으로 장면표를 만드는 순서, 실전일과 재풀이를 반영하는 방법, 기출·연습 문항 배분 계산기를 볼 수 있습니다.
+
 ## 자료 출처
 
 2020~2021년 기출은 전자문제집 CBT, 2022~2023년 기출복원은 문어CBT 회차별 원문으로 연결됩니다. 문제 본문과 보기는 출처 사이트에서 볼 수 있습니다.

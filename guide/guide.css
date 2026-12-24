@@ -440,3 +440,24 @@ footer { background: #f6f8fc; }
   .snippet, .example { overflow: visible; }
   .snippet-tools { position: static; }
 }
+
+#practice .steps{margin-top:1.6rem}
+.chapters section:focus-visible{outline:none}
+.chapters section:focus-visible .section-title:first-child h2{color:var(--navy)}
+.date-tools {margin-top:.9rem;border-block:1px solid var(--line);padding:.75rem 0}
+.date-tools summary{color:var(--blue)}
+.date-tools .numbers{grid-template-columns:repeat(2,minmax(0,1fr))}
+.date-tools input{max-width:100%;min-width:0}
+@media(max-width:430px){.date-tools .numbers{grid-template-columns:1fr}}
+#practice .snippet,.plan-heading{margin-top:2rem}
+#practice .snippet pre{max-width:none}
+.numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:1.2rem 0}
+.numbers label{font-weight:620;font-size:.92rem}
+.numbers input{display:block;width:100%;font-size:1rem;min-height:44px;padding:.55rem;border:1px solid #bccce4;border-radius:.55rem;margin-top:.3rem}
+#ratio{color:var(--blue);font-weight:650}
+.plan-table{margin-top:.8rem;max-height:22rem;overflow:auto;border-radius:.6rem;background:white}
+.plan-table table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+.plan-table th,.plan-table td{padding:.53rem .1rem;border-bottom:1px solid var(--line)}
+.plan-table thead th{position:sticky;top:0;background:#e7efff}
+@media(max-width:600px){.section-links{width:100%}.section-links a{font-size:clamp(.72rem,3.15vw,.86rem)}.section-links a:nth-child(5){flex:1.2}}
+@media print{.plan-table{max-height:none;overflow:visible}}
